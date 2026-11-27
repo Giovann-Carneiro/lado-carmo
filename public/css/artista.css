@@ -1,0 +1,552 @@
+.tom-escuro {
+    --texto: #F7F4EE;
+    --texto-suave: rgba(247, 244, 238, 0.72);
+    --linha: rgba(247, 244, 238, 0.22);
+    color: var(--texto);
+}
+
+.rotulo {
+    display: block;
+    margin: 0 0 10px;
+    font-family: var(--fonte-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vinho);
+}
+
+.ouvir a {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--linha);
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--texto-suave);
+}
+
+.ouvir a:hover {
+    border-color: var(--destaque);
+    color: var(--destaque);
+}
+
+.arco {
+    overflow: hidden;
+    border-radius: var(--raio-g);
+}
+
+.arco .capa {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.perfil {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100svh - var(--menu-h));
+    display: flex;
+    align-items: center;
+    padding: 32px 0 48px;
+    background: var(--escuro);
+}
+
+.perfil::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(100deg, color-mix(in srgb, var(--medio) 88%, transparent) 0%, color-mix(in srgb, var(--escuro) 88%, transparent) 70%),
+        url("../img/ambiente/parede-veludo.jpg") center / cover;
+}
+
+.perfil-conteudo {
+    position: relative;
+    z-index: 1;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--linha);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.voltar:hover {
+    background: rgba(239, 239, 201, 0.14);
+}
+
+.perfil-grade {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: center;
+}
+
+.perfil-texto h1 {
+    margin: 16px 0 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(64px, 14svh, 140px);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 7px 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--fonte-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.perfil-resumo {
+    max-width: 52ch;
+    margin: 20px 0 28px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.dados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dado {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px;
+    border-radius: var(--raio);
+    border: 1px solid var(--linha);
+    background: rgba(239, 239, 201, 0.08);
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    line-height: 1.1;
+}
+
+.dado small {
+    font-family: var(--fonte-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.perfil-foto {
+    width: clamp(260px, 52svh, 460px);
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7);
+    font-size: 96px;
+}
+
+.bloco {
+    position: relative;
+    padding: clamp(56px, 10svh, 112px) 0;
+}
+
+.bloco > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.bloco-cab {
+    margin-bottom: 36px;
+}
+
+.bloco-cab h2 {
+    margin: 0;
+}
+
+.bloco-cab.centro {
+    text-align: center;
+}
+
+.bloco-marca::before {
+    content: attr(data-marca);
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(120px, 22vw, 280px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--texto);
+    opacity: 0.05;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.painel-escuro {
+    padding: clamp(32px, 6svh, 64px) clamp(24px, 4vw, 64px);
+    border-radius: var(--raio-g);
+    background: linear-gradient(145deg, var(--medio), var(--escuro) 80%);
+}
+
+.painel-escuro .rotulo,
+.painel-escuro .musica-num,
+.painel-escuro .musica-ano {
+    color: var(--realce);
+}
+
+.historia {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 72px;
+    align-items: center;
+}
+
+.historia-paragrafo {
+    max-width: 58ch;
+    margin: 0 0 18px;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--texto);
+}
+
+.historia-texto .display-m {
+    margin-bottom: 24px;
+}
+
+.historia-arco {
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 40px 70px -40px rgba(47, 27, 26, 0.6);
+}
+
+.historia-arco img,
+.foto-musicas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.painel-quente {
+    --texto: #FFF6E5;
+    --texto-suave: rgba(255, 246, 229, 0.85);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(36px, 7svh, 72px) clamp(24px, 5vw, 72px);
+    border-radius: var(--raio-g);
+    color: var(--texto);
+    background: linear-gradient(145deg, var(--medio), var(--escuro) 75%);
+}
+
+.painel-quente::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    left: -120px;
+    width: 480px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--realce) 40%, transparent), transparent 68%);
+}
+
+.porque-disco {
+    position: absolute;
+    right: -110px;
+    bottom: -110px;
+    width: 340px;
+    opacity: 0.55;
+    animation-duration: 20s;
+}
+
+.porque-script {
+    position: relative;
+    margin: 0 0 8px;
+    font-size: 72px;
+    color: var(--realce);
+}
+
+.porque-corpo {
+    position: relative;
+    max-width: 760px;
+    padding-left: 12px;
+}
+
+.porque-aspas {
+    position: absolute;
+    top: -34px;
+    left: -26px;
+    font-family: var(--fonte-titulo);
+    font-size: 160px;
+    line-height: 1;
+    color: var(--realce);
+    opacity: 0.35;
+}
+
+.porque-texto {
+    position: relative;
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.porque-favorita {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 32px;
+    padding: 12px 12px 12px 22px;
+    border-radius: 999px;
+    background: #FFF6E5;
+    color: #2F1B1A;
+    box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.6);
+}
+
+.porque-favorita span:first-child {
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--medio);
+}
+
+.porque-favorita strong {
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: 24px;
+}
+
+.porque-favorita .ouvir a {
+    color: #2F1B1A;
+    border-color: rgba(47, 27, 26, 0.25);
+}
+
+.bloco-tela {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--menu-h));
+    padding: clamp(16px, 3svh, 32px) 0;
+}
+
+.bloco-tela > .container {
+    padding-top: clamp(16px, 2.6svh, 28px);
+    padding-bottom: clamp(16px, 2.6svh, 28px);
+}
+
+.bloco-tela .bloco-cab {
+    margin-bottom: clamp(12px, 2.5svh, 24px);
+}
+
+.bloco-tela .bloco-cab h2 {
+    font-size: clamp(32px, 6.6svh, 58px);
+}
+
+.musicas-grade {
+    display: grid;
+    grid-template-columns: 1fr minmax(200px, 30svh);
+    gap: 32px;
+    align-items: stretch;
+}
+
+.disco-moldura {
+    position: relative;
+    aspect-ratio: 1;
+    padding: 28px;
+    border-radius: var(--raio-g);
+    border: 1px solid var(--linha);
+}
+
+.foto-musicas {
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--raio-g);
+}
+
+.musicas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.musica {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: clamp(8px, 1.7svh, 16px) 20px;
+    margin-bottom: clamp(6px, 1.2svh, 10px);
+    border-radius: var(--raio);
+    background: rgba(239, 239, 201, 0.07);
+}
+
+.musica-num {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(28px, 5svh, 42px);
+    line-height: 1;
+    color: var(--coral);
+}
+
+.musica h3 {
+    margin: 0;
+    font-size: clamp(19px, 3.1svh, 28px);
+    line-height: 1.05;
+}
+
+.musica-ano {
+    margin-left: 10px;
+    font-family: var(--fonte-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--coral);
+}
+
+.musica p {
+    margin: 4px 0 0;
+    max-width: 62ch;
+    font-size: clamp(14px, 2.1svh, 17px);
+    line-height: 1.4;
+    color: var(--texto-suave);
+}
+
+.musica .ouvir a {
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+.linha-tempo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 32px 28px;
+    border-top: 2px solid var(--linha);
+}
+
+.etapa {
+    position: relative;
+    padding-top: 32px;
+}
+
+.etapa::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--acento, var(--vinho));
+    box-shadow: 0 0 0 6px var(--fundo);
+}
+
+.etapa strong {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: clamp(44px, 4.4vw, 60px);
+    line-height: 0.9;
+    color: var(--medio);
+}
+
+.etapa h3 {
+    margin: 0 0 8px;
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+    line-height: 1.08;
+}
+
+.etapa p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+.discografia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 32px;
+}
+
+.disco-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 210px;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.disco-item .capa-com-disco {
+    margin-bottom: 10px;
+}
+
+.disco-item-nome {
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.disco-item .legenda {
+    font-size: 15px;
+}
+
+.convite {
+    padding: clamp(48px, 9svh, 96px) 24px;
+    border-radius: var(--raio-g);
+    text-align: center;
+    background:
+        linear-gradient(color-mix(in srgb, var(--escuro) 88%, transparent), color-mix(in srgb, var(--escuro) 88%, transparent)),
+        url("../img/ambiente/parede-vermelha.jpg") center / cover;
+}
+
+.convite .script {
+    margin: 0 0 8px;
+}
+
+.convite h2 {
+    margin: 0 0 16px;
+}
+
+.convite-texto {
+    max-width: 44ch;
+    margin: 0 auto 28px;
+    font-size: 18px;
+    color: var(--texto-suave);
+}
+
+.convite-botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.botao-claro {
+    background: #EFEFC9;
+    color: var(--vinho);
+    border-color: #EFEFC9;
+}
+
+.botao-claro:hover {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: #fff;
+}
+
+.convite .link:hover {
+    color: var(--coral);
+}
