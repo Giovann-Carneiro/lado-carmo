@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo/logo-disco-icone.png">
+    <title>Carmo | Criar conta</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body class="tema-escuro">
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo/logo-disco-icone.png" alt="">Carmo</a>
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="artistas.html">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html">Meu histórico</a>
+                <a href="historia.html" class="menu-historia">A história</a>
+            </div>
+            <span id="span_conta"><a href="login.html" class="botao botao-secundario botao-pequeno">Entrar</a></span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="cartao-entrada">
+
+            <section class="entrada-lado foto-discos">
+                <img class="entrada-logo" src="img/logo/logo-disco-medio.png" alt="Carmo">
+                <div class="entrada-convite">
+                    <p class="catalogo">sua estante no Carmo</p>
+                    <h1 class="display-m">Guarde cada partida do quiz.</h1>
+                    <ul>
+                        <li>Seu recorde e o histórico de partidas</li>
+                        <li>Os artistas que você mais acerta</li>
+                        <li>Os discos que vale ouvir de novo</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="entrada-form">
+                <h2 class="form-titulo">Leva menos de um minuto.</h2>
+
+                <label class="campo">Nome
+                    <input type="text" id="ipt_nome">
+                </label>
+
+                <label class="campo">E-mail
+                    <input type="text" id="ipt_email" placeholder="nome@exemplo.com">
+                </label>
+
+                <label class="campo">Senha (mínimo de 8 caracteres)
+                    <input type="password" id="ipt_senha">
+                </label>
+
+                <label class="campo">Confirmar senha
+                    <input type="password" id="ipt_confirmar">
+                </label>
+
+                <button class="botao botao-principal botao-largo" onclick="cadastrar()">Criar conta</button>
+
+                <div id="div_mensagem" class="mensagem"></div>
+
+                <p class="legenda">Já tem conta? <a href="login.html" class="link">Entrar →</a></p>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/conta.js"></script>
+    <script>
+        function cadastrar() {
+            let nome = ipt_nome.value;
+            let email = ipt_email.value.toLowerCase();
+            let senha = ipt_senha.value;
+            let confirmar = ipt_confirmar.value;
+
+            let arroba = email.indexOf("@");
+            let ponto = email.lastIndexOf(".");
+
+            if (nome.length < 3) {
+                div_mensagem.innerHTML = `<p class="erro">O nome precisa ter pelo menos 3 letras.</p>`;
+            } else if (arroba < 1 || ponto < arroba + 2 || ponto == email.length - 1) {
+                div_mensagem.innerHTML = `<p class="erro">Digite um e-mail no formato nome@exemplo.com</p>`;
+            } else if (senha.length < 8) {
+                div_mensagem.innerHTML = `<p class="erro">A senha precisa ter pelo menos 8 caracteres.</p>`;
+            } else if (senha != confirmar) {
+                div_mensagem.innerHTML = `<p class="erro">As senhas não são iguais.</p>`;
+            } else {
+                fetch("/usuarios/cadastrar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        nomeServer: nome,
+                        emailServer: email,
+                        senhaServer: senha
+                    })
+                }).then(function (resposta) {
+                    if (resposta.ok) {
+                        window.location = "login.html";
+                    } else {
+                        resposta.text().then(function (texto) {
+                            div_mensagem.innerHTML = `<p class="erro">${texto}</p>`;
+                        });
+                    }
+                }).catch(function () {
+                    div_mensagem.innerHTML = `<p class="erro">Não consegui falar com o servidor. Ele está rodando?</p>`;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
