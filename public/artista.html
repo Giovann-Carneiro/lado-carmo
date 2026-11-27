@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo/logo-disco-icone.png">
+    <title>Carmo | Artista</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/artista.css">
+</head>
+<body>
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo/logo-disco-icone.png" alt="">Carmo</a>
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="artistas.html" class="atual">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html">Meu histórico</a>
+                <a href="historia.html" class="menu-historia">A história</a>
+            </div>
+            <span id="span_conta"><a href="login.html" class="botao botao-secundario botao-pequeno">Entrar</a></span>
+        </div>
+    </nav>
+
+    <main>
+        <section id="section_topo" class="perfil"></section>
+
+        <section id="bloco_porque" class="bloco">
+            <div id="conteudo_porque" class="container painel-quente"></div>
+        </section>
+
+        <section id="bloco_historia" class="bloco">
+            <div class="container">
+                <div id="conteudo_historia" class="historia"></div>
+            </div>
+        </section>
+
+        <section id="bloco_marcos" class="bloco bloco-marca" data-marca="Marcos">
+            <div class="container">
+                <div class="bloco-cab centro">
+                    <p class="rotulo">Linha do tempo</p>
+                    <h2 class="display-m">Os marcos</h2>
+                </div>
+                <ol id="conteudo_marcos" class="linha-tempo"></ol>
+            </div>
+        </section>
+
+        <section id="bloco_musicas" class="bloco bloco-tela">
+            <div class="container painel-escuro tom-escuro">
+                <div class="musicas-grade">
+                    <div>
+                        <div class="bloco-cab">
+                            <p id="rotulo_musicas" class="rotulo">Para ouvir</p>
+                            <h2 id="titulo_musicas" class="display-m">Músicas que marcaram</h2>
+                        </div>
+                        <ol id="conteudo_musicas" class="musicas"></ol>
+                    </div>
+                    <div id="div_foto_musicas" class="disco-moldura" aria-hidden="true">
+                        <span class="disco girando"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bloco_discografia" class="bloco bloco-marca" data-marca="Discos">
+            <div class="container">
+                <div class="bloco-cab centro">
+                    <p class="rotulo">Clique numa capa para ouvir no Spotify</p>
+                    <h2 class="display-m">Principais discos</h2>
+                </div>
+                <div id="conteudo_discografia" class="discografia"></div>
+            </div>
+        </section>
+
+        <section class="bloco">
+            <div class="container convite tom-escuro">
+                <p class="script">e você, o que lembra?</p>
+                <h2 id="titulo_convite" class="display-m"></h2>
+                <p class="convite-texto">Teste o que você sabe sobre a música brasileira e guarde cada partida no seu histórico.</p>
+                <div class="convite-botoes">
+                    <a href="quiz.html" class="botao botao-claro">Jogar o quiz</a>
+                    <a href="artistas.html" class="link">Ver outros artistas →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <div>
+                <img class="rodape-logo" src="img/logo/logo-disco-icone.png" alt="Carmo">
+                <p class="rodape-frase">Cada música carrega uma história.</p>
+                <p class="legenda">Feito no Brasil, em memória das tardes com Maria do Carmo.</p>
+            </div>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="artistas.html">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html">Meu histórico</a>
+                <a href="historia.html">A história</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/conta.js"></script>
+    <script>
+        let id = location.search.replace("?id=", "");
+        let artista = buscarArtista(id);
+
+        if (artista == null) {
+            window.location = "artistas.html";
+        } else {
+            montarPagina();
+        }
+
+        function montarPagina() {
+            document.title = `Carmo | ${artista.nome}`;
+            titulo_convite.innerHTML = `Já ouviu ${artista.nome} por aí?`;
+
+            let paleta = artista.paleta;
+            if (paleta == undefined) {
+                paleta = { escuro: "#2A0506", medio: "#4A0B10", realce: "#C9A55C" };
+            }
+            document.querySelector("main").style = `--escuro: ${paleta.escuro}; --medio: ${paleta.medio}; --realce: ${paleta.realce}; --acento: ${paleta.realce}`;
+
+            let etiquetas = "";
+            for (let i = 0; i < artista.generos.length; i++) {
+                etiquetas += `<span class="etiqueta">${buscarGenero(artista.generos[i]).nome}</span>`;
+            }
+
+            let foto = artista.iniciais;
+            if (artista.imagem) {
+                foto = `<img src="${artista.imagem}" alt="Foto de ${artista.nome}">`;
+            }
+
+            section_topo.innerHTML = `
+                <div class="container perfil-conteudo tom-escuro">
+                    <a href="artistas.html" class="voltar">← Artistas</a>
+                    <div class="perfil-grade">
+                        <div class="perfil-texto">
+                            <div>${etiquetas}</div>
+                            <h1>${artista.nome}</h1>
+                            <p class="perfil-resumo">${artista.bio[0]}</p>
+                            <div class="dados">
+                                <span class="dado"><small>Em atividade</small>${artista.atividade}</span>
+                                <span class="dado"><small>Origem</small>${artista.origem}</span>
+                            </div>
+                        </div>
+                        <div class="arco perfil-foto"><div class="capa foto-artista cor-${artista.cor}">${foto}</div></div>
+                    </div>
+                </div>`;
+
+            if (artista.porque == undefined) {
+                bloco_porque.style.display = "none";
+            } else {
+                let favorita = "";
+                if (artista.favorita != undefined) {
+                    let busca = encodeURIComponent(artista.favorita + " " + artista.nome);
+                    favorita = `
+                        <div class="porque-favorita">
+                            <span>♥ Minha favorita</span>
+                            <strong>${artista.favorita}</strong>
+                            <span class="ouvir">
+                                <a href="https://open.spotify.com/search/${busca}" target="_blank">Spotify</a>
+                                <a href="https://www.youtube.com/results?search_query=${busca}" target="_blank">YouTube</a>
+                            </span>
+                        </div>`;
+                }
+
+                conteudo_porque.innerHTML = `
+                    <span class="disco girando porque-disco"></span>
+                    <p class="script porque-script">por que eu gosto</p>
+                    <div class="porque-corpo">
+                        <span class="porque-aspas">“</span>
+                        <p class="porque-texto">${artista.porque}</p>
+                    </div>
+                    ${favorita}`;
+            }
+
+            if (artista.bio.length < 2) {
+                bloco_historia.style.display = "none";
+            } else {
+                let texto = "";
+                for (let i = 1; i < artista.bio.length; i++) {
+                    texto += `<p class="historia-paragrafo">${artista.bio[i]}</p>`;
+                }
+
+                let imagem = "";
+                if (artista.fotos != undefined && artista.fotos.length > 0) {
+                    imagem = `<div class="arco historia-arco"><img src="${artista.fotos[0]}" alt="Foto de ${artista.nome}"></div>`;
+                }
+
+                conteudo_historia.innerHTML = `
+                    <div class="historia-texto">
+                        <p class="rotulo">Quem é</p>
+                        <h2 class="display-m">A história</h2>
+                        ${texto}
+                    </div>
+                    ${imagem}`;
+            }
+
+            let marcos = "";
+            for (let i = 0; i < artista.marcos.length; i++) {
+                let frase = "";
+                if (artista.marcos[i].texto) {
+                    frase = `<p>${artista.marcos[i].texto}</p>`;
+                }
+                marcos += `
+                    <li class="etapa">
+                        <strong>${artista.marcos[i].ano}</strong>
+                        <h3>${artista.marcos[i].titulo}</h3>
+                        ${frase}
+                    </li>`;
+            }
+            if (marcos == "") {
+                bloco_marcos.style.display = "none";
+            } else {
+                conteudo_marcos.innerHTML = marcos;
+            }
+
+            let musicas = [];
+            if (artista.musicas != undefined) {
+                musicas = artista.musicas;
+            } else {
+                rotulo_musicas.innerHTML = "Para ouvir primeiro";
+                titulo_musicas.innerHTML = "Comece por aqui";
+                for (let i = 0; i < artista.albuns.length; i++) {
+                    let album = artista.albuns[i];
+                    if (album.faixas.length > 0) {
+                        musicas.push({
+                            titulo: album.faixas[0],
+                            ano: album.ano,
+                            relevancia: `Do disco “${album.titulo}”.`
+                        });
+                    }
+                }
+            }
+
+            let fotoLado = "";
+            if (artista.fotos != undefined && artista.fotos.length > 1) {
+                fotoLado = artista.fotos[1];
+            } else if (artista.imagem) {
+                fotoLado = artista.imagem;
+            }
+            if (fotoLado != "") {
+                div_foto_musicas.className = "foto-musicas";
+                div_foto_musicas.innerHTML = `<img src="${fotoLado}" alt="Foto de ${artista.nome}">`;
+            }
+
+            let listaMusicas = "";
+            for (let i = 0; i < musicas.length; i++) {
+                let ano = "";
+                if (musicas[i].ano != undefined) {
+                    ano = `<span class="musica-ano">${musicas[i].ano}</span>`;
+                }
+                let busca = encodeURIComponent(musicas[i].titulo + " " + artista.nome);
+                listaMusicas += `
+                    <li class="musica">
+                        <span class="musica-num">0${i + 1}</span>
+                        <div class="musica-corpo">
+                            <h3>${musicas[i].titulo} ${ano}</h3>
+                            <p>${musicas[i].relevancia}</p>
+                        </div>
+                        <span class="ouvir">
+                            <a href="https://open.spotify.com/search/${busca}" target="_blank">Spotify</a>
+                            <a href="https://www.youtube.com/results?search_query=${busca}" target="_blank">YouTube</a>
+                        </span>
+                    </li>`;
+            }
+            if (listaMusicas == "") {
+                bloco_musicas.style.display = "none";
+            } else {
+                conteudo_musicas.innerHTML = listaMusicas;
+            }
+
+            let discos = "";
+            for (let i = 0; i < artista.albuns.length; i++) {
+                let album = artista.albuns[i];
+                let busca = encodeURIComponent(album.titulo + " " + artista.nome);
+
+                let imagemCapa = "";
+                if (album.imagem) {
+                    imagemCapa = `<img src="${album.imagem}" alt="Capa do álbum ${album.titulo}">`;
+                }
+
+                discos += `
+                    <a class="disco-item" href="https://open.spotify.com/search/${busca}" target="_blank">
+                        <div class="capa-com-disco">
+                            <span class="disco"></span>
+                            <div class="capa cor-${album.cor} forma-${album.forma}">
+                                ${imagemCapa}
+                                <p class="capa-titulo">${album.titulo}</p>
+                                <p class="capa-ano">${album.ano}</p>
+                            </div>
+                        </div>
+                        <span class="disco-item-nome">${album.titulo}</span>
+                        <span class="legenda">${album.ano}</span>
+                    </a>`;
+            }
+            if (discos == "") {
+                bloco_discografia.style.display = "none";
+            } else {
+                conteudo_discografia.innerHTML = discos;
+            }
+        }
+    </script>
+</body>
+</html>
