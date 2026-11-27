@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo/logo-disco-icone.png">
+    <title>Carmo | Artistas</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/artistas.css">
+</head>
+<body>
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo/logo-disco-icone.png" alt="">Carmo</a>
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="artistas.html" class="atual">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html">Meu histórico</a>
+                <a href="historia.html" class="menu-historia">A história</a>
+            </div>
+            <span id="span_conta"><a href="login.html" class="botao botao-secundario botao-pequeno">Entrar</a></span>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <header class="titulo-pagina">
+            <h1 class="display-l">Artistas</h1>
+            <p class="subtitulo">Discos de todos os cantos do Brasil para começar a conversa.</p>
+        </header>
+
+        <section class="destaque">
+            <div class="destaque-topo">
+                <div>
+                    <span class="script destaque-script">meus favoritos</span>
+                    <h2 class="display-m">Os que mais me marcaram</h2>
+                </div>
+            </div>
+            <div id="div_favoritos" class="grade-destaque"></div>
+        </section>
+
+        <div id="div_artistas" class="grade-artistas"></div>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <div>
+                <img class="rodape-logo" src="img/logo/logo-disco-icone.png" alt="Carmo">
+                <p class="rodape-frase">Cada música carrega uma história.</p>
+                <p class="legenda">Feito no Brasil, em memória das tardes com Maria do Carmo.</p>
+            </div>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="artistas.html">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html">Meu histórico</a>
+                <a href="historia.html">A história</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/conta.js"></script>
+    <script>
+        let favoritos = ["charlie-brown-jr", "cazuza", "rita-lee", "jorge-vercillo"];
+
+        let ordem = ["roberto-carlos", "djavan", "legiao-urbana", "ritchie", "gal-costa", "skank",
+                     "mamonas-assassinas", "chico-buarque", "jorge-ben-jor"];
+
+        for (let i = 0; i < artistas.length; i++) {
+            let id = artistas[i].id;
+            if (favoritos.indexOf(id) == -1 && ordem.indexOf(id) == -1) {
+                ordem.push(id);
+            }
+        }
+
+        let htmlFavoritos = "";
+        for (let i = 0; i < favoritos.length; i++) {
+            let artista = buscarArtista(favoritos[i]);
+            htmlFavoritos += `
+                <a href="artista.html?id=${artista.id}" class="card-artista">
+                    <div class="capa-com-disco">
+                        <span class="disco"></span>
+                        <div class="capa foto-artista cor-${artista.cor}">${fotoDo(artista)}</div>
+                    </div>
+                    <h3>${artista.nome}</h3>
+                    <p>${generosDo(artista)}</p>
+                </a>`;
+        }
+        div_favoritos.innerHTML = htmlFavoritos;
+
+        let html = "";
+        for (let i = 0; i < ordem.length; i++) {
+            let artista = buscarArtista(ordem[i]);
+            html += `
+                <a href="artista.html?id=${artista.id}" class="card-cartaz card-tile">
+                    <div class="mini-capas so-foto">
+                        <div class="capa foto-artista cor-${artista.cor}">${fotoDo(artista)}</div>
+                    </div>
+                    <div>
+                        <span class="catalogo">${artista.origem}</span>
+                        <h3>${artista.nome}</h3>
+                        <p class="legenda">${generosDo(artista)}</p>
+                    </div>
+                </a>`;
+        }
+        div_artistas.innerHTML = html;
+
+        function fotoDo(artista) {
+            if (artista.imagem) {
+                return `<img src="${artista.imagem}" alt="Foto de ${artista.nome}">`;
+            }
+            return artista.iniciais;
+        }
+
+        function generosDo(artista) {
+            let texto = "";
+            for (let j = 0; j < artista.generos.length; j++) {
+                if (j > 0) {
+                    texto += ", ";
+                }
+                texto += buscarGenero(artista.generos[j]).nome;
+            }
+            return texto;
+        }
+    </script>
+</body>
+</html>
