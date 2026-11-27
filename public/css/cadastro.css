@@ -1,0 +1,92 @@
+.cartao-entrada {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-g);
+    background: var(--superficie);
+}
+
+.entrada-lado {
+    position: relative;
+    min-height: 0;
+    background:
+        linear-gradient(rgba(47, 27, 26, 0.45), rgba(47, 27, 26, 0.75)),
+        var(--foto) center / cover;
+}
+
+.entrada-logo {
+    position: absolute;
+    top: 28px;
+    left: 32px;
+    z-index: 1;
+    width: 72px;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+
+.entrada-convite {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px 40px 40px;
+    color: #EFEFC9;
+    background: linear-gradient(transparent, rgba(47, 27, 26, 0.92) 55%);
+}
+
+.entrada-convite ul {
+    padding-left: 18px;
+    color: rgba(239, 239, 201, 0.8);
+}
+
+.entrada-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 4svh, 48px) clamp(24px, 4vw, 48px);
+}
+
+.form-titulo {
+    margin-bottom: clamp(12px, 2.5svh, 24px);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(26px, 4svh, 32px);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: clamp(8px, 1.8svh, 16px);
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.campo input {
+    height: clamp(40px, 6svh, 48px);
+    padding: 0 20px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    text-transform: none;
+}
+
+.botao-largo {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.mensagem {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.mensagem .erro {
+    color: var(--erro);
+}
