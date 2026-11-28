@@ -22,18 +22,11 @@ O Carmo é uma plataforma web que reúne, em um único lugar, artistas da músic
 
 <img src=".github/readme/galeria.png" alt="Telas do Carmo: início, artistas, página do Cazuza e quiz" width="100%">
 
-- **Catálogo de artistas:** 30 artistas de 6 gêneros, com biografia, marcos da carreira, músicas de destaque e discografia principal.
-- **Quiz *Adivinhe a música*:** partidas de 10 rodadas com 15 segundos cada, com perguntas sobre letras e sobre os artistas.
-- **Histórico do usuário:** partidas salvas por conta, com gráficos de evolução e desempenho por artista.
-- **Cadastro e autenticação:** criação de conta e login integrados à API.
+<img src=".github/readme/funcionalidades.png" alt="Funcionalidades: catálogo com 30 artistas de 6 gêneros, com biografia, marcos, músicas e discos; quiz Adivinhe a música com 10 rodadas de 15 segundos; histórico do usuário com gráficos de evolução e desempenho por artista; cadastro e login integrados à API." width="100%">
 
 ## Decisões do projeto
 
-- **Pontuação por desempenho:** cada acerto vale 100 pontos, com bônus de até 150 pontos proporcional à rapidez da resposta.
-- **Classificação ao final da partida:** o usuário recebe um título de acordo com o número de acertos, de *Turista musical* a *Enciclopédia da MPB*.
-- **Sorteio sem repetição:** cada partida seleciona 10 perguntas distintas de um banco de 56.
-- **Registro detalhado das respostas:** além do placar, cada resposta é armazenada, o que permite identificar os artistas com maior e menor índice de acerto.
-- **Validação em duas camadas:** os dados de cadastro são validados no front-end e novamente no servidor, e as senhas são armazenadas com hash SHA-256.
+<img src=".github/readme/decisoes.png" alt="Decisões do projeto: 01 pontuação por desempenho, 100 pontos por acerto e bônus de até 150 pela rapidez; 02 título ao final da partida, de Turista musical a Enciclopédia da MPB; 03 sorteio de 10 perguntas distintas entre 56; 04 cada resposta é armazenada para identificar os artistas com maior e menor acerto; 05 validação no front-end e no servidor, com senhas em hash SHA-256." width="100%">
 
 ## Como executar
 
