@@ -76,6 +76,36 @@
     text-transform: none;
 }
 
+.erro-campo {
+    color: var(--erro);
+    font-family: var(--fonte-texto);
+    font-size: 13px;
+    text-transform: none;
+}
+
+.erro-campo:empty,
+#msg_forca:empty {
+    display: none;
+}
+
+#msg_forca {
+    font-family: var(--fonte-texto);
+    font-size: 13px;
+    text-transform: none;
+}
+
+.forca-fraca {
+    color: var(--erro);
+}
+
+.forca-media {
+    color: var(--c-sol);
+}
+
+.forca-forte {
+    color: var(--acerto);
+}
+
 .botao-largo {
     width: 100%;
     margin-top: 8px;
