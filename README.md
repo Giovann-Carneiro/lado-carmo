@@ -30,29 +30,21 @@ O Carmo é uma plataforma web que reúne, em um único lugar, artistas da músic
   <tr>
     <td align="center" valign="top" width="72"><br><code>01</code></td>
     <td>
-      <h4>Pontuação por desempenho</h4>
-      Cada acerto vale <b>100 pontos</b>, com bônus de até <b>150 pontos</b> proporcional à rapidez da resposta.
+      <h4>Proteção contra SQL injection</h4>
+      Nenhuma consulta é montada juntando textos. Os dados do usuário são enviados por <b>parâmetros (<code>?</code>)</b> e o driver <code>mysql2</code> os trata apenas como valor, nunca como comando. Assim, uma entrada como <code>' OR 1=1 --</code> no login não altera a consulta.
       <br><br>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top"><br><code>02</code></td>
     <td>
-      <h4>Classificação ao final da partida</h4>
-      O usuário recebe um título de acordo com o número de acertos, de <i>Turista musical</i> a <i>Enciclopédia da MPB</i>.
+      <h4>Validação em duas camadas</h4>
+      Os dados de cadastro são validados no front-end e novamente no servidor, e as senhas são armazenadas com <b>hash SHA-256</b>.
       <br><br>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top"><br><code>03</code></td>
-    <td>
-      <h4>Sorteio sem repetição</h4>
-      Cada partida seleciona <b>10 perguntas distintas</b> de um banco de 56.
-      <br><br>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><br><code>04</code></td>
     <td>
       <h4>Registro detalhado das respostas</h4>
       Além do placar, cada resposta é armazenada, o que permite identificar os artistas com maior e menor índice de acerto.
@@ -60,10 +52,26 @@ O Carmo é uma plataforma web que reúne, em um único lugar, artistas da músic
     </td>
   </tr>
   <tr>
+    <td align="center" valign="top"><br><code>04</code></td>
+    <td>
+      <h4>Pontuação por desempenho</h4>
+      Cada acerto vale <b>100 pontos</b>, com bônus de até <b>150 pontos</b> proporcional à rapidez da resposta.
+      <br><br>
+    </td>
+  </tr>
+  <tr>
     <td align="center" valign="top"><br><code>05</code></td>
     <td>
-      <h4>Validação em duas camadas</h4>
-      Os dados de cadastro são validados no front-end e novamente no servidor, e as senhas são armazenadas com <b>hash SHA-256</b>.
+      <h4>Sorteio sem repetição</h4>
+      Cada partida seleciona <b>10 perguntas distintas</b> de um banco de 56.
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><br><code>06</code></td>
+    <td>
+      <h4>Classificação ao final da partida</h4>
+      O usuário recebe um título de acordo com o número de acertos, de <i>Turista musical</i> a <i>Enciclopédia da MPB</i>.
       <br><br>
     </td>
   </tr>
@@ -128,8 +136,6 @@ flowchart LR
 | ![POST](https://img.shields.io/badge/POST-640017?style=flat-square) | `/usuarios/autenticar` | Faz o login |
 | ![POST](https://img.shields.io/badge/POST-640017?style=flat-square) | `/partidas/salvar` | Salva a partida e as 10 respostas |
 | ![GET](https://img.shields.io/badge/GET-1F5A85?style=flat-square) | `/partidas/listar/:idUsuario` | Lista as partidas de uma pessoa |
-
-Todas as consultas ao banco utilizam parâmetros (`?`), prevenindo ataques de SQL injection.
 
 ---
 
