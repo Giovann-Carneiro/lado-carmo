@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo/logo-disco-icone.png">
+    <title>Carmo | Adivinhe a música</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="tema-escuro pagina-quiz">
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo/logo-disco-icone.png" alt="">Carmo</a>
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="artistas.html">Artistas</a>
+                <a href="quiz.html" class="atual">Quiz</a>
+                <a href="historico.html">Meu histórico</a>
+                <a href="historia.html" class="menu-historia">A história</a>
+            </div>
+            <span id="span_conta"><a href="login.html" class="botao botao-secundario botao-pequeno">Entrar</a></span>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section id="tela_abertura" class="abertura foto-discos">
+            <img src="img/logo/logo-disco-medio.png" class="girando abertura-disco" alt="">
+
+            <h1 class="display-l">Adivinhe a música</h1>
+            <p class="subtitulo">10 rodadas. Leia, escolha e quanto mais rápido, mais pontos.</p>
+
+            <ul class="tipos">
+                <li title="Falta uma palavra no nome da música">✍️ Complete a música</li>
+                <li title="Uma pergunta sobre a carreira do artista">🎤 Sobre o artista</li>
+            </ul>
+
+            <p id="p_recorde" class="recorde"></p>
+            <p id="p_erro" class="dica"></p>
+            <button class="botao botao-principal" onclick="comecarPartida()">Começar partida</button>
+        </section>
+
+        <section id="tela_rodada" class="tela-escondida">
+
+            <div class="placar">
+                <p id="p_rodada">Rodada 1 de 10</p>
+                <p><span id="span_pontos">0</span> pontos</p>
+            </div>
+
+            <div class="tempo">
+                <div class="tempo-trilho"><div id="div_barra" class="tempo-barra"></div></div>
+                <span id="span_tempo">15 s</span>
+            </div>
+
+            <div class="rodada">
+                <div class="rodada-imagem">
+                    <div id="div_capa"></div>
+                    <p id="p_dica" class="dica"></p>
+                </div>
+
+                <div class="rodada-pergunta">
+                    <p id="p_tipo" class="catalogo"></p>
+                    <h2 id="h2_pergunta" class="display-m"></h2>
+                    <div id="div_opcoes" class="opcoes"></div>
+                    <button id="btn_pular" class="pular" onclick="responder(-1)">Pular rodada</button>
+
+                    <div id="div_revelacao" class="revelacao"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tela_resultado" class="tela-escondida">
+            <div class="resultado-topo">
+                <div>
+                    <p class="catalogo">sua pontuação</p>
+                    <p id="p_pontos_final" class="display-xl"></p>
+                    <h1 id="h1_titulo" class="display-m"></h1>
+                    <p id="p_recorde_final" class="recorde"></p>
+                </div>
+
+                <div class="resumo">
+                    <div><strong id="strong_acertos">0</strong><span>acertos de 10</span></div>
+                    <div><strong id="strong_sequencia">0</strong><span>acertos seguidos (o máximo)</span></div>
+                    <div><strong id="strong_tempo">0 s</strong><span>tempo médio por resposta</span></div>
+                </div>
+            </div>
+
+            <ol id="ol_resultado" class="lista-resultado"></ol>
+
+            <div class="resultado-botoes">
+                <button class="botao botao-principal" onclick="comecarPartida()">Jogar de novo</button>
+                <a href="historico.html" class="botao botao-secundario">Ver meu histórico</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/conta.js"></script>
+    <script src="js/perguntas.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>
