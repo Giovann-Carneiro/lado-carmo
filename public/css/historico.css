@@ -1,0 +1,531 @@
+body.tema-escuro {
+    --fundo: #170B0C;
+    --superficie: #1F1011;
+    --texto: #F3ECDC;
+    --texto-suave: rgba(243, 236, 220, 0.62);
+    --linha: rgba(243, 236, 220, 0.11);
+
+    --marfim: #F3ECDC;
+    --vinho: #5C0A1C;
+    --carmim: #E0545C;
+    --latao: #C9A468;
+    --salvia: #A9BE98;
+    --tinta: #24100F;
+
+    --vao: clamp(10px, 1.8svh, 18px);
+    --dentro: clamp(12px, 2.2svh, 24px);
+
+    background:
+        radial-gradient(70% 55% at 8% 0%, rgba(110, 14, 36, 0.55), transparent 70%),
+        radial-gradient(55% 50% at 100% 100%, rgba(92, 10, 28, 0.42), transparent 70%),
+        var(--fundo);
+    background-attachment: fixed;
+}
+
+.menu .container,
+main.container {
+    width: 1480px;
+    max-width: calc(100% - 48px);
+}
+
+.menu {
+    background: rgba(23, 11, 12, 0.72);
+    backdrop-filter: blur(18px);
+}
+
+.menu-links a.atual {
+    background: none;
+    color: var(--marfim);
+    box-shadow: inset 0 -1px 0 var(--latao);
+    border-radius: 0;
+}
+
+.menu .botao {
+    background: transparent;
+    border-color: rgba(243, 236, 220, 0.3);
+    color: var(--marfim);
+    box-shadow: none;
+}
+
+.botao-principal {
+    background: var(--marfim);
+    border-color: var(--marfim);
+    color: var(--tinta);
+    box-shadow: none;
+}
+
+.botao-principal:hover,
+.menu .botao:hover {
+    background: #FFFAEF;
+    border-color: #FFFAEF;
+    color: var(--vinho);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--latao);
+    outline-offset: 4px;
+}
+
+.cabecalho-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 0 var(--vao);
+}
+
+.cabecalho-historico > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 20px;
+}
+
+.cabecalho-historico h1 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(40px, 7svh, 66px);
+    line-height: 1;
+}
+
+.cabecalho-historico .subtitulo {
+    margin: 0;
+    font-size: clamp(20px, 3.3svh, 28px);
+    color: var(--latao);
+}
+
+.cabecalho-historico .regra {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.cabecalho-historico .botao {
+    flex: none;
+}
+
+.vazio {
+    padding: 48px;
+    border: 1px dashed var(--linha);
+    border-radius: var(--raio);
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+.vazio-historico {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vazio-historico .logo-vazio {
+    width: 140px;
+    margin-bottom: 24px;
+}
+
+.painel-escondido {
+    display: none;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.3fr;
+    grid-template-rows: auto 1.45fr 1fr;
+    gap: var(--vao);
+}
+
+.bloco-evolucao { grid-column: 1 / 3; grid-row: 2; }
+.bloco-tipos    { grid-column: 3;     grid-row: 2; }
+.bloco-ultimas  { grid-column: 1 / 4; grid-row: 3; }
+.encarte        { grid-column: 4;     grid-row: 2 / 4; }
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--dentro);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: linear-gradient(165deg, rgba(243, 236, 220, 0.055), transparent 55%), var(--superficie);
+}
+
+.cartao h2,
+.encarte h2 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: clamp(24px, 4svh, 36px);
+    line-height: 1.05;
+}
+
+.kpi {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-top: clamp(18px, 2.8svh, 30px);
+    padding-bottom: clamp(18px, 2.8svh, 30px);
+}
+
+.kpi-nome {
+    grid-column: 1 / 3;
+    align-self: start;
+    margin: 0;
+    font-size: clamp(17px, 2.4svh, 21px);
+    color: var(--texto-suave);
+}
+
+.kpi-valor {
+    margin: 2px 0 0;
+    line-height: 1;
+    color: var(--texto-suave);
+}
+
+.kpi-valor strong {
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+    font-size: clamp(44px, 7svh, 72px);
+    color: var(--marfim);
+}
+
+.kpi:nth-child(3) strong { color: var(--latao); }
+.kpi:nth-child(4) strong { color: var(--salvia); }
+
+.mini-barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    width: 110px;
+    height: clamp(48px, 7.6svh, 72px);
+}
+
+.mini-barras span {
+    flex: 1;
+    border-radius: 3px;
+    background: var(--marfim);
+}
+
+.mini-barras span:last-child {
+    background: var(--carmim);
+}
+
+.mini-anel {
+    width: clamp(54px, 7.6svh, 72px);
+    transform: rotate(-90deg);
+}
+
+.mini-anel circle {
+    fill: none;
+    stroke-width: 5;
+}
+
+.anel-trilho { stroke: var(--linha); }
+.anel-valor  { stroke: var(--latao); stroke-linecap: round; }
+
+.mini-sequencia {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    width: 110px;
+}
+
+.mini-sequencia span {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--linha);
+}
+
+.mini-sequencia .acesa {
+    background: var(--salvia);
+}
+
+.kpi-recorde {
+    position: relative;
+    border: none;
+    background: radial-gradient(130% 150% at 0% 0%, #8E1A30, var(--vinho) 60%);
+}
+
+.kpi-recorde .kpi-nome,
+.kpi-recorde .kpi-valor {
+    position: relative;
+    z-index: 1;
+    color: var(--marfim);
+}
+
+.kpi-recorde .kpi-nome {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(23px, 3.6svh, 31px);
+}
+
+.kpi-recorde .disco {
+    position: absolute;
+    top: 50%;
+    right: -34%;
+    width: 72%;
+    background: none;
+    box-shadow: none;
+    transform: translateY(-50%);
+}
+
+.disco-sulcos,
+.disco-selo {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.disco-sulcos {
+    inset: 0;
+    background: repeating-radial-gradient(circle, #1C0F0E 0 2px, #2A1716 2px 3px);
+    box-shadow: 0 0 0 1px rgba(201, 164, 104, 0.28), -14px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.disco-selo {
+    inset: 33%;
+    background: radial-gradient(circle, var(--marfim) 0 7%, var(--vinho) 8%);
+    box-shadow: inset 0 0 0 1px var(--latao);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kpi-recorde .disco {
+        animation: sair-da-capa 1.6s ease-out both;
+    }
+}
+
+@keyframes sair-da-capa {
+    from { right: -72%; }
+}
+
+.grafico {
+    position: relative;
+    flex: 1;
+    min-height: 260px;
+    margin-top: var(--vao);
+}
+
+table {
+    width: 100%;
+    margin-top: 8px;
+    border-collapse: collapse;
+    line-height: 1.2;
+}
+
+th {
+    padding: 0 16px 6px 0;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+td {
+    padding: clamp(3px, 0.8svh, 9px) 16px clamp(3px, 0.8svh, 9px) 0;
+    border-top: 1px solid var(--linha);
+    white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+    padding-left: 16px;
+}
+
+td:first-child {
+    box-shadow: inset 3px 0 0 var(--carmim);
+}
+
+td:last-child {
+    width: 100%;
+    color: var(--texto-suave);
+}
+
+td strong {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(20px, 3.2svh, 27px);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--carmim);
+}
+
+.encarte {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(18px, 3svh, 30px) 24px;
+    border-radius: 30px;
+    background: linear-gradient(170deg, #F8F2E4, #ECE2CC);
+    color: var(--tinta);
+}
+
+.encarte h2 {
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(36, 16, 15, 0.14);
+}
+
+.encarte h3 {
+    margin: clamp(12px, 2.4svh, 24px) 0 clamp(8px, 1.4svh, 14px);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--vinho);
+}
+
+.encarte h3:nth-of-type(2) {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.lista-artistas {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 2.2svh, 22px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-artistas li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lista-artistas li.legenda,
+.artista-detalhe {
+    font-size: 14px;
+    color: #6B5750;
+}
+
+.posicao {
+    width: 26px;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(34px, 5.4svh, 46px);
+    line-height: 1;
+    text-align: center;
+    color: var(--vinho);
+}
+
+.artista-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.artista-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.artista-nome {
+    font-size: 18px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.artista-taxa {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(24px, 4svh, 32px);
+    line-height: 1;
+}
+
+.barra {
+    height: 3px;
+    margin: 6px 0 4px;
+    background: rgba(36, 16, 15, 0.1);
+}
+
+.barra-bem,
+.barra-mal {
+    height: 100%;
+}
+
+.barra-bem { background: var(--vinho); }
+.barra-mal { background: var(--latao); }
+
+.lista-pior li:not(.legenda) {
+    padding: clamp(10px, 2svh, 20px) 18px;
+    border-radius: 22px;
+    background: var(--vinho);
+    color: var(--marfim);
+}
+
+.lista-pior .barra {
+    background: rgba(243, 236, 220, 0.2);
+}
+
+.lista-pior .artista-detalhe {
+    color: rgba(243, 236, 220, 0.75);
+}
+
+@media (min-width: 1100px) and (min-height: 560px) {
+    body {
+        height: 100svh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main.container {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #section_painel[style*="block"] {
+        flex: 1;
+        min-height: 0;
+        padding-bottom: var(--vao);
+    }
+
+    .grade {
+        height: 100%;
+    }
+
+    .grafico {
+        min-height: 0;
+    }
+
+    tbody tr:nth-child(n+5) {
+        display: none;
+    }
+}
+
+@media (min-width: 1100px) and (max-height: 940px) {
+    tbody tr:nth-child(n+4),
+    .artista-detalhe {
+        display: none;
+    }
+}
+
+@media (min-width: 1100px) and (max-height: 780px) {
+    .encarte {
+        padding: 14px 18px;
+    }
+
+    .encarte h3 {
+        margin: 8px 0 6px;
+    }
+
+    .lista-artistas {
+        gap: 6px;
+    }
+
+    .lista-pior li:not(.legenda) {
+        padding: 8px 14px;
+    }
+}
+
+@media (min-width: 1100px) and (max-height: 880px) {
+    tbody tr:nth-child(n+3) {
+        display: none;
+    }
+}
