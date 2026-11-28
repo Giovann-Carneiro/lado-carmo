@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo/logo-disco-icone.png">
+    <title>Carmo | Meu histórico</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/historico.css">
+</head>
+<body class="tema-escuro">
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo/logo-disco-icone.png" alt="">Carmo</a>
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="artistas.html">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html" class="atual">Meu histórico</a>
+                <a href="historia.html" class="menu-historia">A história</a>
+            </div>
+            <span id="span_conta"><a href="login.html" class="botao botao-secundario botao-pequeno">Entrar</a></span>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <header class="cabecalho-historico">
+            <div>
+                <h1>Meu histórico</h1>
+                <p id="p_quem" class="subtitulo"></p>
+                <p class="regra">Pontos: 100 por acerto + até 150 pela rapidez. Erro vale 0.</p>
+            </div>
+            <a href="quiz.html" class="botao botao-principal">Nova partida</a>
+        </header>
+
+        <section id="section_vazio" class="vazio vazio-historico">
+            <img src="img/logo/logo-disco-medio.png" class="logo-vazio" alt="">
+            <h2 class="display-m">Você ainda não jogou.</h2>
+            <p>Sua primeira partida aparece aqui.</p>
+            <a href="quiz.html" class="botao botao-principal">Começar partida</a>
+        </section>
+
+        <section id="section_painel" class="painel-escondido">
+            <div class="grade">
+
+                <div class="cartao kpi kpi-recorde">
+                    <div class="disco" aria-hidden="true">
+                        <div class="disco-sulcos"></div>
+                        <div class="disco-selo"></div>
+                    </div>
+                    <p class="kpi-nome">Sua melhor partida</p>
+                    <p class="kpi-valor"><strong id="kpi_recorde">0</strong> pontos</p>
+                </div>
+
+                <div class="cartao kpi">
+                    <p class="kpi-nome">Partidas jogadas</p>
+                    <p class="kpi-valor"><strong id="kpi_partidas">0</strong></p>
+                    <div id="mini_barras" class="mini-barras" aria-hidden="true"></div>
+                </div>
+
+                <div class="cartao kpi">
+                    <p class="kpi-nome">Acerto em todas as partidas</p>
+                    <p class="kpi-valor"><strong id="kpi_taxa">0%</strong></p>
+                    <svg class="mini-anel" viewBox="0 0 40 40" aria-hidden="true">
+                        <circle class="anel-trilho" cx="20" cy="20" r="16" pathLength="100"/>
+                        <circle id="anel_taxa" class="anel-valor" cx="20" cy="20" r="16" pathLength="100"/>
+                    </svg>
+                </div>
+
+                <div class="cartao kpi">
+                    <p class="kpi-nome">Maior sequência de acertos</p>
+                    <p class="kpi-valor"><strong id="kpi_sequencia">0</strong></p>
+                    <div id="mini_sequencia" class="mini-sequencia" aria-hidden="true"></div>
+                </div>
+
+                <div class="cartao bloco-evolucao">
+                    <h2>Sua evolução</h2>
+                    <div class="grafico">
+                        <canvas id="grafico_pontos"></canvas>
+                    </div>
+                </div>
+
+                <div class="cartao bloco-tipos">
+                    <h2>Acerto por tipo</h2>
+                    <div class="grafico">
+                        <canvas id="grafico_tipos"></canvas>
+                    </div>
+                </div>
+
+                <div class="cartao bloco-ultimas">
+                    <h2>Últimas partidas</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Data</th><th>Pontos</th><th>Acertos</th><th>Seguidos</th><th>Título</th></tr>
+                        </thead>
+                        <tbody id="tbody_partidas"></tbody>
+                    </table>
+                </div>
+
+                <aside class="encarte">
+                    <h2>Seus artistas</h2>
+                    <h3>Os 3 que você mais acerta</h3>
+                    <ol id="ul_manda_bem" class="lista-artistas"></ol>
+                    <h3>O que você menos acerta</h3>
+                    <ul id="ul_ouvir_mais" class="lista-artistas lista-pior"></ul>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="js/conta.js"></script>
+    <script>
+        buscarPartidas();
+
+        function buscarPartidas() {
+            if (sessionStorage.ID_USUARIO == undefined) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            p_quem.innerHTML = `Partidas de ${sessionStorage.NOME_USUARIO}`;
+            fetch(`/partidas/listar/${sessionStorage.ID_USUARIO}`)
+                .then(function (resposta) {
+                    return resposta.json();
+                })
+                .then(mostrarHistorico)
+                .catch(function () {
+                    p_quem.innerHTML = "Não consegui buscar suas partidas no servidor.";
+                });
+        }
+
+        function mostrarHistorico(partidas) {
+            if (partidas.length == 0) {
+                return;
+            }
+            section_vazio.style.display = "none";
+            section_painel.style.display = "block";
+
+            mostrarNumeros(partidas);
+            mostrarEvolucao(partidas);
+            mostrarTipos(partidas);
+            mostrarArtistas(partidas);
+            mostrarUltimas(partidas);
+            mostrarMiniaturas(partidas);
+        }
+
+        function mostrarNumeros(partidas) {
+            let recorde = 0;
+            let totalAcertos = 0;
+            let maiorSequencia = 0;
+            for (let i = 0; i < partidas.length; i++) {
+                totalAcertos += partidas[i].acertos;
+                if (partidas[i].pontos > recorde) {
+                    recorde = partidas[i].pontos;
+                }
+                if (partidas[i].maiorSequencia > maiorSequencia) {
+                    maiorSequencia = partidas[i].maiorSequencia;
+                }
+            }
+            kpi_recorde.innerHTML = recorde;
+            kpi_partidas.innerHTML = partidas.length;
+            kpi_taxa.innerHTML = `${Math.round(totalAcertos / (partidas.length * 10) * 100)}%`;
+            kpi_sequencia.innerHTML = maiorSequencia;
+        }
+
+        function mostrarEvolucao(partidas) {
+            let recorde = 0;
+            for (let i = 0; i < partidas.length; i++) {
+                if (partidas[i].pontos > recorde) {
+                    recorde = partidas[i].pontos;
+                }
+            }
+
+            let nomes = [];
+            let pontos = [];
+            let melhor = [];
+            for (let i = 0; i < partidas.length; i++) {
+                nomes.push(`Partida ${i + 1}`);
+                pontos.push(partidas[i].pontos);
+                melhor.push(recorde);
+            }
+
+            // GRÁFICO 1: LINHA
+            new Chart(document.getElementById("grafico_pontos"), {
+                type: "line",
+                data: {
+                    labels: nomes,
+                    datasets: [
+                        {
+                            label: "Pontos por partida",
+                            data: pontos,
+                            borderColor: "#F3ECDC",
+                        },
+                        {
+                            label: "Sua melhor partida",
+                            data: melhor,
+                            borderColor: "#C9A468",
+                        },
+                    ],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                },
+            });
+        }
+
+        function mostrarTipos(partidas) {
+            let certasLetra = 0;
+            let totalLetra = 0;
+            let certasArtista = 0;
+            let totalArtista = 0;
+
+            for (let i = 0; i < partidas.length; i++) {
+                for (let j = 0; j < partidas[i].respostas.length; j++) {
+                    let resposta = partidas[i].respostas[j];
+                    if (resposta.tipo == "letra") {
+                        totalLetra++;
+                        if (resposta.acertou) {
+                            certasLetra++;
+                        }
+                    } else {
+                        totalArtista++;
+                        if (resposta.acertou) {
+                            certasArtista++;
+                        }
+                    }
+                }
+            }
+
+            // GRÁFICO 2: BARRAS
+            new Chart(document.getElementById("grafico_tipos"), {
+                type: "bar",
+                data: {
+                    labels: ["Completar a música", "Sobre o artista"],
+                    datasets: [
+                        {
+                            label: "Acerto (%)",
+                            data: [porcentagem(certasLetra, totalLetra), porcentagem(certasArtista, totalArtista)],
+                            backgroundColor: ["#F3ECDC", "#C9A468"],
+                        },
+                    ],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                },
+            });
+        }
+
+        function mostrarMiniaturas(partidas) {
+            let recorde = 0;
+            let totalAcertos = 0;
+            let maiorSequencia = 0;
+            for (let i = 0; i < partidas.length; i++) {
+                totalAcertos += partidas[i].acertos;
+                if (partidas[i].pontos > recorde) {
+                    recorde = partidas[i].pontos;
+                }
+                if (partidas[i].maiorSequencia > maiorSequencia) {
+                    maiorSequencia = partidas[i].maiorSequencia;
+                }
+            }
+
+            let barras = "";
+            let inicio = Math.max(0, partidas.length - 8);
+            for (let i = inicio; i < partidas.length; i++) {
+                let altura = porcentagem(partidas[i].pontos, recorde);
+                barras += `<span style="height: ${Math.max(altura, 6)}%"></span>`;
+            }
+            mini_barras.innerHTML = barras;
+
+            let taxa = Math.round(totalAcertos / (partidas.length * 10) * 100);
+            anel_taxa.style.strokeDasharray = `${taxa} 100`;
+
+            let bolinhas = "";
+            for (let i = 1; i <= 10; i++) {
+                if (i <= maiorSequencia) {
+                    bolinhas += `<span class="acesa"></span>`;
+                } else {
+                    bolinhas += `<span></span>`;
+                }
+            }
+            mini_sequencia.innerHTML = bolinhas;
+        }
+
+        function porcentagem(parte, total) {
+            if (total == 0) {
+                return 0;
+            }
+            return Math.round(parte / total * 100);
+        }
+
+        function mostrarArtistas(partidas) {
+            let ranking = [];
+
+            for (let a = 0; a < artistas.length; a++) {
+                let certas = 0;
+                let total = 0;
+                for (let i = 0; i < partidas.length; i++) {
+                    for (let j = 0; j < partidas[i].respostas.length; j++) {
+                        if (partidas[i].respostas[j].artistaId == artistas[a].id) {
+                            total++;
+                            if (partidas[i].respostas[j].acertou) {
+                                certas++;
+                            }
+                        }
+                    }
+                }
+
+                if (total > 0) {
+                    ranking.push({ nome: artistas[a].nome, taxa: porcentagem(certas, total), certas: certas, total: total });
+                }
+            }
+
+            ranking.sort(function (x, y) {
+                if (y.taxa != x.taxa) {
+                    return y.taxa - x.taxa;
+                }
+                return y.total - x.total;
+            });
+
+            let htmlBem = "";
+            for (let i = 0; i < ranking.length && i < 3; i++) {
+                htmlBem += linhaArtista(ranking[i], i + 1, "barra-bem");
+            }
+            if (htmlBem == "") {
+                htmlBem = `<li class="legenda">Jogue mais para descobrir.</li>`;
+            }
+
+            let htmlMal = `<li class="legenda">Jogue mais para descobrir.</li>`;
+            if (ranking.length > 3) {
+                let pior = ranking[ranking.length - 1];
+                htmlMal = linhaArtista(pior, "", "barra-mal");
+            }
+
+            ul_manda_bem.innerHTML = htmlBem;
+            ul_ouvir_mais.innerHTML = htmlMal;
+        }
+
+        function linhaArtista(artista, posicao, classeBarra) {
+            let htmlPosicao = "";
+            if (posicao != "") {
+                htmlPosicao = `<span class="posicao">${posicao}</span>`;
+            }
+            return `
+                <li>
+                    ${htmlPosicao}
+                    <div class="artista-info">
+                        <div class="artista-linha">
+                            <span class="artista-nome">${artista.nome}</span>
+                            <span class="artista-taxa">${artista.taxa}%</span>
+                        </div>
+                        <div class="barra"><div class="${classeBarra}" style="width: ${artista.taxa}%"></div></div>
+                        <span class="artista-detalhe">${artista.certas} de ${artista.total} perguntas</span>
+                    </div>
+                </li>`;
+        }
+
+        function mostrarUltimas(partidas) {
+            let html = "";
+            for (let i = partidas.length - 1; i >= 0 && i >= partidas.length - 5; i--) {
+                let dataBonita = new Date(partidas[i].data).toLocaleDateString("pt-BR");
+                html += `
+                    <tr>
+                        <td>${dataBonita}</td>
+                        <td><strong>${partidas[i].pontos}</strong></td>
+                        <td>${partidas[i].acertos}/10</td>
+                        <td>${partidas[i].maiorSequencia}</td>
+                        <td>${partidas[i].titulo}</td>
+                    </tr>`;
+            }
+            tbody_partidas.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
