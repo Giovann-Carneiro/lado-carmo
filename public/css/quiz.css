@@ -1,0 +1,344 @@
+.pagina-quiz {
+    height: 100svh;
+    overflow: hidden;
+}
+
+.pagina-quiz main {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--menu-h));
+}
+
+.pagina-quiz main > section {
+    flex: 1;
+    min-height: 0;
+}
+
+.pagina-quiz .tela-escondida {
+    display: none;
+}
+
+.recorde {
+    font-size: 15px;
+    color: var(--texto-suave);
+}
+
+.dica {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.abertura {
+    --texto-suave: rgba(239, 239, 201, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0 24px;
+    padding: 24px clamp(24px, 4vw, 56px);
+    border-radius: var(--raio-g);
+    text-align: center;
+    color: #EFEFC9;
+    background:
+        linear-gradient(rgba(47, 27, 26, 0.9), rgba(47, 27, 26, 0.8)),
+        var(--foto) center / cover;
+}
+
+.abertura-disco {
+    width: clamp(72px, 14svh, 130px);
+    margin-bottom: clamp(12px, 3svh, 28px);
+}
+
+.abertura .subtitulo {
+    margin: 8px 0 clamp(16px, 3.5svh, 32px);
+}
+
+.tipos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 clamp(16px, 3.5svh, 32px);
+    padding: 0;
+    list-style: none;
+}
+
+.tipos li {
+    padding: 10px 18px;
+    border: 1px solid rgba(239, 239, 201, 0.25);
+    border-radius: 999px;
+    background: rgba(239, 239, 201, 0.1);
+    font-size: 15px;
+}
+
+.abertura .recorde {
+    margin: 0 0 8px;
+}
+
+.abertura .dica {
+    min-height: 20px;
+    margin: 0 0 8px;
+}
+
+.placar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: clamp(12px, 3svh, 28px);
+    font-family: var(--fonte-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.placar p {
+    margin: 0 0 8px;
+}
+
+#span_pontos {
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+    text-transform: none;
+    color: #EFEFC9;
+}
+
+.tempo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: clamp(12px, 3svh, 32px);
+}
+
+.tempo-trilho {
+    flex: 1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--superficie);
+}
+
+.tempo-barra {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--coral);
+    transition: width 0.1s linear;
+}
+
+#span_tempo {
+    min-width: 40px;
+    text-align: right;
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+}
+
+.rodada {
+    display: grid;
+    grid-template-columns: min(380px, 44svh) 1fr;
+    gap: clamp(32px, 7vw, 120px);
+    align-items: center;
+    height: calc(100% - clamp(80px, 14svh, 130px));
+}
+
+.capa-quiz {
+    width: min(380px, 44svh);
+}
+
+.capa-quiz .capa {
+    border-radius: var(--raio-g);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.capa-quiz .foto-artista {
+    font-size: 96px;
+}
+
+.rodada-pergunta .display-m {
+    margin: 4px 0 0;
+    font-size: clamp(26px, 5svh, 44px);
+    line-height: 1.05;
+}
+
+.opcoes {
+    display: grid;
+    gap: clamp(6px, 1.2svh, 12px);
+    margin: clamp(12px, 2.5svh, 24px) 0 clamp(6px, 1svh, 12px);
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: clamp(8px, 1.6svh, 15px) 20px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+    font-size: clamp(15px, 2.2svh, 17px);
+    text-align: left;
+    cursor: pointer;
+}
+
+.opcao:hover {
+    border-color: var(--texto);
+}
+
+.opcao-letra {
+    font-family: var(--fonte-mono);
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.opcao.certa {
+    border-color: var(--acerto);
+    background: rgba(60, 138, 78, 0.2);
+}
+
+.opcao.errada {
+    border-color: var(--erro);
+    background: rgba(200, 51, 43, 0.2);
+}
+
+.opcao.apagada {
+    opacity: 0.4;
+}
+
+.pular {
+    border: none;
+    background: none;
+    color: var(--texto-suave);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.revelacao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+}
+
+.revelacao h3 {
+    margin: 2px 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(20px, 3.4svh, 30px);
+    line-height: 1.05;
+}
+
+.revelacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    margin: 0;
+    font-weight: 600;
+}
+
+.status.certo {
+    color: var(--acerto);
+}
+
+.status.errado {
+    color: var(--erro);
+}
+
+#tela_resultado:not(.tela-escondida) {
+    display: flex;
+    flex-direction: column;
+}
+
+.resultado-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(12px, 3svh, 32px) 0 clamp(8px, 2svh, 20px);
+}
+
+.resultado-topo .display-xl {
+    margin: 0;
+    font-size: clamp(56px, 12svh, 110px);
+    line-height: 0.9;
+}
+
+.resultado-topo .display-m {
+    margin: 4px 0;
+    font-size: clamp(24px, 4svh, 36px);
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.resumo div {
+    padding: clamp(10px, 2svh, 20px) 20px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+}
+
+.resumo strong {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: clamp(30px, 5.5svh, 44px);
+    line-height: 1;
+}
+
+.resumo span {
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.lista-resultado {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 0 32px;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista-resultado li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(4px, 0.9svh, 8px) 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.resultado-texto {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.lista-resultado li strong,
+.lista-resultado li .legenda {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lista-resultado li.errou strong {
+    color: var(--erro);
+}
+
+.resultado-botoes {
+    display: flex;
+    gap: 12px;
+    padding: clamp(12px, 2.5svh, 24px) 0;
+}
