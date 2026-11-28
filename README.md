@@ -16,19 +16,30 @@
 
 <img src=".github/readme/historia.png" alt="Maria do Carmo ao lado do toca-discos" width="100%">
 
-O Carmo reúne num só lugar os artistas da música brasileira, suas histórias e suas músicas, para despertar a curiosidade e incentivar a descoberta e a valorização desse universo.
+O Carmo é uma plataforma web que reúne, em um único lugar, artistas da música brasileira, suas trajetórias e suas obras. O objetivo é despertar a curiosidade do público e incentivar a descoberta e a valorização desse repertório.
 
-## O site
+## Funcionalidades
 
 <img src=".github/readme/galeria.png" alt="Telas do Carmo: início, artistas, página do Cazuza e quiz" width="100%">
 
-São 30 artistas de 6 gêneros, cada um com biografia, marcos, músicas e discos. No quiz *Adivinhe a música* são 10 rodadas de 15 segundos, com 100 pontos pelo acerto e até 150 pela rapidez. Quem tem conta guarda as partidas no histórico, com gráficos da sua evolução.
+- **Catálogo de artistas:** 30 artistas de 6 gêneros, com biografia, marcos da carreira, músicas de destaque e discografia principal.
+- **Quiz *Adivinhe a música*:** partidas de 10 rodadas com 15 segundos cada, com perguntas sobre letras e sobre os artistas.
+- **Histórico do usuário:** partidas salvas por conta, com gráficos de evolução e desempenho por artista.
+- **Cadastro e autenticação:** criação de conta e login integrados à API.
 
-## Como rodar
+## Decisões do projeto
+
+- **Pontuação por desempenho:** cada acerto vale 100 pontos, com bônus de até 150 pontos proporcional à rapidez da resposta.
+- **Classificação ao final da partida:** o usuário recebe um título de acordo com o número de acertos, de *Turista musical* a *Enciclopédia da MPB*.
+- **Sorteio sem repetição:** cada partida seleciona 10 perguntas distintas de um banco de 56.
+- **Registro detalhado das respostas:** além do placar, cada resposta é armazenada, o que permite identificar os artistas com maior e menor índice de acerto.
+- **Validação em duas camadas:** os dados de cadastro são validados no front-end e novamente no servidor, e as senhas são armazenadas com hash SHA-256.
+
+## Como executar
 
 **Pré-requisitos:** [Node.js](https://nodejs.org/) e [MySQL](https://dev.mysql.com/downloads/).
 
-**1. Baixar o projeto**
+**1. Clonar o repositório e instalar as dependências**
 
 ```bash
 git clone https://github.com/Giovann-Carneiro/lado-carmo.git
@@ -36,12 +47,12 @@ cd lado-carmo
 npm install
 ```
 
-**2. Criar o banco:** execute os scripts de `src/database` nesta ordem: `script-carmo.sql`, `dados-carmo.sql` e `perguntas-carmo.sql`.
+**2. Criar o banco de dados:** execute os scripts de `src/database` na seguinte ordem: `script-carmo.sql`, `dados-carmo.sql` e `perguntas-carmo.sql`.
 
 > [!WARNING]
-> O primeiro script começa com `DROP DATABASE IF EXISTS carmo`. Se o banco já existir, ele é apagado, junto com as contas e as partidas.
+> O script `script-carmo.sql` executa `DROP DATABASE IF EXISTS carmo`. Caso o banco já exista, todos os dados, incluindo contas e partidas, serão apagados.
 
-**3. Configurar:** copie `.env.exemplo` com o nome `.env.dev` e preencha com os dados do seu MySQL:
+**3. Configurar as variáveis de ambiente:** crie o arquivo `.env.dev` a partir do `.env.exemplo` e preencha com as credenciais do seu MySQL:
 
 ```ini
 AMBIENTE_PROCESSO=desenvolvimento
@@ -56,13 +67,13 @@ APP_PORT=3333
 APP_HOST=localhost
 ```
 
-**4. Ligar o servidor**
+**4. Iniciar o servidor**
 
 ```bash
 npm start
 ```
 
-Abra o endereço que aparece no terminal (com a configuração acima, `http://localhost:3333`).
+A aplicação ficará disponível no endereço exibido no terminal (com a configuração acima, `http://localhost:3333`).
 
 ## Arquitetura
 
@@ -75,63 +86,6 @@ flowchart LR
     D --> E[("MySQL")]
 ```
 
-## Banco de dados
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFEFC9', 'primaryTextColor': '#2F1B1A', 'primaryBorderColor': '#640017', 'lineColor': '#E2323F'}}}%%
-erDiagram
-    usuario  ||--o{ partida : joga
-    partida  ||--o{ resposta : tem
-    pergunta ||--o{ resposta : recebe
-    artista  ||--o{ pergunta : tema
-    artista  ||--o{ artista_genero : possui
-    genero   ||--o{ artista_genero : classifica
-
-    usuario {
-        int id PK
-        varchar nome
-        varchar email UK
-        char senha
-        datetime data_cadastro
-    }
-    partida {
-        int id PK
-        int fk_usuario FK
-        datetime data
-        int pontos
-        int acertos
-        int maior_sequencia
-        varchar titulo
-    }
-    resposta {
-        int id PK
-        int fk_partida FK
-        int fk_pergunta FK
-        tinyint acertou
-        decimal tempo_resposta
-    }
-    pergunta {
-        int id PK
-        varchar tipo
-        varchar enunciado
-        int fk_artista FK
-    }
-    artista {
-        int id PK
-        varchar codigo UK
-        varchar nome
-    }
-    genero {
-        int id PK
-        varchar codigo UK
-        varchar nome
-    }
-    artista_genero {
-        int fk_artista PK, FK
-        int fk_genero PK, FK
-    }
-```
-
 ## API
 
 | Método | Rota | O que faz |
@@ -141,7 +95,7 @@ erDiagram
 | ![POST](https://img.shields.io/badge/POST-640017?style=flat-square) | `/partidas/salvar` | Salva a partida e as 10 respostas |
 | ![GET](https://img.shields.io/badge/GET-1F5A85?style=flat-square) | `/partidas/listar/:idUsuario` | Lista as partidas de uma pessoa |
 
-As consultas usam parâmetros (`?`) contra SQL injection, a senha é guardada como hash SHA-256 e o cadastro é validado na tela e no servidor.
+Todas as consultas ao banco utilizam parâmetros (`?`), prevenindo ataques de SQL injection.
 
 ---
 
