@@ -51,3 +51,36 @@ INSERT INTO artista_genero (fk_artista, fk_genero) VALUES
     (16, 6),
     (17, 6),
     (18, 3);
+
+-- Artistas novos
+INSERT INTO artista (id, codigo, nome) VALUES
+    (19, 'o-rappa', 'O Rappa'),
+    (20, 'rubel', 'Rubel'),
+    (21, 'titas', 'Titãs'),
+    (22, 'alceu-valenca', 'Alceu Valença'),
+    (23, 'raul-seixas', 'Raul Seixas'),
+    (24, 'marisa-monte', 'Marisa Monte'),
+    (25, 'vanessa-da-mata', 'Vanessa da Mata'),
+    (26, 'capital-inicial', 'Capital Inicial'),
+    (27, 'marina-lima', 'Marina Lima'),
+    (28, 'gonzaguinha', 'Gonzaguinha'),
+    (29, 'barao-vermelho', 'Barão Vermelho'),
+    (30, 'lulu-santos', 'Lulu Santos');
+
+INSERT INTO artista_genero (fk_artista, fk_genero) VALUES
+    (19, 3),
+    (20, 1),
+    (21, 3),
+    (22, 1),
+    (22, 6),
+    (23, 3),
+    (24, 1),
+    (25, 1),
+    (26, 3),
+    (27, 1),
+    (27, 3),
+    (28, 1),
+    (28, 4),
+    (29, 3),
+    (30, 3),
+    (30, 1);

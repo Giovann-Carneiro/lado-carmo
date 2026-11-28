@@ -646,6 +646,438 @@ let artistas = [
             { titulo: "Pelados em Santos", ano: 1995, relevancia: "O maior sucesso da banda e a música mais lembrada até hoje." },
             { titulo: "Vira-Vira", ano: 1995, relevancia: "Brincadeira com o vira português que tocou em todas as rádios." }
         ]
+    },
+    {
+        id: "o-rappa",
+        nome: "O Rappa",
+        iniciais: "OR",
+        generos: ["rock-brasileiro"],
+        cor: "ferrugem",
+        imagem: "img/artistas/orappa2.jpg",
+        origem: "Rio de Janeiro, RJ",
+        atividade: "1993 – 2018",
+        paleta: { escuro: "#12100E", medio: "#33281C", realce: "#D9A15C" },
+        fotos: ["img/artistas/o rappa.jpg", "img/artistas/orappa3.jpg"],
+        bio: [
+            "A banda carioca que misturou rock, reggae e rap para falar da vida nas periferias.",
+            "O Rappa se formou no Rio de Janeiro em 1993, com Marcelo Falcão nos vocais e Marcelo Yuka na bateria e em muitas das letras.",
+            "Em \"Rappa Mundi\" e \"Lado B Lado A\", a banda juntou grooves pesados e letras sobre violência, desigualdade e fé. As atividades foram encerradas em 2018."
+        ],
+        marcos: [
+            { ano: 1994, titulo: "Lança o primeiro disco", texto: "\"O Rappa\" apresenta a mistura de reggae, rock e rap." },
+            { ano: 1996, titulo: "Lança \"Rappa Mundi\"", texto: "Traz \"Pescador de Ilusões\" e leva a banda às rádios." },
+            { ano: 1999, titulo: "Lança \"Lado B Lado A\"", texto: "Traz \"Minha Alma\" e \"Me Deixa\"." },
+            { ano: 2018, titulo: "Fim das atividades", texto: "A banda faz os últimos shows." }
+        ],
+        albuns: [
+            { id: "rp-1994", titulo: "O Rappa", ano: 1994, cor: "papel", forma: "sol", imagem: "img/discos/rp-1994.jpg",
+              faixas: ["Todo Camburão Tem um Pouco de Navio Negreiro", "Candidato Caô Caô"] },
+            { id: "rp-mundi", titulo: "Rappa Mundi", ano: 1996, cor: "sol", forma: "listras", imagem: "img/discos/rp-mundi.jpg",
+              faixas: ["Pescador de Ilusões", "A Feira", "Miséria S.A."] },
+            { id: "rp-lado-b", titulo: "Lado B Lado A", ano: 1999, cor: "lirio", forma: "circulo", imagem: "img/discos/rp-lado-b.jpg",
+              faixas: ["Minha Alma (A Paz Que Eu Não Quero)", "Me Deixa", "O Que Sobrou do Céu"] }
+        ],
+        musicas: [
+            { titulo: "Pescador de Ilusões", ano: 1996, relevancia: "Um dos maiores sucessos da banda, sobre não desistir." },
+            { titulo: "Minha Alma (A Paz Que Eu Não Quero)", ano: 1999, relevancia: "Questiona a paz que só existe para quem fica calado." },
+            { titulo: "Me Deixa", ano: 1999, relevancia: "Outro sucesso do disco Lado B Lado A." }
+        ]
+    },
+    {
+        id: "rubel",
+        nome: "Rubel",
+        iniciais: "R",
+        generos: ["mpb"],
+        cor: "papel",
+        imagem: "img/artistas/rubel.jpg",
+        origem: "Volta Redonda, RJ",
+        atividade: "2013 – hoje",
+        paleta: { escuro: "#0E0A24", medio: "#2A1F6B", realce: "#9C8CFF" },
+        fotos: ["img/artistas/rubel3.jpg", "img/artistas/rubel2.jpg"],
+        bio: [
+            "Cantor e compositor que renovou a canção brasileira com histórias delicadas e arranjos que passam do folk ao forró.",
+            "Nascido em Volta Redonda, mudou-se ainda criança para o Rio. Gravou o primeiro disco, \"Pearl\", em casa, quando estudava nos Estados Unidos.",
+            "\"Quando Bate Aquela Saudade\" se espalhou pela internet. Depois vieram \"Casas\", mais perto do hip-hop, e \"As Palavras\", um mergulho em ritmos brasileiros."
+        ],
+        marcos: [
+            { ano: 2013, titulo: "Lança \"Pearl\"", texto: "Primeiro disco, gravado em Austin, nos Estados Unidos." },
+            { ano: 2018, titulo: "Lança \"Casas\"", texto: "Tem participações de Emicida e Rincon Sapiência." },
+            { ano: 2023, titulo: "Lança \"As Palavras\"", texto: "Disco duplo com forró, samba e MPB." }
+        ],
+        albuns: [
+            { id: "rb-pearl", titulo: "Pearl", ano: 2013, cor: "papel", forma: "onda", imagem: "img/discos/rb-pearl.jpg",
+              faixas: ["Quando Bate Aquela Saudade", "O Velho e o Mar", "Ben"] },
+            { id: "rb-casas", titulo: "Casas", ano: 2018, cor: "anil", forma: "listras", imagem: "img/discos/rb-casas.jpg",
+              faixas: ["Partilhar", "Colégio", "Mantra"] },
+            { id: "rb-palavras", titulo: "As Palavras, Vol. 1 & 2", ano: 2023, cor: "anil", forma: "circulo", imagem: "img/discos/rb-palavras.jpg",
+              faixas: ["Toda Beleza", "Torto Arado", "Forró Violento"] }
+        ],
+        musicas: [
+            { titulo: "Quando Bate Aquela Saudade", ano: 2013, relevancia: "A canção que tornou Rubel conhecido pela internet." },
+            { titulo: "Partilhar", ano: 2018, relevancia: "Uma das músicas mais queridas do disco Casas." },
+            { titulo: "Mantra", ano: 2018, relevancia: "Parceria com o rapper Emicida." }
+        ]
+    },
+    {
+        id: "titas",
+        nome: "Titãs",
+        iniciais: "T",
+        generos: ["rock-brasileiro"],
+        cor: "veludo",
+        imagem: "img/artistas/titas.jpg",
+        origem: "São Paulo, SP",
+        atividade: "1982 – hoje",
+        paleta: { escuro: "#1E0807", medio: "#5A1C18", realce: "#E8705A" },
+        fotos: ["img/artistas/titas2.jpg", "img/artistas/titas3.jpg"],
+        bio: [
+            "Banda paulistana de muitas vozes, que levou ao rock brasileiro crítica, poesia e peso.",
+            "Os Titãs surgiram em São Paulo no começo dos anos 80, com vários integrantes se revezando nos vocais.",
+            "\"Cabeça Dinossauro\", de 1986, é um marco do rock nacional. Em 1997, o \"Acústico MTV\" apresentou a banda a um novo público."
+        ],
+        marcos: [
+            { ano: 1984, titulo: "Lança o primeiro disco", texto: "Traz \"Sonífera Ilha\"." },
+            { ano: 1986, titulo: "Lança \"Cabeça Dinossauro\"", texto: "Disco pesado e crítico, com \"Polícia\" e \"Família\"." },
+            { ano: 1989, titulo: "Lança \"Õ Blésq Blom\"", texto: "Traz \"Flores\" e \"O Pulso\"." },
+            { ano: 1997, titulo: "Grava o \"Acústico MTV\"", texto: "Um dos discos de maior sucesso da banda." }
+        ],
+        albuns: [
+            { id: "tt-cabeca", titulo: "Cabeça Dinossauro", ano: 1986, cor: "papel", forma: "sol", imagem: "img/discos/tt-cabeca.jpg",
+              faixas: ["Polícia", "Família", "Homem Primata", "Bichos Escrotos"] },
+            { id: "tt-jesus", titulo: "Jesus Não Tem Dentes no País dos Banguelas", ano: 1987, cor: "papel", forma: "listras", imagem: "img/discos/tt-jesus.jpg",
+              faixas: ["Comida", "Diversão", "Lugar Nenhum"] },
+            { id: "tt-blesq", titulo: "Õ Blésq Blom", ano: 1989, cor: "sol", forma: "circulo", imagem: "img/discos/tt-blesq.jpg",
+              faixas: ["Flores", "O Pulso", "Miséria"] }
+        ],
+        musicas: [
+            { titulo: "Polícia", ano: 1986, relevancia: "Rock direto que virou símbolo do disco Cabeça Dinossauro." },
+            { titulo: "Comida", ano: 1987, relevancia: "\"A gente não quer só comida\": um pedido por arte e diversão." },
+            { titulo: "Flores", ano: 1989, relevancia: "Um dos sucessos de Õ Blésq Blom." }
+        ]
+    },
+    {
+        id: "alceu-valenca",
+        nome: "Alceu Valença",
+        iniciais: "AV",
+        generos: ["mpb", "forro"],
+        cor: "sol",
+        imagem: "img/artistas/alceu.jpg",
+        origem: "São Bento do Una, PE",
+        atividade: "1972 – hoje",
+        paleta: { escuro: "#14150A", medio: "#4A3A10", realce: "#E8A93A" },
+        fotos: ["img/artistas/alceu2.jpg", "img/artistas/alceu3.jpg"],
+        bio: [
+            "Voz do Nordeste que mistura frevo, forró, maracatu e rock com poesia.",
+            "Nascido em São Bento do Una, no agreste de Pernambuco, cresceu ouvindo cantadores e violeiros.",
+            "Nos anos 80, emplacou sucessos como \"Coração Bobo\", \"Tropicana\" e \"Anunciação\", que seguem cantados em todo o país."
+        ],
+        marcos: [
+            { ano: 1974, titulo: "Lança \"Molhado de Suor\"", texto: "Primeiro disco solo." },
+            { ano: 1980, titulo: "Lança \"Coração Bobo\"", texto: "A faixa-título faz sucesso no país." },
+            { ano: 1982, titulo: "Lança \"Cavalo de Pau\"", texto: "Traz \"Tropicana\" e \"Como Dois Animais\"." },
+            { ano: 1983, titulo: "Lança \"Anunciação\"", texto: "Vira um de seus maiores clássicos." }
+        ],
+        albuns: [
+            { id: "av-molhado", titulo: "Molhado de Suor", ano: 1974, cor: "papel", forma: "onda", imagem: "img/discos/av-molhado.jpg",
+              faixas: ["Borboleta", "Dia Branco", "Papagaio do Futuro"] },
+            { id: "av-coracao", titulo: "Coração Bobo", ano: 1980, cor: "sol", forma: "circulo", imagem: "img/discos/av-coracao.jpg",
+              faixas: ["Coração Bobo", "Na Primeira Manhã"] },
+            { id: "av-cavalo", titulo: "Cavalo de Pau", ano: 1982, cor: "lirio", forma: "listras", imagem: "img/discos/av-cavalo.jpg",
+              faixas: ["Tropicana (Morena Tropicana)", "Como Dois Animais", "Pelas Ruas Que Andei"] }
+        ],
+        musicas: [
+            { titulo: "Coração Bobo", ano: 1980, relevancia: "Um dos primeiros grandes sucessos de Alceu." },
+            { titulo: "Tropicana (Morena Tropicana)", ano: 1982, relevancia: "Cheia de frutas e sabores do Nordeste." },
+            { titulo: "Anunciação", ano: 1983, relevancia: "Clássico cantado em coro até hoje." }
+        ]
+    },
+    {
+        id: "raul-seixas",
+        nome: "Raul Seixas",
+        iniciais: "RS",
+        generos: ["rock-brasileiro"],
+        cor: "lirio",
+        imagem: "img/artistas/raulseixas.jpg",
+        origem: "Salvador, BA",
+        atividade: "1968 – 1989",
+        paleta: { escuro: "#1F1003", medio: "#5C3208", realce: "#FFC23D" },
+        fotos: ["img/artistas/raulseixas2.jpg", "img/artistas/raulseixas3.jpg"],
+        bio: [
+            "O Maluco Beleza juntou rock, baião e filosofia e virou um dos maiores nomes do rock brasileiro.",
+            "Nascido em Salvador, cresceu apaixonado pelo rock de Elvis Presley. Nos anos 70, formou com Paulo Coelho uma das parcerias mais marcantes da época.",
+            "Com \"Ouro de Tolo\", \"Gita\" e \"Tente Outra Vez\", falou de liberdade e questionou o jeito certo de viver. Morreu em 1989."
+        ],
+        marcos: [
+            { ano: 1973, titulo: "Lança \"Krig-ha, Bandolo!\"", texto: "Traz \"Ouro de Tolo\" e \"Metamorfose Ambulante\"." },
+            { ano: 1974, titulo: "Lança \"Gita\"", texto: "A faixa-título vira um de seus maiores sucessos." },
+            { ano: 1975, titulo: "Lança \"Novo Aeon\"", texto: "Traz \"Tente Outra Vez\"." },
+            { ano: 1989, titulo: "Morre em São Paulo", texto: "Em 21 de agosto, aos 44 anos." }
+        ],
+        albuns: [
+            { id: "rs-krig", titulo: "Krig-ha, Bandolo!", ano: 1973, cor: "sol", forma: "sol", imagem: "img/discos/rs-krig.jpg",
+              faixas: ["Ouro de Tolo", "Metamorfose Ambulante", "Mosca na Sopa", "Al Capone"] },
+            { id: "rs-gita", titulo: "Gita", ano: 1974, cor: "lirio", forma: "circulo", imagem: "img/discos/rs-gita.jpg",
+              faixas: ["Gita", "Sociedade Alternativa", "Medo da Chuva", "O Trem das 7"] },
+            { id: "rs-aeon", titulo: "Novo Aeon", ano: 1975, cor: "sol", forma: "onda", imagem: "img/discos/rs-aeon.jpg",
+              faixas: ["Tente Outra Vez", "A Maçã", "Rock do Diabo"] }
+        ],
+        musicas: [
+            { titulo: "Gita", ano: 1974, relevancia: "Parceria com Paulo Coelho, inspirada em um texto sagrado indiano. É a faixa-título do disco." },
+            { titulo: "Ouro de Tolo", ano: 1973, relevancia: "Ironiza a ideia de que dinheiro e conforto bastam." },
+            { titulo: "Metamorfose Ambulante", ano: 1973, relevancia: "Um hino à liberdade de mudar de ideia." },
+            { titulo: "Tente Outra Vez", ano: 1975, relevancia: "Canção de esperança e recomeço." }
+        ]
+    },
+    {
+        id: "marisa-monte",
+        nome: "Marisa Monte",
+        iniciais: "MM",
+        generos: ["mpb"],
+        cor: "anil",
+        imagem: "img/artistas/marisamonte.jpg",
+        origem: "Rio de Janeiro, RJ",
+        atividade: "1987 – hoje",
+        paleta: { escuro: "#1F0C08", medio: "#5A2418", realce: "#E8744F" },
+        fotos: ["img/artistas/marisamonte3.jpg", "img/artistas/marisamonte2.jpg"],
+        bio: [
+            "Uma das grandes vozes da MPB, que une samba, pop e tradição com elegância.",
+            "Estudou canto lírico e passou um tempo na Itália antes de voltar ao Rio e conquistar o público nos palcos.",
+            "Além dos discos solo, formou os Tribalistas com Arnaldo Antunes e Carlinhos Brown, em 2002."
+        ],
+        marcos: [
+            { ano: 1989, titulo: "Lança \"MM\"", texto: "Primeiro disco, gravado ao vivo, com \"Bem Que Se Quis\"." },
+            { ano: 1991, titulo: "Lança \"Mais\"", texto: "Traz \"Beija Eu\" e \"Ainda Lembro\"." },
+            { ano: 1994, titulo: "Lança \"Verde, Anil, Amarelo, Cor-de-Rosa e Carvão\"", texto: "Aproxima o pop do samba." },
+            { ano: 2002, titulo: "Forma os Tribalistas", texto: "Com Arnaldo Antunes e Carlinhos Brown." }
+        ],
+        albuns: [
+            { id: "mm-mm", titulo: "MM", ano: 1989, cor: "anil", forma: "circulo", imagem: "img/discos/mm-mm.jpg",
+              faixas: ["Bem Que Se Quis", "Comida", "Chocolate"] },
+            { id: "mm-mais", titulo: "Mais", ano: 1991, cor: "papel", forma: "listras", imagem: "img/discos/mm-mais.jpg",
+              faixas: ["Beija Eu", "Ainda Lembro", "Diariamente"] },
+            { id: "mm-rosa", titulo: "Verde, Anil, Amarelo, Cor-de-Rosa e Carvão", ano: 1994, cor: "lirio", forma: "onda", imagem: "img/discos/mm-rosa.jpg",
+              faixas: ["Segue o Seco", "Na Estrada", "Dança da Solidão"] }
+        ],
+        musicas: [
+            { titulo: "Bem Que Se Quis", ano: 1989, relevancia: "O primeiro grande sucesso de Marisa." },
+            { titulo: "Beija Eu", ano: 1991, relevancia: "Um dos clássicos do disco Mais." },
+            { titulo: "Segue o Seco", ano: 1994, relevancia: "Fala da seca com força e poesia." }
+        ]
+    },
+    {
+        id: "vanessa-da-mata",
+        nome: "Vanessa da Mata",
+        iniciais: "VM",
+        generos: ["mpb"],
+        cor: "lirio",
+        imagem: "img/artistas/vanessada.jpg",
+        origem: "Alto Garças, MT",
+        atividade: "2002 – hoje",
+        paleta: { escuro: "#150A06", medio: "#4A1E0C", realce: "#F08A3C" },
+        fotos: ["img/artistas/vanessada3.jpg", "img/artistas/vanessa2.jpg"],
+        bio: [
+            "Cantora e compositora de Mato Grosso, de voz suave e canções que misturam MPB, pop e ritmos brasileiros.",
+            "Saiu de Alto Garças ainda adolescente e ficou conhecida primeiro como compositora, gravada por outras vozes.",
+            "Estreou em disco em 2002. Em 2007, \"Sim\" trouxe \"Boa Sorte\", com Ben Harper, e \"Amado\"."
+        ],
+        marcos: [
+            { ano: 2002, titulo: "Lança o primeiro disco", texto: "Traz \"Não Me Deixe Só\"." },
+            { ano: 2004, titulo: "Lança \"Essa Boneca Tem Manual\"", texto: "Traz \"Ai, Ai, Ai...\"." },
+            { ano: 2007, titulo: "Lança \"Sim\"", texto: "Com \"Boa Sorte\" e \"Amado\"." }
+        ],
+        albuns: [
+            { id: "vm-2002", titulo: "Vanessa da Mata", ano: 2002, cor: "papel", forma: "sol", imagem: "img/discos/vm-2002.jpg",
+              faixas: ["Não Me Deixe Só", "Onde Ir", "Nossa Canção"] },
+            { id: "vm-boneca", titulo: "Essa Boneca Tem Manual", ano: 2004, cor: "ferrugem", forma: "circulo", imagem: "img/discos/vm-boneca.jpg",
+              faixas: ["Ai, Ai, Ai...", "Ainda Bem", "Eu Sou Neguinha?"] },
+            { id: "vm-sim", titulo: "Sim", ano: 2007, cor: "lirio", forma: "onda", imagem: "img/discos/vm-sim.jpg",
+              faixas: ["Boa Sorte / Good Luck", "Amado", "Vermelho"] }
+        ],
+        musicas: [
+            { titulo: "Não Me Deixe Só", ano: 2002, relevancia: "Abriu o caminho de Vanessa como cantora." },
+            { titulo: "Ai, Ai, Ai...", ano: 2004, relevancia: "Sucesso leve e dançante nas rádios." },
+            { titulo: "Boa Sorte / Good Luck", ano: 2007, relevancia: "Dueto em português e inglês com Ben Harper." },
+            { titulo: "Amado", ano: 2007, relevancia: "Canção romântica muito conhecida." }
+        ]
+    },
+    {
+        id: "capital-inicial",
+        nome: "Capital Inicial",
+        iniciais: "CI",
+        generos: ["rock-brasileiro"],
+        cor: "anil",
+        imagem: "img/artistas/capitaoini.jpg",
+        origem: "Brasília, DF",
+        atividade: "1982 – hoje",
+        paleta: { escuro: "#0B0B0C", medio: "#232326", realce: "#C9CCD6" },
+        fotos: ["img/artistas/capitaoini3.jpg", "img/artistas/capitaoini2.jpg"],
+        bio: [
+            "Uma das bandas que saíram de Brasília nos anos 80 e marcaram o rock brasileiro.",
+            "O Capital Inicial se formou em 1982, na mesma cena que revelou a Legião Urbana. Dinho Ouro Preto é a voz da banda.",
+            "Em 2000, o \"Acústico MTV\" levou a banda a uma nova geração."
+        ],
+        marcos: [
+            { ano: 1986, titulo: "Lança o primeiro disco", texto: "Traz \"Música Urbana\", \"Fátima\" e \"Veraneio Vascaína\"." },
+            { ano: 2000, titulo: "Grava o \"Acústico MTV\"", texto: "Traz \"Tudo Que Vai\" e \"Natasha\"." },
+            { ano: 2002, titulo: "Lança \"Rosas e Vinho Tinto\"", texto: "Traz \"À Sua Maneira\"." }
+        ],
+        albuns: [
+            { id: "ci-1986", titulo: "Capital Inicial", ano: 1986, cor: "papel", forma: "listras", imagem: "img/discos/ci-1986.jpg",
+              faixas: ["Música Urbana", "Fátima", "Veraneio Vascaína"] },
+            { id: "ci-acustico", titulo: "Acústico MTV", ano: 2000, cor: "sol", forma: "circulo", imagem: "img/discos/ci-acustico.jpg",
+              faixas: ["Primeiros Erros", "Natasha", "Tudo Que Vai"] },
+            { id: "ci-rosas", titulo: "Rosas e Vinho Tinto", ano: 2002, cor: "ferrugem", forma: "onda", imagem: "img/discos/ci-rosas.jpg",
+              faixas: ["À Sua Maneira", "Como Devia Estar", "Olhos Vermelhos"] }
+        ],
+        musicas: [
+            { titulo: "Música Urbana", ano: 1986, relevancia: "Retrato da vida na cidade, do primeiro disco." },
+            { titulo: "Primeiros Erros", ano: 2000, relevancia: "Canção de Kiko Zambianchi que ganhou nova vida no Acústico." },
+            { titulo: "Natasha", ano: 2000, relevancia: "Um dos sucessos do Acústico." },
+            { titulo: "À Sua Maneira", ano: 2002, relevancia: "Versão em português de \"De Música Ligera\", do Soda Stereo." }
+        ]
+    },
+    {
+        id: "marina-lima",
+        nome: "Marina Lima",
+        iniciais: "ML",
+        generos: ["mpb", "rock-brasileiro"],
+        cor: "veludo",
+        imagem: "img/artistas/marinalima.jpg",
+        origem: "Rio de Janeiro, RJ",
+        atividade: "1979 – hoje",
+        paleta: { escuro: "#0E1620", medio: "#2B3F55", realce: "#D9C58F" },
+        fotos: ["img/artistas/marinalima3.jpg", "img/artistas/marinalima2.jpg"],
+        bio: [
+            "Cantora e compositora que deu ao pop brasileiro um som sofisticado e sensual.",
+            "Nascida no Rio, passou parte da infância nos Estados Unidos. Compôs muitas músicas com o irmão, o poeta Antonio Cicero.",
+            "Nos anos 80, firmou-se com \"Fullgás\". Em 1991, gravou \"Não Sei Dançar\", uma de suas canções mais lembradas."
+        ],
+        marcos: [
+            { ano: 1979, titulo: "Lança o primeiro disco", texto: "\"Simples Como Fogo\"." },
+            { ano: 1984, titulo: "Lança \"Fullgás\"", texto: "A faixa-título vira marca da cantora." },
+            { ano: 1987, titulo: "Lança \"Virgem\"", texto: "Traz \"Uma Noite e 1/2\"." },
+            { ano: 1991, titulo: "Grava \"Não Sei Dançar\"", texto: "No disco \"Marina Lima\"." }
+        ],
+        albuns: [
+            { id: "ml-fullgas", titulo: "Fullgás", ano: 1984, cor: "anil", forma: "onda", imagem: "img/discos/ml-fullgas.jpg",
+              faixas: ["Fullgás", "Me Chama", "Mesmo Que Seja Eu"] },
+            { id: "ml-virgem", titulo: "Virgem", ano: 1987, cor: "sol", forma: "sol", imagem: "img/discos/ml-virgem.jpg",
+              faixas: ["Uma Noite e 1/2", "Virgem", "Preciso Dizer Que Te Amo"] },
+            { id: "ml-1991", titulo: "Marina Lima", ano: 1991, cor: "lirio", forma: "circulo", imagem: "img/discos/ml-1991.jpg",
+              faixas: ["Não Sei Dançar", "Grávida", "Acontecimentos"] }
+        ],
+        musicas: [
+            { titulo: "Não Sei Dançar", ano: 1991, relevancia: "Composição de Alvin L, íntima e delicada, uma das marcas de Marina." },
+            { titulo: "Fullgás", ano: 1984, relevancia: "Parceria com Antonio Cicero que definiu o pop dela." },
+            { titulo: "Uma Noite e 1/2", ano: 1987, relevancia: "Sucesso de verão do disco Virgem." }
+        ]
+    },
+    {
+        id: "gonzaguinha",
+        nome: "Gonzaguinha",
+        iniciais: "GZ",
+        generos: ["mpb", "samba"],
+        cor: "sol",
+        imagem: "img/artistas/gonzaguinha.jpg",
+        origem: "Rio de Janeiro, RJ",
+        atividade: "1973 – 1991",
+        paleta: { escuro: "#1C120C", medio: "#4F3322", realce: "#D8A878" },
+        fotos: ["img/artistas/gonzaguinha3.jpg", "img/artistas/gonzaguinha2.jpg"],
+        bio: [
+            "Compositor de canções fortes e afetivas, que cantou o povo, a luta e a alegria de viver.",
+            "Filho de Luiz Gonzaga, cresceu no morro de São Carlos, no Rio. Fez canções de protesto durante a ditadura militar.",
+            "Depois vieram sambas e canções cheias de esperança, como \"O Que É, O Que É\". Morreu em um acidente de carro em 1991."
+        ],
+        marcos: [
+            { ano: 1979, titulo: "Lança \"Gonzaguinha da Vida\"", texto: "Traz \"Explode Coração\"." },
+            { ano: 1981, titulo: "Turnê com o pai", texto: "\"A Vida do Viajante\" une pai e filho no palco." },
+            { ano: 1982, titulo: "Lança \"Caminhos do Coração\"", texto: "Traz \"O Que É, O Que É\"." },
+            { ano: 1991, titulo: "Morre no Paraná", texto: "Em um acidente de carro, aos 45 anos." }
+        ],
+        albuns: [
+            { id: "gz-vida", titulo: "Gonzaguinha da Vida", ano: 1979, cor: "papel", forma: "sol", imagem: "img/discos/gz-vida.jpg",
+              faixas: ["Não Dá Mais pra Segurar (Explode Coração)", "Com a Perna no Mundo", "Diga Lá, Coração"] },
+            { id: "gz-comeco", titulo: "De Volta ao Começo", ano: 1980, cor: "sol", forma: "listras", imagem: "img/discos/gz-comeco.jpg",
+              faixas: ["Sangrando", "E Vamos à Luta", "Grito de Alerta"] },
+            { id: "gz-caminhos", titulo: "Caminhos do Coração", ano: 1982, cor: "lirio", forma: "onda", imagem: "img/discos/gz-caminhos.jpg",
+              faixas: ["O Que É, O Que É", "Maravida", "Caminhos do Coração"] }
+        ],
+        musicas: [
+            { titulo: "O Que É, O Que É", ano: 1982, relevancia: "Samba que celebra a vida e ainda é cantado em festas." },
+            { titulo: "Explode Coração", ano: 1979, relevancia: "Canção de amor intensa, conhecida também na voz de Maria Bethânia." },
+            { titulo: "Sangrando", ano: 1980, relevancia: "Fala da entrega de quem canta." }
+        ]
+    },
+    {
+        id: "barao-vermelho",
+        nome: "Barão Vermelho",
+        iniciais: "BV",
+        generos: ["rock-brasileiro"],
+        cor: "ferrugem",
+        imagem: "img/artistas/baraovermelho.jpg",
+        origem: "Rio de Janeiro, RJ",
+        atividade: "1981 – hoje",
+        paleta: { escuro: "#220506", medio: "#6E1012", realce: "#FF5A4A" },
+        fotos: ["img/artistas/baraovermelho2.jpg", "img/artistas/baraovermelho3.jpg"],
+        bio: [
+            "Banda carioca de rock e blues que revelou Cazuza e Frejat.",
+            "O Barão Vermelho se formou no Rio em 1981 e lançou o primeiro disco no ano seguinte, com Cazuza nos vocais.",
+            "Com a saída de Cazuza, em 1985, o guitarrista Frejat assumiu a voz e a banda seguiu em frente."
+        ],
+        marcos: [
+            { ano: 1982, titulo: "Lança o primeiro disco", texto: "Traz \"Todo Amor Que Houver Nessa Vida\"." },
+            { ano: 1984, titulo: "Lança \"Maior Abandonado\"", texto: "Com \"Bete Balanço\"." },
+            { ano: 1985, titulo: "Toca no Rock in Rio", texto: "No mesmo ano, Cazuza segue carreira solo." },
+            { ano: 1988, titulo: "Lança \"Carnaval\"", texto: "Traz \"Pense e Dance\"." }
+        ],
+        albuns: [
+            { id: "bv-1982", titulo: "Barão Vermelho", ano: 1982, cor: "papel", forma: "listras", imagem: "img/discos/bv-1982.jpg",
+              faixas: ["Todo Amor Que Houver Nessa Vida", "Down em Mim", "Bilhetinho Azul"] },
+            { id: "bv-maior", titulo: "Maior Abandonado", ano: 1984, cor: "lirio", forma: "circulo", imagem: "img/discos/bv-maior.jpg",
+              faixas: ["Maior Abandonado", "Bete Balanço", "Por Que a Gente É Assim?"] },
+            { id: "bv-carnaval", titulo: "Carnaval", ano: 1988, cor: "sol", forma: "onda", imagem: "img/discos/bv-carnaval.jpg",
+              faixas: ["Pense e Dance", "Lente", "Carnaval"] }
+        ],
+        musicas: [
+            { titulo: "Bete Balanço", ano: 1984, relevancia: "Feita para o filme de mesmo nome e um grande sucesso da banda." },
+            { titulo: "Maior Abandonado", ano: 1984, relevancia: "Faixa-título do disco, com a pegada blues-rock do grupo." },
+            { titulo: "Todo Amor Que Houver Nessa Vida", ano: 1982, relevancia: "Uma das canções mais bonitas de Cazuza e Frejat." },
+            { titulo: "Pense e Dance", ano: 1988, relevancia: "Sucesso da fase com Frejat nos vocais." }
+        ]
+    },
+    {
+        id: "lulu-santos",
+        nome: "Lulu Santos",
+        iniciais: "LS",
+        generos: ["rock-brasileiro", "mpb"],
+        cor: "anil",
+        imagem: "img/artistas/lulusantos3.jpg",
+        origem: "Rio de Janeiro, RJ",
+        atividade: "1982 – hoje",
+        paleta: { escuro: "#17082B", medio: "#47147A", realce: "#D977FF" },
+        fotos: ["img/artistas/lulusantos2.jpg", "img/artistas/lulusantos.jpg"],
+        bio: [
+            "Guitarrista e compositor que se tornou um dos grandes nomes do pop brasileiro.",
+            "Antes da carreira solo, tocou na banda Vímana, ao lado de Ritchie e Lobão.",
+            "Com \"Tempos Modernos\" e \"Como uma Onda\", fez canções que atravessam gerações."
+        ],
+        marcos: [
+            { ano: 1982, titulo: "Lança \"Tempos Modernos\"", texto: "Primeiro disco solo." },
+            { ano: 1983, titulo: "Lança \"O Ritmo do Momento\"", texto: "Traz \"Como uma Onda\" e \"Um Certo Alguém\"." },
+            { ano: 1984, titulo: "Lança \"Tudo Azul\"", texto: "Traz \"O Último Romântico\"." }
+        ],
+        albuns: [
+            { id: "ls-tempos", titulo: "Tempos Modernos", ano: 1982, cor: "anil", forma: "sol", imagem: "img/discos/ls-tempos.jpg",
+              faixas: ["Tempos Modernos", "De Repente Califórnia", "Tesouros da Juventude"] },
+            { id: "ls-ritmo", titulo: "O Ritmo do Momento", ano: 1983, cor: "sol", forma: "onda", imagem: "img/discos/ls-ritmo.jpg",
+              faixas: ["Como uma Onda", "Um Certo Alguém", "Adivinha o Quê"] },
+            { id: "ls-azul", titulo: "Tudo Azul", ano: 1984, cor: "anil", forma: "circulo", imagem: "img/discos/ls-azul.jpg",
+              faixas: ["Tudo Azul", "O Último Romântico", "Certas Coisas"] }
+        ],
+        musicas: [
+            { titulo: "Tempos Modernos", ano: 1982, relevancia: "Canção otimista que abriu a carreira solo." },
+            { titulo: "Como uma Onda", ano: 1983, relevancia: "Parceria com Nelson Motta sobre como tudo muda." },
+            { titulo: "O Último Romântico", ano: 1984, relevancia: "Um dos grandes sucessos românticos dele." }
+        ]
     }
 ];
 
@@ -666,6 +1098,7 @@ function buscarArtista(id) {
     }
     return null;
 }
+
 
 function buscarGenero(id) {
     for (let i = 0; i < generos.length; i++) {
