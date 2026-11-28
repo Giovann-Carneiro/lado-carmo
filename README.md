@@ -26,7 +26,48 @@ O Carmo é uma plataforma web que reúne, em um único lugar, artistas da músic
 
 ## Decisões do projeto
 
-<img src=".github/readme/decisoes.png" alt="Decisões do projeto: 01 pontuação por desempenho, 100 pontos por acerto e bônus de até 150 pela rapidez; 02 título ao final da partida, de Turista musical a Enciclopédia da MPB; 03 sorteio de 10 perguntas distintas entre 56; 04 cada resposta é armazenada para identificar os artistas com maior e menor acerto; 05 validação no front-end e no servidor, com senhas em hash SHA-256." width="100%">
+<table>
+  <tr>
+    <td align="center" valign="top" width="72"><br><code>01</code></td>
+    <td>
+      <h4>Pontuação por desempenho</h4>
+      Cada acerto vale <b>100 pontos</b>, com bônus de até <b>150 pontos</b> proporcional à rapidez da resposta.
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><br><code>02</code></td>
+    <td>
+      <h4>Classificação ao final da partida</h4>
+      O usuário recebe um título de acordo com o número de acertos, de <i>Turista musical</i> a <i>Enciclopédia da MPB</i>.
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><br><code>03</code></td>
+    <td>
+      <h4>Sorteio sem repetição</h4>
+      Cada partida seleciona <b>10 perguntas distintas</b> de um banco de 56.
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><br><code>04</code></td>
+    <td>
+      <h4>Registro detalhado das respostas</h4>
+      Além do placar, cada resposta é armazenada, o que permite identificar os artistas com maior e menor índice de acerto.
+      <br><br>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><br><code>05</code></td>
+    <td>
+      <h4>Validação em duas camadas</h4>
+      Os dados de cadastro são validados no front-end e novamente no servidor, e as senhas são armazenadas com <b>hash SHA-256</b>.
+      <br><br>
+    </td>
+  </tr>
+</table>
 
 ## Como executar
 
