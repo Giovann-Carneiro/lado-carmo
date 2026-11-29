@@ -4,12 +4,12 @@
 
 .titulo-pagina h1 {
     margin: 0 0 8px;
-    font-size: clamp(44px, 8svh, 68px);
+    font-size: clamp(56px, 10svh, 88px);
 }
 
 .titulo-pagina .subtitulo {
     margin: 0;
-    font-size: 21px;
+    font-size: 27px;
 }
 
 .card-artista,
@@ -61,7 +61,7 @@
 
 .card-artista h3 {
     font-family: var(--fonte-titulo);
-    font-size: 26px;
+    font-size: 30px;
     line-height: 1;
     margin: 14px 0 4px;
 }
@@ -69,7 +69,7 @@
 .card-artista p {
     margin: 0;
     font-family: var(--fonte-mono);
-    font-size: 11px;
+    font-size: 14px;
     text-transform: uppercase;
     color: var(--texto-suave);
 }
@@ -128,7 +128,7 @@
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 210px 1fr;
+    grid-template-columns: 270px 1fr;
     align-items: center;
     gap: 32px;
     padding: 28px 32px;
@@ -179,7 +179,7 @@
 
 .destaque-script {
     display: block;
-    font-size: 46px;
+    font-size: 58px;
     color: #F0B23B;
     transform: rotate(-3deg);
     transform-origin: left;
@@ -187,7 +187,7 @@
 
 .destaque-topo h2 {
     margin: 0;
-    font-size: 34px;
+    font-size: 42px;
 }
 
 .grade-destaque {
@@ -206,7 +206,7 @@
     margin-top: 8px;
     padding: 0 4px;
     font-family: var(--fonte-mono);
-    font-size: 10px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -220,7 +220,7 @@
 
 .grade-destaque .card-artista h3 {
     margin-top: 10px;
-    font-size: 22px;
+    font-size: 28px;
 }
 
 .grade-artistas {
@@ -236,11 +236,15 @@
 
 .grade-artistas .card-cartaz h3 {
     margin: 4px 0;
-    font-size: 22px;
+    font-size: 28px;
 }
 
 .grade-artistas .catalogo {
-    font-size: 10px;
+    font-size: 13px;
+}
+
+.grade-artistas .legenda {
+    font-size: 17px;
 }
 
 .grade-artistas .mini-capas {
