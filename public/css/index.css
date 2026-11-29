@@ -21,22 +21,22 @@
 .titulo {
     margin: 0 0 20px;
     font-family: var(--fonte-titulo);
-    font-size: 40px;
+    font-size: 56px;
     line-height: 1.08;
 }
 
 .texto {
-    font-size: 18px;
+    font-size: 23px;
     line-height: 1.8;
 }
 
 .citacao {
-    max-width: 18ch;
+    max-width: 22ch;
     margin: 0;
     font-family: var(--fonte-titulo);
     font-style: italic;
     font-weight: 400;
-    font-size: 36px;
+    font-size: 46px;
     line-height: 1.3;
     color: #640017;
 }
@@ -121,11 +121,12 @@
     margin: 16px 0;
     font-family: var(--fonte-titulo);
     font-style: italic;
-    font-size: 28px;
+    font-size: 36px;
 }
 
 .texto-capa {
     max-width: 44ch;
+    font-size: 21px;
     margin-bottom: 28px;
     color: #D9DBA0;
 }
@@ -151,7 +152,7 @@
     padding: 8px 20px 8px 8px;
     border: 1px solid rgba(239, 239, 201, 0.2);
     border-radius: 999px;
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.4;
     text-decoration: none;
 }
@@ -172,6 +173,18 @@
     border-left: 11px solid #640017;
     border-top: 7px solid transparent;
     border-bottom: 7px solid transparent;
+}
+
+main .botao {
+    font-size: 17px;
+}
+
+main .link {
+    font-size: 18px;
+}
+
+.bloco-vinho .acoes + p {
+    font-size: 20px;
 }
 
 .fotos {
@@ -227,7 +240,7 @@
 }
 
 .ouvir p {
-    font-size: 18px;
+    font-size: 23px;
     line-height: 1.7;
 }
 
@@ -254,7 +267,7 @@
     flex-direction: column;
     justify-content: flex-end;
     padding: 24px;
-    font-size: 15px;
+    font-size: 18px;
     line-height: 1.45;
 }
 
@@ -264,7 +277,7 @@
 
 .caminho-nome {
     font-family: var(--fonte-script);
-    font-size: 62px;
+    font-size: 72px;
     line-height: 1;
 }
 
@@ -297,13 +310,13 @@
     display: block;
     margin-top: 14px;
     font-family: var(--fonte-titulo);
-    font-size: 24px;
+    font-size: 30px;
     line-height: 1.1;
 }
 
 .voz-genero {
     display: block;
-    font-size: 14px;
+    font-size: 18px;
     color: var(--texto-suave);
 }
 
