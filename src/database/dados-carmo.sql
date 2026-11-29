@@ -84,3 +84,10 @@ INSERT INTO artista_genero (fk_artista, fk_genero) VALUES
     (29, 3),
     (30, 3),
     (30, 1);
+
+-- Belchior
+INSERT INTO artista (id, codigo, nome) VALUES
+    (31, 'belchior', 'Belchior');
+
+INSERT INTO artista_genero (fk_artista, fk_genero) VALUES
+    (31, 1);

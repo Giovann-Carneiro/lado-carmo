@@ -1169,6 +1169,49 @@ let artistas = [
             { titulo: "Como uma Onda", ano: 1983, relevancia: "Parceria com Nelson Motta sobre como tudo muda." },
             { titulo: "O Último Romântico", ano: 1984, relevancia: "Um dos grandes sucessos românticos dele." }
         ]
+    },
+    {
+        id: "belchior",
+        nome: "Belchior",
+        iniciais: "B",
+        generos: ["mpb"],
+        cor: "ferrugem",
+        imagem: "img/artistas/Belchior.jpg",
+        origem: "Sobral, CE",
+        atividade: "1971 – 2017",
+        paleta: { escuro: "#1C0F08", medio: "#4F2A14", realce: "#E0A458" },
+        fotos: ["img/artistas/Belchior2.jpg", "img/artistas/Belchior3.jpg"],
+        bio: [
+            "O poeta cearense que cantou a juventude, a cidade grande e o choque entre gerações.",
+            "Nascido em Sobral, largou a faculdade de Medicina em Fortaleza para viver de música. Fez parte do Pessoal do Ceará, com Fagner e Ednardo, e foi tentar a vida no Sudeste.",
+            "Em 1976, Elis Regina gravou \"Como Nossos Pais\" e \"Velha Roupa Colorida\", e no mesmo ano o disco \"Alucinação\" fez dele uma das grandes vozes da MPB. Nos últimos anos, afastou-se do público. Morreu em 2017."
+        ],
+        epoca: "Nos anos 70, em plena ditadura, muitos jovens nordestinos migravam para o Sudeste em busca de espaço, e a censura vigiava cada canção.",
+        tema: "Juventude, cidade grande e resistência",
+        curiosidade: "Em 2019, Emicida usou um trecho de “Sujeito de Sorte” em “AmarElo”, e a música de Belchior chegou a uma nova geração.",
+        marcos: [
+            { ano: 1971, titulo: "Vence um festival universitário", texto: "Com \"Na Hora do Almoço\", ganha projeção fora do Ceará." },
+            { ano: 1974, titulo: "Lança o primeiro disco", texto: "Traz \"A Palo Seco\"." },
+            { ano: 1976, titulo: "Lança \"Alucinação\"", texto: "No mesmo ano, Elis Regina grava \"Como Nossos Pais\"." },
+            { ano: 1977, titulo: "Lança \"Coração Selvagem\"", texto: "Traz \"Galos, Noites e Quintais\"." },
+            { ano: 2017, titulo: "Morre no Rio Grande do Sul", texto: "Em 30 de abril, aos 70 anos." }
+        ],
+        albuns: [
+            { id: "be-1974", titulo: "Belchior", ano: 1974, cor: "papel", forma: "sol", imagem: "img/discos/be-1974.jpg",
+              faixas: ["A Palo Seco"] },
+            { id: "be-alucinacao", titulo: "Alucinação", ano: 1976, cor: "ferrugem", forma: "circulo", imagem: "img/discos/be-alucinacao.jpg",
+              faixas: ["Apenas um Rapaz Latino-Americano", "Como Nossos Pais", "Velha Roupa Colorida", "Sujeito de Sorte"] },
+            { id: "be-coracao", titulo: "Coração Selvagem", ano: 1977, cor: "lirio", forma: "onda", imagem: "img/discos/be-coracao.jpg",
+              faixas: ["Galos, Noites e Quintais", "Paralelas"] },
+            { id: "be-era-uma-vez", titulo: "Era uma Vez um Homem e o Seu Tempo", ano: 1979, cor: "sol", forma: "listras", imagem: "img/discos/be-era-uma-vez.jpg",
+              faixas: ["Medo de Avião"] }
+        ],
+        musicas: [
+            { titulo: "Apenas um Rapaz Latino-Americano", ano: 1976, relevancia: "Abre o disco Alucinação: o retrato de um jovem nordestino sem dinheiro e sem parentes importantes na cidade grande." },
+            { titulo: "Como Nossos Pais", ano: 1976, relevancia: "Sobre o choque entre gerações. Virou clássico na voz de Elis Regina." },
+            { titulo: "Sujeito de Sorte", ano: 1976, relevancia: "Uma canção de quem resiste. Ganhou nova vida em 2019, em \"AmarElo\", de Emicida." },
+            { titulo: "Medo de Avião", ano: 1979, relevancia: "Um dos maiores sucessos de rádio da carreira dele." }
+        ]
     }
 ];
 

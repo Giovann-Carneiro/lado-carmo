@@ -221,5 +221,13 @@ let perguntas = [
 
     { id: 56, tipo: "artista", artistaId: "lulu-santos",
       enunciado: `Qual destas músicas é de Lulu Santos?`,
-      alternativas: ["Exagerado", "Monalisa", "Pescador de Ilusões", "Tempos Modernos"], certa: 3 }
+      alternativas: ["Exagerado", "Monalisa", "Pescador de Ilusões", "Tempos Modernos"], certa: 3 },
+
+    { id: 57, tipo: "letra", artistaId: "belchior",
+      enunciado: `Complete o título de Belchior: "Apenas um Rapaz Latino-___"`,
+      alternativas: ["Americano", "Brasileiro", "Nordestino", "Africano"], certa: 0 },
+
+    { id: 58, tipo: "artista", artistaId: "belchior",
+      enunciado: `Qual cantora fez sucesso em 1976 com "Como Nossos Pais", de Belchior?`,
+      alternativas: ["Gal Costa", "Elis Regina", "Maria Bethânia", "Rita Lee"], certa: 1 }
 ];

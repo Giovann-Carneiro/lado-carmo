@@ -60,3 +60,8 @@ INSERT INTO pergunta (id, tipo, enunciado, fk_artista) VALUES
     (54, 'artista', 'Quem assumiu os vocais do Barão Vermelho depois da saída de Cazuza?', 29),
     (55, 'letra', 'Complete o título de Lulu Santos: "Como uma ___"', 30),
     (56, 'artista', 'Qual destas músicas é de Lulu Santos?', 30);
+
+-- Perguntas do Belchior
+INSERT INTO pergunta (id, tipo, enunciado, fk_artista) VALUES
+    (57, 'letra', 'Complete o título de Belchior: "Apenas um Rapaz Latino-___"', 31),
+    (58, 'artista', 'Qual cantora fez sucesso em 1976 com "Como Nossos Pais", de Belchior?', 31);
