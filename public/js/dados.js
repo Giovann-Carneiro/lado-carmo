@@ -11,10 +11,13 @@ let artistas = [
         paleta: { escuro: "#12102B", medio: "#2A2561", realce: "#8C86E8" },
         fotos: ["img/artistas/roberto-carlos-1.jpg", "img/artistas/roberto-carlos-2.jpg"],
         bio: [
-            "Do rock da Jovem Guarda às canções românticas, Roberto Carlos é um dos artistas que mais venderam discos no Brasil.",
-            "Nascido em Cachoeiro de Itapemirim, no Espírito Santo, chegou ao Rio nos anos 50 querendo cantar bossa nova. Foi com o rock que estourou: em 1965, ao lado de Erasmo Carlos e Wanderléa, apresentou o programa Jovem Guarda, na TV Record.",
-            "No começo dos anos 70, trocou as guitarras pela canção romântica e virou o Rei. Desde 1974, o especial de fim de ano na TV é tradição em milhões de casas."
+            "Do rock da Jovem Guarda à canção romântica: o artista que o Brasil chama de Rei.",
+            "Nascido em Cachoeiro de Itapemirim, chegou ao Rio querendo cantar bossa nova, mas estourou com o rock. Em 1965, com Erasmo Carlos e Wanderléa, comandou o programa Jovem Guarda.",
+            "Em 1968, venceu o Festival de Sanremo, na Itália, cantando em italiano. Depois mergulhou nas canções românticas, e seu especial de fim de ano virou tradição nas casas brasileiras."
         ],
+        epoca: "A ditadura militar tinha começado em 1964. A televisão ganhava força e a juventude descobria nas guitarras um jeito novo de se vestir, falar e se comportar.",
+        tema: "Amor e romantismo",
+        curiosidade: "Em plena ditadura, Roberto e Erasmo compuseram “Debaixo dos Caracóis dos Seus Cabelos” para Caetano Veloso, que estava exilado em Londres.",
         marcos: [
             { ano: 1961, titulo: "Grava o primeiro LP", texto: "Ainda jovem, tenta seguir o caminho da bossa nova." },
             { ano: 1965, titulo: "Estreia o programa Jovem Guarda", texto: "Com Erasmo e Wanderléa, o rock vira febre entre os jovens." },
@@ -33,7 +36,7 @@ let artistas = [
             { titulo: "Quero que Vá Tudo pro Inferno", ano: 1965, relevancia: "O grito da Jovem Guarda: o rock de Roberto virou o som da juventude da época." },
             { titulo: "Detalhes", ano: 1971, relevancia: "Parceria com Erasmo Carlos e um dos maiores clássicos românticos dele." },
             { titulo: "Como Dois e Dois", ano: 1971, relevancia: "Música de Caetano Veloso, gravada por Roberto no mesmo disco de \"Detalhes\"." },
-            { titulo: "Debaixo dos Caracóis dos Seus Cabelos", ano: 1971, relevancia: "Caetano escreveu a canção no exílio, em Londres, pensando em Roberto." }
+            { titulo: "Debaixo dos Caracóis dos Seus Cabelos", ano: 1971, relevancia: "Roberto e Erasmo fizeram a canção para Caetano, que estava exilado em Londres." }
         ]
     },
     {
@@ -48,10 +51,13 @@ let artistas = [
         paleta: { escuro: "#1F0F0A", medio: "#4A2014", realce: "#D2694B" },
         fotos: ["img/artistas/luiz-gonzaga-1.jpg", "img/artistas/luiz-gonzaga-2.jpg"],
         bio: [
-            "O Rei do Baião levou a música do sertão nordestino para o rádio e para o resto do Brasil.",
-            "Filho de um sanfoneiro de Exu, em Pernambuco, saiu de casa jovem, serviu no Exército e foi tocar nos bares do Rio de Janeiro. Lá percebeu que o público queria ouvir a música da sua terra.",
-            "De chapéu de couro e sanfona, popularizou o baião nos anos 40. Canções como \"Asa Branca\" contam a seca, a migração e a saudade do Nordeste."
+            "O Rei do Baião fez o Brasil ouvir o sertão.",
+            "Aprendeu sanfona com o pai, Januário, em Exu, Pernambuco. No Rio, percebeu que podia fazer sucesso tocando a música da própria terra.",
+            "De chapéu de couro, juntou sanfona, zabumba e triângulo, formação que virou a cara do forró. O Dia Nacional do Forró é comemorado no seu aniversário, 13 de dezembro."
         ],
+        epoca: "Muitos nordestinos deixavam o sertão, por causa da seca e da pobreza, para trabalhar no Sudeste. O rádio era o grande meio de comunicação do país.",
+        tema: "Sertão, seca e saudade",
+        curiosidade: "O Dia Nacional do Forró é comemorado no aniversário dele, 13 de dezembro.",
         marcos: [
             { ano: 1941, titulo: "Primeiras gravações", texto: "Grava como sanfoneiro, ainda sem cantar." },
             { ano: 1946, titulo: "Grava \"Baião\"", texto: "Com Humberto Teixeira, dá nome ao ritmo e o leva ao rádio." },
@@ -85,10 +91,13 @@ let artistas = [
         paleta: { escuro: "#1F0A18", medio: "#4A1738", realce: "#E0629F" },
         fotos: ["img/artistas/jorge-ben-jor-1.jpg", "img/artistas/jorge-ben-jor-2.jpg"],
         bio: [
-            "Criou o samba-rock: o violão do samba com a energia do rock e do soul.",
-            "Apareceu em 1963 com \"Mas que Nada\" e um jeito único de tocar violão, que juntou a batida do samba com o peso do rock e do soul.",
-            "Nos anos 70, lançou discos cheios de futebol, alquimia e história africana. Em 1989, passou a assinar Jorge Ben Jor."
+            "Um violão que só ele toca: samba com a energia do rock, do soul e do funk.",
+            "Estreou em 1963 com \"Mas que Nada\". Em 1966, a gravação de Sérgio Mendes levou a música para o mundo.",
+            "Em discos como \"A Tábua de Esmeralda\" e \"África Brasil\", cantou alquimia, futebol e heróis negros, como Zumbi."
         ],
+        epoca: "A bossa nova dominava a música no começo dos anos 60. Nos anos 70, em plena ditadura, o orgulho negro ganhava força nos bailes e nas canções.",
+        tema: "Alegria, futebol e orgulho negro",
+        curiosidade: "A melodia de “Taj Mahal” apareceu num sucesso de Rod Stewart. Depois de um acordo, os direitos da música foram para a UNICEF.",
         marcos: [
             { ano: 1963, titulo: "Estreia com \"Samba Esquema Novo\"", texto: "O primeiro disco traz \"Mas que Nada\" e o violão do samba-rock." },
             { ano: 1969, titulo: "Lança \"País Tropical\"", texto: "Um dos grandes sucessos da música brasileira." },
@@ -126,10 +135,13 @@ let artistas = [
         paleta: { escuro: "#1F1306", medio: "#4A2D0E", realce: "#E39A3B" },
         fotos: ["img/artistas/gilberto-gil-1.jpg", "img/artistas/gilberto-gil-2.jpg"],
         bio: [
-            "Da Tropicália ao Ministério da Cultura, Gilberto Gil mistura ritmos e ideias há mais de 60 anos.",
-            "Cresceu ouvindo Luiz Gonzaga no interior da Bahia. Ao lado de Caetano Veloso, liderou a Tropicália, em 1967 e 1968, juntando guitarra elétrica e ritmos nordestinos.",
-            "Foi preso e exilado em Londres em 1969. Na volta, misturou reggae, afoxé e pop nos discos, e foi ministro da Cultura entre 2003 e 2008."
+            "Da Tropicália ao Ministério da Cultura: música e política na mesma vida.",
+            "Cresceu ouvindo Luiz Gonzaga no interior da Bahia. Com Caetano Veloso, liderou a Tropicália, juntando guitarra elétrica e ritmos brasileiros.",
+            "Preso pela ditadura, foi para o exílio em Londres. Décadas depois, foi ministro da Cultura, de 2003 a 2008, e entrou para a Academia Brasileira de Letras."
         ],
+        epoca: "No fim de 1968, o AI-5 endureceu a ditadura: a censura aumentou e artistas passaram a ser presos e exilados.",
+        tema: "Mistura, fé e liberdade",
+        curiosidade: "Escreveu “Aquele Abraço” pouco antes do exílio. Anos depois de ser preso pela ditadura, virou ministro da Cultura do Brasil.",
         marcos: [
             { ano: 1967, titulo: "Apresenta \"Domingo no Parque\"", texto: "Leva guitarras elétricas a um festival da TV, com Os Mutantes." },
             { ano: 1968, titulo: "Disco-manifesto da Tropicália", texto: "Reúne Gil, Caetano, Gal, Os Mutantes e Tom Zé." },
@@ -164,13 +176,16 @@ let artistas = [
         atividade: "1966 – 2023",
         paleta: { escuro: "#160B07", medio: "#4A1E1A", realce: "#B5584A" },
         fotos: ["img/artistas/rita-lee-1.jpg", "img/artistas/rita-lee-2.jpg"],
-        porque: "Essa música me emociona muito e me faz refletir e olhar para a vida e para o futuro.",
+        porque: "Essa música me emociona demais. Ela me faz parar, pensar na vida e olhar para o futuro.",
         favorita: "Minha Vida",
         bio: [
-            "Rita Lee fez do rock brasileiro algo irreverente, cheio de humor e liberdade.",
-            "Começou nos Mutantes, a banda mais inventiva da Tropicália. Em 1972 seguiu sozinha e, com a banda Tutti Frutti, firmou o rock brasileiro com guitarra e deboche.",
-            "No fim dos anos 70, ao lado de Roberto de Carvalho, emplacou um sucesso atrás do outro e ganhou o título de Rainha do Rock brasileiro. Morreu em 2023."
+            "A Rainha do Rock brasileiro, que fez música com humor, deboche e liberdade.",
+            "Começou nos Mutantes, a banda mais inventiva da Tropicália. Depois, com a Tutti Frutti, mostrou que mulher também mandava no rock.",
+            "Com Roberto de Carvalho, parceiro de vida e de música, emplacou um sucesso atrás do outro. Defensora dos animais, contou a própria história numa autobiografia em 2016. Morreu em 2023."
         ],
+        epoca: "Durante a ditadura, as letras passavam pela censura, e esperava-se das mulheres um comportamento bem mais contido.",
+        tema: "Liberdade, humor e ser mulher",
+        curiosidade: "Em 1976, grávida do primeiro filho, foi presa por porte de maconha, num caso visto como perseguição da ditadura a uma mulher que incomodava.",
         marcos: [
             { ano: 1966, titulo: "Forma Os Mutantes", texto: "Com Arnaldo Baptista e Sérgio Dias, cria a banda mais inventiva da Tropicália." },
             { ano: 1975, titulo: "Lança \"Fruto Proibido\"", texto: "Com a Tutti Frutti, dá ao rock brasileiro uma cara própria." },
@@ -204,10 +219,13 @@ let artistas = [
         paleta: { escuro: "#0B1D18", medio: "#14473A", realce: "#4FC3A1" },
         fotos: ["img/artistas/timmaia1.jpg", "img/artistas/timmaia2.jpg"],
         bio: [
-            "Tim Maia trouxe o soul para o Brasil e o misturou com baião, samba e funk.",
-            "Morou nos Estados Unidos no começo dos anos 60 e voltou trazendo o soul na bagagem. Em 1970, seu primeiro LP mostrou um som que o Brasil ainda não conhecia.",
-            "Dono de uma voz enorme e de um humor famoso, passou pela fase Racional e depois gravou clássicos dançantes e românticos."
+            "O dono da voz que trouxe o soul para o Brasil.",
+            "Nascido na Tijuca, passou um tempo nos Estados Unidos e voltou em 1964 com o soul na bagagem. Em 1970, o primeiro LP misturou esse som com baião e samba.",
+            "Fez do soul e do funk música popular brasileira e criou a própria gravadora, algo raro para um artista na época."
         ],
+        epoca: "Nos anos 70, os bailes black reuniam milhares de jovens nos subúrbios do Rio, com música soul e orgulho negro.",
+        tema: "Amor, dança e alegria",
+        curiosidade: "Criou a própria gravadora numa época em que quase nenhum artista era dono da sua música.",
         marcos: [
             { ano: 1970, titulo: "Lança o primeiro LP", texto: "Traz \"Primavera (Vai Chuva)\" e \"Azul da Cor do Mar\"." },
             { ano: 1973, titulo: "Grava \"Gostava Tanto de Você\"", texto: "Um dos maiores clássicos românticos do soul brasileiro." },
@@ -243,10 +261,13 @@ let artistas = [
         paleta: { escuro: "#2A1A16", medio: "#5A3A2C", realce: "#C9A27A" },
         fotos: ["img/artistas/djavan-1.jpg"],
         bio: [
-            "Djavan inventou um jeito próprio de compor, com melodias cheias de curvas e palavras inventadas.",
+            "Melodias cheias de curvas e um jeito de escrever que é só dele.",
             "Aprendeu violão sozinho em Maceió e foi para o Rio cantar na noite. Em 1976, lançou o primeiro álbum, com \"Flor de Lis\".",
-            "Misturou MPB, jazz, samba e ritmos africanos. Muitas de suas músicas viraram clássicos cantados de cor."
+            "Misturou MPB, jazz, samba e ritmos africanos. Seu som atravessou fronteiras: em \"Samurai\", quem toca a gaita é Stevie Wonder."
         ],
+        epoca: "Entre o fim dos anos 70 e os anos 80, o país vivia a abertura política e a volta da democracia.",
+        tema: "Amor e poesia",
+        curiosidade: "Em “Sina”, inventou o verbo “caetanear”, uma homenagem a Caetano Veloso que virou expressão.",
         marcos: [
             { ano: 1976, titulo: "Lança o primeiro álbum", texto: "Traz \"Flor de Lis\", que o apresenta ao Brasil." },
             { ano: 1982, titulo: "Grava \"Luz\" em Los Angeles", texto: "Disco gravado nos Estados Unidos, com \"Samurai\" e \"Sina\"." },
@@ -281,13 +302,16 @@ let artistas = [
         atividade: "1992 – 2013",
         paleta: { escuro: "#14100E", medio: "#3A2A24", realce: "#C9B8A6" },
         fotos: ["img/artistas/charlie-brown-jr-1.jpg"],
-        porque: "Um dos meus cantores favoritos da vida. As músicas dele me emocionam e me fazem refletir. Só o instrumental da minha favorita já me emociona.",
+        porque: "Um dos meus cantores favoritos da vida. As músicas dele me emocionam e me fazem pensar. Na minha favorita, só o instrumental já me pega.",
         favorita: "Como Tudo Deve Ser",
         bio: [
-            "A banda de Santos que juntou rock, rap, reggae e hardcore e virou trilha de várias gerações.",
-            "O Charlie Brown Jr. nasceu em Santos, em 1992, no meio da cultura do skate e do surfe. Liderada pelo vocalista Chorão, a banda misturou rock, rap, reggae e hardcore.",
-            "O primeiro álbum, de 1997, levou o som da praia para as rádios do país. As letras falam de juventude, amor, rua e vontade de vencer. A banda terminou em 2013, depois da morte de Chorão."
+            "De Santos para o país: rock, rap, reggae e skate na mesma música.",
+            "O nome surgiu em 1992, depois que Chorão bateu o carro numa barraca de água de coco com um desenho do Charlie Brown.",
+            "As letras falavam de rua, amor e vontade de vencer, e viraram a voz de uma geração. A banda ganhou dois Grammys Latinos e terminou em 2013, com a morte de Chorão."
         ],
+        epoca: "Nos anos 90, a MTV Brasil e o rádio lançavam bandas, e o skate saía das ruas para virar parte da cultura jovem.",
+        tema: "Rua, juventude e superação",
+        curiosidade: "“Te Levar” foi tema de abertura de Malhação, e a novela levou a banda a milhões de adolescentes.",
         marcos: [
             { ano: 1992, titulo: "A banda se forma em Santos", texto: "Nasce no meio da cultura do skate e do surfe." },
             { ano: 1997, titulo: "Lança \"Transpiração Contínua Prolongada\"", texto: "O primeiro disco leva a banda às rádios." },
@@ -315,13 +339,16 @@ let artistas = [
         origem: "Rio de Janeiro, RJ",
         atividade: "1981 – 1990",
         paleta: { escuro: "#0F0807", medio: "#3A1D22", realce: "#B88AA6" },
-        porque: "Eu ouvia muito na infância e dedicava para a minha prima. Acho a letra muito bonita.",
+        porque: "Marcou a minha infância: eu ouvia muito e dedicava para a minha prima. Até hoje acho a letra linda.",
         favorita: "Exagerado",
         bio: [
-            "O poeta do rock brasileiro: letras diretas sobre amor, excesso e o país.",
-            "Começou no Barão Vermelho, banda carioca formada em 1981, e saiu em 1985 para seguir carreira solo. Suas letras falavam de amor, excesso e do Brasil sem rodeios.",
-            "Doente de aids, continuou gravando e subindo ao palco até morrer, em 1990, aos 32 anos."
+            "O poeta do rock brasileiro, que escrevia sobre amor, excesso e o país sem rodeios.",
+            "Foi vocalista do Barão Vermelho até 1985, quando saiu para a carreira solo com \"Exagerado\".",
+            "Falou abertamente sobre a aids e seguiu criando até 1990. Depois da sua morte, sua mãe, Lucinha Araújo, fundou a Sociedade Viva Cazuza para acolher crianças com HIV."
         ],
+        epoca: "O país saía da ditadura, ganhava uma nova Constituição em 1988 e enfrentava inflação alta. A aids ainda era cercada de medo e preconceito.",
+        tema: "Amor, excesso e crítica ao país",
+        curiosidade: "Os direitos das músicas dele ainda sustentam a Sociedade Viva Cazuza, que apoia pessoas com HIV.",
         marcos: [
             { ano: 1982, titulo: "Primeiro disco com o Barão Vermelho", texto: "A banda carioca estreia em disco." },
             { ano: 1985, titulo: "Carreira solo com \"Exagerado\"", texto: "Sai do Barão Vermelho e lança o primeiro disco solo." },
@@ -355,10 +382,13 @@ let artistas = [
         paleta: { escuro: "#0E1218", medio: "#232C3A", realce: "#8FA8C8" },
         fotos: ["img/artistas/legiao-urbana-1.jpg"],
         bio: [
-            "Do punk de Brasília a hinos de várias gerações, com as letras longas de Renato Russo.",
-            "A Legião Urbana nasceu em Brasília, em 1982, com Renato Russo, Dado Villa-Lobos e Marcelo Bonfá. O som veio do punk, mas as letras eram longas e falavam de amor, política e juventude.",
-            "Os discos venderam muito e várias músicas viraram hinos. A banda acabou em 1996, com a morte de Renato Russo."
+            "Letras longas e diretas que viraram hinos de várias gerações.",
+            "Antes da Legião, Renato Russo tocou no Aborto Elétrico, banda do punk de Brasília. A Legião nasceu em 1982, com Dado Villa-Lobos e Marcelo Bonfá.",
+            "Falou de política, amor e juventude. \"Faroeste Caboclo\" é uma história tão completa que virou filme em 2013."
         ],
+        epoca: "A juventude dos anos 80 crescia no fim da ditadura, querendo falar o que antes não podia.",
+        tema: "Juventude, política e amor",
+        curiosidade: "Renato Russo escreveu “Que País É Este” em 1978, ainda no punk, mas só a gravou em 1987. A crítica continuava atual.",
         marcos: [
             { ano: 1982, titulo: "A banda se forma em Brasília", texto: "Renato Russo, Dado Villa-Lobos e Marcelo Bonfá." },
             { ano: 1985, titulo: "Lança o primeiro disco", texto: "Estreia com \"Será\" e o som herdado do punk." },
@@ -393,12 +423,15 @@ let artistas = [
         atividade: "1966 – hoje",
         paleta: { escuro: "#1E1223", medio: "#3C2540", realce: "#BF7F6A" },
         fotos: ["img/artistas/chico-buarque-1.jpg", "img/artistas/chico-buarque-2.jpg"],
-        porque: "Pelo contexto da ditadura, o Chico foi muito relevante e teve um grande impacto naquela época. Eu amo as músicas dele e a luta e a resistência que ele teve.",
+        porque: "Amo as músicas dele e admiro a sua luta. Na ditadura, o Chico foi resistência, e o impacto disso foi enorme.",
         bio: [
-            "Compositor, cantor e escritor, Chico Buarque transformou a canção brasileira em poesia e, durante a ditadura militar, usou essa poesia para driblar a censura.",
-            "Filho do historiador Sérgio Buarque de Holanda, ficou famoso em 1966, aos 22 anos, com \"A Banda\". Quando a ditadura endureceu a censura, passou a esconder o protesto em letras de duplo sentido, como \"Apesar de Você\" e \"Cálice\".",
-            "Foi vigiado, chamado a depor e viveu um tempo na Itália, mas seguiu criando. Chegou a assinar músicas com um nome inventado, Julinho da Adelaide, para escapar do veto, e mais tarde também conquistou a literatura, com o Prêmio Camões."
+            "Compositor, cantor e escritor que fez poesia para driblar a censura.",
+            "Ficou famoso em 1966, aos 22 anos, com \"A Banda\". Quando a censura apertou, escondeu o protesto em letras de duplo sentido, como \"Apesar de Você\" e \"Cálice\".",
+            "Vigiado, chegou a assinar músicas como Julinho da Adelaide para escapar do veto. Em 2019, recebeu o Prêmio Camões, o maior da literatura em português."
         ],
+        epoca: "Na ditadura militar, toda música precisava passar pela censura antes de ser lançada.",
+        tema: "Resistência e cotidiano",
+        curiosidade: "Inventou o nome Julinho da Adelaide para assinar músicas e passar pela censura.",
         marcos: [
             { ano: 1966, titulo: "Estoura com \"A Banda\"", texto: "Vence o festival da TV Record e vira conhecido no país inteiro." },
             { ano: 1970, titulo: "Lança \"Apesar de Você\"", texto: "Parece uma briga de casal, mas vira hino contra a ditadura." },
@@ -433,10 +466,13 @@ let artistas = [
         paleta: { escuro: "#08191E", medio: "#123F4D", realce: "#3FC1D9" },
         fotos: ["img/artistas/ritchie2.jpg", "img/artistas/ritchie3.jpg"],
         bio: [
-            "O inglês que virou clássico do pop rock brasileiro com \"Menina Veneno\".",
-            "Richard David Court nasceu na Inglaterra, em 1952, e fez carreira no Brasil, em bandas como A Barca do Sol, Soma e Vímana, antes de seguir sozinho.",
-            "Em 1983, o primeiro disco solo trouxe \"Menina Veneno\", sucesso imediato. A música ganhou nova vida em 1995, na voz de Zezé Di Camargo & Luciano."
+            "O inglês que virou voz do pop brasileiro com \"Menina Veneno\".",
+            "Richard Court nasceu na Inglaterra e chegou ao Brasil em 1972. Tocou em bandas como Vímana, ao lado de Lulu Santos e Lobão.",
+            "Em 1983, \"Menina Veneno\", escrita com Bernardo Vilhena, estourou no país. Em 1995, ganhou nova vida com Zezé Di Camargo & Luciano."
         ],
+        epoca: "No começo dos anos 80, o pop e o rock cantados em português tomavam conta das rádios.",
+        tema: "Amor e paixão",
+        curiosidade: "Chegou ao Brasil sem falar português e acabou compondo um dos maiores sucessos do pop nacional.",
         marcos: [
             { ano: 1983, titulo: "Lança \"Menina Veneno\"", texto: "O primeiro disco solo, \"Vôo de Coração\", estoura nas rádios." },
             { ano: 1995, titulo: "Regravação de Zezé Di Camargo & Luciano", texto: "A música volta às paradas na voz da dupla sertaneja." }
@@ -462,10 +498,13 @@ let artistas = [
         paleta: { escuro: "#200C0C", medio: "#4F1717", realce: "#E5574B" },
         fotos: ["img/artistas/skank-1.jpg", "img/artistas/skank-2.jpg"],
         bio: [
-            "A banda mineira que misturou pop, rock e reggae e tocou em todo o Brasil nos anos 90.",
-            "O Skank surgiu em Belo Horizonte, em 1991, liderado por Samuel Rosa. Misturou pop, rock e reggae e emplacou sucessos que tocaram em todo o país.",
-            "Anunciou o fim em 2019 e se despediu em 26 de março de 2023, no Mineirão, com \"Resposta\" cantada ao lado de Milton Nascimento."
+            "A banda mineira que juntou pop, rock e reggae e tocou o Brasil inteiro.",
+            "Formada em Belo Horizonte em 1991, tirou o nome de uma música de Bob Marley, \"Easy Skanking\".",
+            "Com Samuel Rosa na voz, fez de futebol e cotidiano grandes sucessos. Despediu-se em 2023, num show no Mineirão."
         ],
+        epoca: "Em 1994, o Plano Real controlou a inflação, e o CD ajudou as bandas brasileiras a vender como nunca.",
+        tema: "Cotidiano, futebol e festa",
+        curiosidade: "“Garota Nacional” fez sucesso fora do país e chegou às paradas da Espanha.",
         marcos: [
             { ano: 1991, titulo: "A banda se forma em Belo Horizonte", texto: "Liderada por Samuel Rosa." },
             { ano: 1994, titulo: "Lança \"Calango\"", texto: "Disco que projeta a banda no país, com \"Pacato Cidadão\"." },
@@ -498,12 +537,15 @@ let artistas = [
         atividade: "1993 – hoje",
         paleta: { escuro: "#0B1226", medio: "#182A5C", realce: "#4F83F0" },
         fotos: ["img/artistas/jorge-vercillo-1.jpg"],
-        porque: "Ouvi muito o Jorge Vercillo na adolescência. Com as músicas dele eu conseguia me expressar e me entender. Era muito bom, e continua sendo.",
+        porque: "Ouvi muito na adolescência. Com as músicas dele eu conseguia me expressar e me entender. Era muito bom, e continua sendo.",
         bio: [
-            "Cantor e compositor carioca que misturou MPB e pop em canções românticas e fáceis de cantar.",
-            "Lançou o primeiro disco, \"Encontro das Águas\", em 1993, mas só virou nome nacional com \"Leve\", o terceiro álbum.",
-            "Sua música junta MPB e pop, com melodias fáceis de cantar e letras românticas. \"Monalisa\", de 2003, é um de seus maiores sucessos."
+            "Carioca que une MPB e pop em canções românticas e cheias de melodia.",
+            "Formou-se em jornalismo, mas escolheu a música. O primeiro disco, \"Encontro das Águas\", saiu em 1993.",
+            "Com \"Leve\" ficou conhecido no país inteiro. O disco traz \"Final Feliz\", cantada com Djavan."
         ],
+        epoca: "Na virada para os anos 2000, rádio, novela e CD ainda eram os caminhos para uma música chegar ao público.",
+        tema: "Amor e sentimentos",
+        curiosidade: "Muito comparado a Djavan no começo da carreira, acabou gravando com o próprio ídolo em “Final Feliz”.",
         marcos: [
             { ano: 1993, titulo: "Lança \"Encontro das Águas\"", texto: "O primeiro álbum de Jorge Vercillo." },
             { ano: 1999, titulo: "Lança \"Leve\"", texto: "O disco que o consagra para o grande público." },
@@ -534,10 +576,13 @@ let artistas = [
         paleta: { escuro: "#121C0A", medio: "#2E4A14", realce: "#9CD04A" },
         fotos: ["img/artistas/galcosta2.jpg", "img/artistas/galcosta3.jpg"],
         bio: [
-            "Uma das vozes mais admiradas do Brasil, da Tropicália ao pop, por quase 60 anos.",
-            "Começou a cantar em Salvador, no grupo de amigos de Caetano Veloso, Gilberto Gil e Maria Bethânia. O primeiro LP, dividido com Caetano, saiu em 1967.",
-            "Foi uma das vozes da Tropicália e, quando Gil e Caetano foram exilados, seguiu cantando no Brasil. Passou do canto suave da bossa nova ao rock, ao carnaval e ao pop."
+            "Uma das maiores vozes do Brasil, que sabia sussurrar e gritar.",
+            "Nascida em Salvador, aprendeu o canto suave ouvindo João Gilberto. Estreou em LP em 1967, ao lado de Caetano Veloso.",
+            "Com Gil e Caetano no exílio, segurou a Tropicália no Brasil. O show \"Fa-Tal\" virou símbolo de liberdade."
         ],
+        epoca: "Depois do AI-5, em 1968, subir ao palco com atitude era também uma forma de resistir.",
+        tema: "Liberdade e sensualidade",
+        curiosidade: "“Vapor Barato”, de Jards Macalé e Waly Salomão, virou hino da juventude que queria liberdade nos anos 70, na voz de Gal.",
         marcos: [
             { ano: 1967, titulo: "Lança \"Domingo\"", texto: "O primeiro LP, dividido com Caetano Veloso." },
             { ano: 1968, titulo: "Disco-manifesto da Tropicália", texto: "Participa do disco que reúne os tropicalistas." },
@@ -572,10 +617,13 @@ let artistas = [
         paleta: { escuro: "#241006", medio: "#5A2A0C", realce: "#FF8F2E" },
         fotos: ["img/artistas/calcinhapreta2.jpg", "img/artistas/calcinhapreta3.jpg"],
         bio: [
-            "Uma das grandes bandas do forró eletrônico, dos palcos do São João a todo o Nordeste.",
-            "Fundada em Aracaju em 8 de dezembro de 1995, pelo empresário Gilton Andrade. O primeiro disco saiu em 1996, com o nome \"A Banda do Forró Mais Gostosa do Brasil\".",
-            "Passaram muitos vocalistas, como Sidney Chuchu, Luciana Linhares e Paulinha Abelha. A banda segue lotando shows no São João."
+            "Um dos grandes nomes do forró eletrônico, do São João para todo o Nordeste.",
+            "Fundada em Aracaju em 1995, pelo empresário Gilton Andrade, lançou o primeiro disco no ano seguinte.",
+            "Com teclado, metais, romantismo e grandes shows, ajudou a levar o forró a um público enorme. Pela banda passaram vozes como a de Paulinha Abelha."
         ],
+        epoca: "Nos anos 90, o forró eletrônico crescia no Nordeste, com bandas grandes, dançarinos e palcos cheios de luz.",
+        tema: "Amor e saudade",
+        curiosidade: "Muitos sucessos eram versões em forró de baladas internacionais, um jeito de levar o pop do mundo para o São João.",
         marcos: [
             { ano: 1995, titulo: "A banda é fundada em Aracaju", texto: "Criada pelo empresário Gilton Andrade." },
             { ano: 1996, titulo: "Lança o primeiro disco", texto: "\"A Banda do Forró Mais Gostosa do Brasil\"." },
@@ -601,10 +649,13 @@ let artistas = [
         paleta: { escuro: "#231B05", medio: "#54420F", realce: "#F2C230" },
         fotos: ["img/artistas/avioesdoforro2.jpg"],
         bio: [
-            "A banda do forró eletrônico que levou Xand Avião e Solange Almeida aos maiores shows do Nordeste.",
-            "Nasceu em 2002, em Fortaleza, criada pelos empresários da A3 Entretenimento. Os vocalistas Xand Avião e Solange Almeida marcaram a fase de maior sucesso.",
-            "Em 2017, depois da saída de Solange, o nome passou a ser só Aviões. No ano seguinte, Xand Avião seguiu carreira solo e criou o evento Aviões Fantasy, em Fortaleza."
+            "A banda que fez o forró eletrônico lotar festas em todo o Nordeste.",
+            "Nasceu em Fortaleza, em 2002, e teve Xand Avião e Solange Almeida nos vocais na fase de maior sucesso.",
+            "Em 2017, com a saída de Solange, passou a se chamar só Aviões. Depois, Xand seguiu carreira solo."
         ],
+        epoca: "Nos anos 2000, CDs de shows passavam de mão em mão e ajudavam o forró a se espalhar sem depender das grandes gravadoras.",
+        tema: "Amor, festa e sofrência",
+        curiosidade: "A banda distribuía CDs promocionais e liberava a cópia, estratégia que espalhou o forró pelo Nordeste sem depender das gravadoras.",
         marcos: [
             { ano: 2002, titulo: "A banda surge em Fortaleza", texto: "Criada pela A3 Entretenimento." },
             { ano: 2005, titulo: "Lança o \"Volume 3\"", texto: "Disco da fase de maior sucesso." },
@@ -630,10 +681,13 @@ let artistas = [
         paleta: { escuro: "#1F1405", medio: "#4D3409", realce: "#FFC23D" },
         fotos: ["img/artistas/mamonasassassinas2.jpg", "img/artistas/mamonasassassinas3.jpg"],
         bio: [
-            "A banda que misturou rock, humor e brega e conquistou o Brasil inteiro em menos de um ano.",
-            "Dinho, Bento Hinoto, Júlio Rasec e os irmãos Samuel e Sérgio Reoli tocavam juntos em Guarulhos na banda Utopia. Em 1995, viraram Mamonas Assassinas e lançaram o único disco, que vendeu milhões de cópias.",
-            "No auge, em 2 de março de 1996, o avião que trazia a banda de um show em Brasília caiu na Serra da Cantareira, em São Paulo. Nenhum dos cinco sobreviveu."
+            "Rock, humor e irreverência que conquistaram o Brasil em menos de um ano.",
+            "Em Guarulhos, os cinco tocavam rock sério na banda Utopia. O sucesso veio quando assumiram a brincadeira, em 1995.",
+            "O único disco vendeu milhões de cópias. Em março de 1996, um acidente de avião na Serra da Cantareira matou os cinco, e o país parou."
         ],
+        epoca: "Em 1995, o Plano Real era novidade e mais famílias conseguiam comprar aparelhos de som e CDs.",
+        tema: "Humor e deboche",
+        curiosidade: "O único disco, lançado em 1995, vendeu milhões de cópias em poucos meses.",
         marcos: [
             { ano: 1995, titulo: "Lança o disco \"Mamonas Assassinas\"", texto: "O único disco da banda vira um dos mais vendidos do país." },
             { ano: 1996, titulo: "Acidente na Serra da Cantareira", texto: "Em 2 de março, os cinco integrantes morrem na queda do avião." }
@@ -659,10 +713,13 @@ let artistas = [
         paleta: { escuro: "#12100E", medio: "#33281C", realce: "#D9A15C" },
         fotos: ["img/artistas/o rappa.jpg", "img/artistas/orappa3.jpg"],
         bio: [
-            "A banda carioca que misturou rock, reggae e rap para falar da vida nas periferias.",
-            "O Rappa se formou no Rio de Janeiro em 1993, com Marcelo Falcão nos vocais e Marcelo Yuka na bateria e em muitas das letras.",
-            "Em \"Rappa Mundi\" e \"Lado B Lado A\", a banda juntou grooves pesados e letras sobre violência, desigualdade e fé. As atividades foram encerradas em 2018."
+            "Rock, reggae e rap para falar de quem vive nas periferias.",
+            "Formou-se no Rio em 1993, para acompanhar o cantor jamaicano Papa Winnie. O nome vem do \"rapa\", a fiscalização que recolhe a mercadoria dos camelôs.",
+            "Marcelo Yuka escreveu muitas das letras sobre violência e desigualdade. Baleado em 2000, ficou paraplégico e seguiu como ativista."
         ],
+        epoca: "Nos anos 90, a violência urbana e a desigualdade marcavam o Rio, e o rap e o reggae davam voz às periferias.",
+        tema: "Periferia e desigualdade",
+        curiosidade: "O nome vem do “rapa”, a fiscalização que recolhe a mercadoria dos camelôs.",
         marcos: [
             { ano: 1994, titulo: "Lança o primeiro disco", texto: "\"O Rappa\" apresenta a mistura de reggae, rock e rap." },
             { ano: 1996, titulo: "Lança \"Rappa Mundi\"", texto: "Traz \"Pescador de Ilusões\" e leva a banda às rádios." },
@@ -695,10 +752,13 @@ let artistas = [
         paleta: { escuro: "#0E0A24", medio: "#2A1F6B", realce: "#9C8CFF" },
         fotos: ["img/artistas/rubel3.jpg", "img/artistas/rubel2.jpg"],
         bio: [
-            "Cantor e compositor que renovou a canção brasileira com histórias delicadas e arranjos que passam do folk ao forró.",
-            "Nascido em Volta Redonda, mudou-se ainda criança para o Rio. Gravou o primeiro disco, \"Pearl\", em casa, quando estudava nos Estados Unidos.",
-            "\"Quando Bate Aquela Saudade\" se espalhou pela internet. Depois vieram \"Casas\", mais perto do hip-hop, e \"As Palavras\", um mergulho em ritmos brasileiros."
+            "Canções delicadas que passeiam do folk ao forró.",
+            "Nascido em Volta Redonda, gravou o primeiro disco, \"Pearl\", quando estudava nos Estados Unidos.",
+            "\"Quando Bate Aquela Saudade\" se espalhou pela internet. Depois vieram \"Casas\", perto do hip-hop, e \"As Palavras\", um mergulho em ritmos brasileiros."
         ],
+        epoca: "Nos anos 2010, a internet permitiu que artistas independentes fossem descobertos sem passar pelo rádio.",
+        tema: "Saudade e afeto",
+        curiosidade: "A música “Torto Arado” homenageia o romance de Itamar Vieira Junior sobre trabalhadores do campo na Bahia.",
         marcos: [
             { ano: 2013, titulo: "Lança \"Pearl\"", texto: "Primeiro disco, gravado em Austin, nos Estados Unidos." },
             { ano: 2018, titulo: "Lança \"Casas\"", texto: "Tem participações de Emicida e Rincon Sapiência." },
@@ -730,10 +790,13 @@ let artistas = [
         paleta: { escuro: "#1E0807", medio: "#5A1C18", realce: "#E8705A" },
         fotos: ["img/artistas/titas2.jpg", "img/artistas/titas3.jpg"],
         bio: [
-            "Banda paulistana de muitas vozes, que levou ao rock brasileiro crítica, poesia e peso.",
-            "Os Titãs surgiram em São Paulo no começo dos anos 80, com vários integrantes se revezando nos vocais.",
-            "\"Cabeça Dinossauro\", de 1986, é um marco do rock nacional. Em 1997, o \"Acústico MTV\" apresentou a banda a um novo público."
+            "Muitas vozes, muita crítica e um dos discos mais fortes do rock nacional.",
+            "Surgiram em São Paulo em 1982 e chegaram a ter nove integrantes, que se revezavam nos vocais.",
+            "\"Cabeça Dinossauro\", de 1986, questionou polícia, família e Estado. Em 1997, o \"Acústico MTV\" apresentou a banda a um novo público."
         ],
+        epoca: "A censura ainda existia no começo da redemocratização, e o rock virou espaço para a juventude criticar.",
+        tema: "Crítica social e ironia",
+        curiosidade: "Em 1985, Tony Bellotto e Arnaldo Antunes foram presos por porte de drogas. A experiência inspirou “Polícia”.",
         marcos: [
             { ano: 1984, titulo: "Lança o primeiro disco", texto: "Traz \"Sonífera Ilha\"." },
             { ano: 1986, titulo: "Lança \"Cabeça Dinossauro\"", texto: "Disco pesado e crítico, com \"Polícia\" e \"Família\"." },
@@ -766,10 +829,13 @@ let artistas = [
         paleta: { escuro: "#14150A", medio: "#4A3A10", realce: "#E8A93A" },
         fotos: ["img/artistas/alceu2.jpg", "img/artistas/alceu3.jpg"],
         bio: [
-            "Voz do Nordeste que mistura frevo, forró, maracatu e rock com poesia.",
-            "Nascido em São Bento do Una, no agreste de Pernambuco, cresceu ouvindo cantadores e violeiros.",
-            "Nos anos 80, emplacou sucessos como \"Coração Bobo\", \"Tropicana\" e \"Anunciação\", que seguem cantados em todo o país."
+            "O Nordeste em frevo, forró, maracatu e rock.",
+            "Nascido em São Bento do Una, cresceu ouvindo cantadores e violeiros. Estudou Direito, mas escolheu a arte.",
+            "Levou os ritmos de Pernambuco para o pop sem perder o sotaque. \"Anunciação\" segue cantada em coro até hoje."
         ],
+        epoca: "Nos anos 70 e 80, uma geração de nordestinos ganhou o país misturando tradição e guitarra.",
+        tema: "Nordeste, amor e festa",
+        curiosidade: "É uma das figuras mais marcantes do Carnaval de Olinda, onde leva o frevo para multidões.",
         marcos: [
             { ano: 1974, titulo: "Lança \"Molhado de Suor\"", texto: "Primeiro disco solo." },
             { ano: 1980, titulo: "Lança \"Coração Bobo\"", texto: "A faixa-título faz sucesso no país." },
@@ -802,10 +868,13 @@ let artistas = [
         paleta: { escuro: "#1F1003", medio: "#5C3208", realce: "#FFC23D" },
         fotos: ["img/artistas/raulseixas2.jpg", "img/artistas/raulseixas3.jpg"],
         bio: [
-            "O Maluco Beleza juntou rock, baião e filosofia e virou um dos maiores nomes do rock brasileiro.",
-            "Nascido em Salvador, cresceu apaixonado pelo rock de Elvis Presley. Nos anos 70, formou com Paulo Coelho uma das parcerias mais marcantes da época.",
-            "Com \"Ouro de Tolo\", \"Gita\" e \"Tente Outra Vez\", falou de liberdade e questionou o jeito certo de viver. Morreu em 1989."
+            "O Maluco Beleza, que misturou rock, baião e filosofia.",
+            "Cresceu em Salvador apaixonado por Elvis Presley. Antes da fama, trabalhou como produtor de discos no Rio.",
+            "Com Paulo Coelho, sonhou uma \"Sociedade Alternativa\" e questionou o jeito certo de viver. O grito \"Toca Raul!\" ainda ecoa em shows."
         ],
+        epoca: "No auge da ditadura, falar em liberdade e em outra forma de viver chamava a atenção da repressão.",
+        tema: "Liberdade e contra o sistema",
+        curiosidade: "Em 1974, por causa da ideia da “Sociedade Alternativa”, foi detido pela ditadura e saiu do país por um tempo.",
         marcos: [
             { ano: 1973, titulo: "Lança \"Krig-ha, Bandolo!\"", texto: "Traz \"Ouro de Tolo\" e \"Metamorfose Ambulante\"." },
             { ano: 1974, titulo: "Lança \"Gita\"", texto: "A faixa-título vira um de seus maiores sucessos." },
@@ -839,10 +908,13 @@ let artistas = [
         paleta: { escuro: "#1F0C08", medio: "#5A2418", realce: "#E8744F" },
         fotos: ["img/artistas/marisamonte3.jpg", "img/artistas/marisamonte2.jpg"],
         bio: [
-            "Uma das grandes vozes da MPB, que une samba, pop e tradição com elegância.",
-            "Estudou canto lírico e passou um tempo na Itália antes de voltar ao Rio e conquistar o público nos palcos.",
-            "Além dos discos solo, formou os Tribalistas com Arnaldo Antunes e Carlinhos Brown, em 2002."
+            "Uma voz que une samba, pop e tradição com elegância.",
+            "Estudou canto lírico e passou um tempo na Itália antes de voltar ao Rio. Estreou em disco já cheia de público.",
+            "Aproximou o samba antigo de uma nova geração e formou os Tribalistas, com Arnaldo Antunes e Carlinhos Brown."
         ],
+        epoca: "Na virada para os anos 90, a MPB se renovava, misturando tradição com o som do pop.",
+        tema: "Amor e samba",
+        curiosidade: "Produziu um disco da Velha Guarda da Portela e ajudou a gravar sambistas que nunca tinham lançado disco.",
         marcos: [
             { ano: 1989, titulo: "Lança \"MM\"", texto: "Primeiro disco, gravado ao vivo, com \"Bem Que Se Quis\"." },
             { ano: 1991, titulo: "Lança \"Mais\"", texto: "Traz \"Beija Eu\" e \"Ainda Lembro\"." },
@@ -875,10 +947,13 @@ let artistas = [
         paleta: { escuro: "#150A06", medio: "#4A1E0C", realce: "#F08A3C" },
         fotos: ["img/artistas/vanessada3.jpg", "img/artistas/vanessa2.jpg"],
         bio: [
-            "Cantora e compositora de Mato Grosso, de voz suave e canções que misturam MPB, pop e ritmos brasileiros.",
-            "Saiu de Alto Garças ainda adolescente e ficou conhecida primeiro como compositora, gravada por outras vozes.",
-            "Estreou em disco em 2002. Em 2007, \"Sim\" trouxe \"Boa Sorte\", com Ben Harper, e \"Amado\"."
+            "Voz suave e canções que misturam MPB, pop e ritmos brasileiros.",
+            "Saiu de Alto Garças, em Mato Grosso, ainda adolescente. Antes de cantar em disco, foi gravada por Maria Bethânia, com \"A Força que Nunca Seca\".",
+            "Fez sucesso com \"Boa Sorte\", ao lado de Ben Harper. Também é escritora: lançou o romance \"A Filha das Flores\"."
         ],
+        epoca: "Nos anos 2000, uma nova geração de cantoras e compositoras ganhava espaço na MPB.",
+        tema: "Amor e natureza",
+        curiosidade: "Antes de estrear como cantora, já tinha música gravada por Maria Bethânia, “A Força que Nunca Seca”.",
         marcos: [
             { ano: 2002, titulo: "Lança o primeiro disco", texto: "Traz \"Não Me Deixe Só\"." },
             { ano: 2004, titulo: "Lança \"Essa Boneca Tem Manual\"", texto: "Traz \"Ai, Ai, Ai...\"." },
@@ -911,10 +986,13 @@ let artistas = [
         paleta: { escuro: "#0B0B0C", medio: "#232326", realce: "#C9CCD6" },
         fotos: ["img/artistas/capitaoini3.jpg", "img/artistas/capitaoini2.jpg"],
         bio: [
-            "Uma das bandas que saíram de Brasília nos anos 80 e marcaram o rock brasileiro.",
-            "O Capital Inicial se formou em 1982, na mesma cena que revelou a Legião Urbana. Dinho Ouro Preto é a voz da banda.",
-            "Em 2000, o \"Acústico MTV\" levou a banda a uma nova geração."
+            "O rock de Brasília que conquistou duas gerações.",
+            "Nasceu em 1982, quando os irmãos Fê e Flávio Lemos, ex-Aborto Elétrico, formaram uma nova banda. Dinho Ouro Preto é a voz.",
+            "Ajudou a colocar Brasília no mapa do rock. Em 2000, o \"Acústico MTV\" trouxe a banda de volta ao topo."
         ],
+        epoca: "Brasília, sede do poder durante a ditadura, viu surgir uma juventude entediada e crítica que fez do punk a sua voz.",
+        tema: "Juventude e crítica",
+        curiosidade: "“Veraneio Vascaína” critica a violência policial. O nome vem do carro usado pela polícia nas batidas da época.",
         marcos: [
             { ano: 1986, titulo: "Lança o primeiro disco", texto: "Traz \"Música Urbana\", \"Fátima\" e \"Veraneio Vascaína\"." },
             { ano: 2000, titulo: "Grava o \"Acústico MTV\"", texto: "Traz \"Tudo Que Vai\" e \"Natasha\"." },
@@ -947,10 +1025,13 @@ let artistas = [
         paleta: { escuro: "#0E1620", medio: "#2B3F55", realce: "#D9C58F" },
         fotos: ["img/artistas/marinalima3.jpg", "img/artistas/marinalima2.jpg"],
         bio: [
-            "Cantora e compositora que deu ao pop brasileiro um som sofisticado e sensual.",
-            "Nascida no Rio, passou parte da infância nos Estados Unidos. Compôs muitas músicas com o irmão, o poeta Antonio Cicero.",
-            "Nos anos 80, firmou-se com \"Fullgás\". Em 1991, gravou \"Não Sei Dançar\", uma de suas canções mais lembradas."
+            "Um pop sofisticado, sensual e muito à frente do seu tempo.",
+            "Nascida no Rio, passou parte da infância nos Estados Unidos. Sua primeira canção gravada foi na voz de Gal Costa.",
+            "Com o irmão, o poeta Antonio Cicero, escreveu sobre desejo e liberdade do ponto de vista de uma mulher."
         ],
+        epoca: "Nos anos 80, com a abertura política, o comportamento e a liberdade feminina ganhavam espaço nas canções.",
+        tema: "Desejo e liberdade",
+        curiosidade: "Falou abertamente da própria sexualidade numa época em que poucos artistas faziam isso.",
         marcos: [
             { ano: 1979, titulo: "Lança o primeiro disco", texto: "\"Simples Como Fogo\"." },
             { ano: 1984, titulo: "Lança \"Fullgás\"", texto: "A faixa-título vira marca da cantora." },
@@ -983,10 +1064,13 @@ let artistas = [
         paleta: { escuro: "#1C120C", medio: "#4F3322", realce: "#D8A878" },
         fotos: ["img/artistas/gonzaguinha3.jpg", "img/artistas/gonzaguinha2.jpg"],
         bio: [
-            "Compositor de canções fortes e afetivas, que cantou o povo, a luta e a alegria de viver.",
-            "Filho de Luiz Gonzaga, cresceu no morro de São Carlos, no Rio. Fez canções de protesto durante a ditadura militar.",
-            "Depois vieram sambas e canções cheias de esperança, como \"O Que É, O Que É\". Morreu em um acidente de carro em 1991."
+            "Canções fortes e afetivas sobre o povo, a luta e a alegria de viver.",
+            "Filho de Luiz Gonzaga, foi criado por padrinhos no morro de São Carlos, no Rio.",
+            "Teve músicas censuradas pela ditadura e não deixou de protestar. Em \"O Que É, O Que É\", transformou a esperança em samba."
         ],
+        epoca: "A ditadura censurava canções de protesto. No fim dos anos 70, crescia o movimento pela anistia e pela democracia.",
+        tema: "Povo, luta e esperança",
+        curiosidade: "Pai e filho passaram anos afastados. A turnê “A Vida do Viajante”, em 1981, marcou a reaproximação dos dois.",
         marcos: [
             { ano: 1979, titulo: "Lança \"Gonzaguinha da Vida\"", texto: "Traz \"Explode Coração\"." },
             { ano: 1981, titulo: "Turnê com o pai", texto: "\"A Vida do Viajante\" une pai e filho no palco." },
@@ -1019,10 +1103,13 @@ let artistas = [
         paleta: { escuro: "#220506", medio: "#6E1012", realce: "#FF5A4A" },
         fotos: ["img/artistas/baraovermelho2.jpg", "img/artistas/baraovermelho3.jpg"],
         bio: [
-            "Banda carioca de rock e blues que revelou Cazuza e Frejat.",
-            "O Barão Vermelho se formou no Rio em 1981 e lançou o primeiro disco no ano seguinte, com Cazuza nos vocais.",
-            "Com a saída de Cazuza, em 1985, o guitarrista Frejat assumiu a voz e a banda seguiu em frente."
+            "Rock e blues cariocas que revelaram Cazuza e Frejat.",
+            "Formado no Rio em 1981, tirou o nome do Barão Vermelho, o piloto alemão da Primeira Guerra.",
+            "Ney Matogrosso gravou \"Pro Dia Nascer Feliz\" e ajudou a abrir as portas. Com a saída de Cazuza, em 1985, Frejat assumiu a voz."
         ],
+        epoca: "Em 1985, ano do primeiro Rock in Rio, o país voltava a ter um presidente civil.",
+        tema: "Amor e rebeldia",
+        curiosidade: "No primeiro Rock in Rio, em 15 de janeiro de 1985, dia da eleição de Tancredo Neves, Cazuza cantou “Pro Dia Nascer Feliz” celebrando o fim da ditadura.",
         marcos: [
             { ano: 1982, titulo: "Lança o primeiro disco", texto: "Traz \"Todo Amor Que Houver Nessa Vida\"." },
             { ano: 1984, titulo: "Lança \"Maior Abandonado\"", texto: "Com \"Bete Balanço\"." },
@@ -1056,10 +1143,13 @@ let artistas = [
         paleta: { escuro: "#17082B", medio: "#47147A", realce: "#D977FF" },
         fotos: ["img/artistas/lulusantos2.jpg", "img/artistas/lulusantos.jpg"],
         bio: [
-            "Guitarrista e compositor que se tornou um dos grandes nomes do pop brasileiro.",
-            "Antes da carreira solo, tocou na banda Vímana, ao lado de Ritchie e Lobão.",
-            "Com \"Tempos Modernos\" e \"Como uma Onda\", fez canções que atravessam gerações."
+            "Guitarra e refrão certeiro: um dos arquitetos do pop brasileiro.",
+            "Antes da carreira solo, tocou na banda Vímana, com Ritchie e Lobão.",
+            "\"Tempos Modernos\" e \"Como uma Onda\" atravessam gerações. Também foi jurado do programa The Voice Brasil."
         ],
+        epoca: "Nos anos 80, a abertura política trouxe um clima mais leve, e o pop tomou as rádios.",
+        tema: "Amor e otimismo",
+        curiosidade: "“Tempos Modernos” pedia para viver tudo o que há para viver, um otimismo que combinava com o fim da ditadura.",
         marcos: [
             { ano: 1982, titulo: "Lança \"Tempos Modernos\"", texto: "Primeiro disco solo." },
             { ano: 1983, titulo: "Lança \"O Ritmo do Momento\"", texto: "Traz \"Como uma Onda\" e \"Um Certo Alguém\"." },
