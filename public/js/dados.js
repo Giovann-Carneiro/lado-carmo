@@ -301,7 +301,7 @@ let artistas = [
         origem: "Santos, SP",
         atividade: "1992 – 2013",
         paleta: { escuro: "#14100E", medio: "#3A2A24", realce: "#C9B8A6" },
-        fotos: ["img/artistas/charlie-brown-jr-1.jpg"],
+        fotos: ["img/artistas/charliebromw2novo.jpg"],
         porque: "Um dos meus cantores favoritos da vida. As músicas dele me emocionam e me fazem pensar. Na minha favorita, só o instrumental já me pega.",
         favorita: "Como Tudo Deve Ser",
         bio: [
@@ -335,10 +335,11 @@ let artistas = [
         iniciais: "C",
         generos: ["rock-brasileiro"],
         cor: "lirio",
-        imagem: "img/artistas/cazuza-capa.jpg",
+        imagem: "img/artistas/cazuza2.jpg",
         origem: "Rio de Janeiro, RJ",
         atividade: "1981 – 1990",
         paleta: { escuro: "#0F0807", medio: "#3A1D22", realce: "#B88AA6" },
+        fotos: ["img/artistas/cazuza3.jpg", "img/artistas/cazuza-capa.jpg"],
         porque: "Marcou a minha infância: eu ouvia muito e dedicava para a minha prima. Até hoje acho a letra linda.",
         favorita: "Exagerado",
         bio: [
