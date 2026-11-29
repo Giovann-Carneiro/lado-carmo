@@ -148,6 +148,7 @@
                             <div class="dados">
                                 <span class="dado"><small>Em atividade</small>${artista.atividade}</span>
                                 <span class="dado"><small>Origem</small>${artista.origem}</span>
+                                <span class="dado"><small>Fala de</small>${artista.tema}</span>
                             </div>
                         </div>
                         <div class="arco perfil-foto"><div class="capa foto-artista cor-${artista.cor}">${foto}</div></div>
@@ -194,11 +195,31 @@
                     imagem = `<div class="arco historia-arco"><img src="${artista.fotos[0]}" alt="Foto de ${artista.nome}"></div>`;
                 }
 
+                let epoca = "";
+                if (artista.epoca != undefined) {
+                    epoca = `
+                        <div class="epoca">
+                            <p class="rotulo">O Brasil naquela época</p>
+                            <p>${artista.epoca}</p>
+                        </div>`;
+                }
+
+                let curiosidade = "";
+                if (artista.curiosidade != undefined) {
+                    curiosidade = `
+                        <div class="curiosidade">
+                            <p class="rotulo">Você sabia?</p>
+                            <p>${artista.curiosidade}</p>
+                        </div>`;
+                }
+
                 conteudo_historia.innerHTML = `
                     <div class="historia-texto">
                         <p class="rotulo">Quem é</p>
                         <h2 class="display-m">A história</h2>
                         ${texto}
+                        ${epoca}
+                        ${curiosidade}
                     </div>
                     ${imagem}`;
             }
