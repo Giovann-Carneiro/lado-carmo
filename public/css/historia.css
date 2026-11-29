@@ -1,45 +1,92 @@
+/* A história: um álbum de memórias */
+
+/* ---------- o padrão da página ----------
+   Toda parte usa o mesmo respiro em cima e embaixo, a mesma largura
+   e o mesmo vão entre foto e texto. Para abrir ou fechar a página
+   inteira, basta mudar estes valores. */
 .pagina-clara {
     --linha: rgba(47, 27, 26, 0.14);
+    --noite: #1E0A0C;
+    --creme: #EFEFC9;
+    --papel: #FFFDF9;
+    --suave: cubic-bezier(.2, .75, .2, 1);
+
+    --respiro: clamp(56px, 10svh, 104px);
+    --vao: clamp(40px, 7vw, 96px);
+    --largura: min(1040px, 100% - 64px);
+    --leitura: clamp(18px, min(1.55vw, 3svh), 22px);
 }
 
-.faixa {
-    padding: clamp(64px, 11svh, 112px) 0;
+figure { margin: 0; }
+
+.largura {
+    width: var(--largura);
+    margin: 0 auto;
 }
 
+.faixa,
+.memoria,
+.descoberta,
+.album,
+.nascimento { padding: var(--respiro) 0; }
+
+.rotulo,
+.capitulo-numero {
+    margin: 0 0 12px;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 23px;
+    color: var(--destaque);
+}
+
+.titulo {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(32px, 3.4vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+
+/* foto com borda de papel e legenda à mão */
+.foto {
+    padding: 10px 10px 0;
+    background: var(--papel);
+    border-radius: 5px;
+    box-shadow: 0 34px 60px -30px rgba(20, 5, 5, 0.65);
+    color: var(--texto);
+}
+
+.foto img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.foto figcaption {
+    padding: 10px 4px 14px;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.15;
+    text-align: center;
+    color: #6E5F58;
+}
+
+/* ---------- capa e frase, iguais às da historia.html ---------- */
 .faixa-vinho {
     --linha: rgba(239, 239, 201, 0.16);
     --destaque: #F0B23B;
-    color: #EFEFC9;
+    color: var(--creme);
     background:
         radial-gradient(50% 70% at 22% 50%, rgba(140, 20, 44, 0.4), transparent 70%),
-        #1E0A0C;
+        var(--noite);
 }
 
 .lado-a-lado {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: clamp(48px, 8vw, 120px);
-}
-
-figure {
-    margin: 0;
-}
-
-figure img,
-.capa-disco > img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    box-shadow: 0 40px 70px -28px rgba(20, 5, 5, 0.75);
-}
-
-figcaption {
-    margin-top: 14px;
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: 17px;
-    color: var(--texto-suave);
+    gap: var(--vao);
 }
 
 .capa-disco {
@@ -48,10 +95,13 @@ figcaption {
     justify-self: start;
 }
 
-.capa-disco > img,
-.capa-disco > figure {
+.capa-disco > img {
     position: relative;
     z-index: 1;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 40px 70px -28px rgba(20, 5, 5, 0.75);
 }
 
 .vinil {
@@ -69,23 +119,12 @@ figcaption {
     animation: girar 14s linear infinite;
 }
 
-.capa-disco.menor {
-    width: min(100%, 400px);
-}
+.capa-disco.menor { width: min(100%, 400px, 62svh); }
 
 .capa-disco.menor > img {
     aspect-ratio: 1;
     object-fit: cover;
     object-position: center 43%;
-}
-
-.invertido .capa-disco {
-    justify-self: end;
-}
-
-.invertido .vinil {
-    left: auto;
-    right: 36%;
 }
 
 .abertura {
@@ -95,13 +134,8 @@ figcaption {
     padding: 48px 0;
 }
 
-.abertura .capitulo-numero {
-    font-size: 19px;
-}
-
-.abertura .capa-disco {
-    width: min(100%, 400px, 56svh);
-}
+.abertura .capitulo-numero { font-size: 19px; }
+.abertura .capa-disco { width: min(100%, 400px, 56svh); }
 
 .abertura .capa-disco > img {
     aspect-ratio: 4 / 5;
@@ -113,12 +147,12 @@ figcaption {
     margin: 0 0 12px;
     font-family: var(--fonte-titulo);
     font-style: italic;
-    font-size: clamp(40px, 4.4vw, 60px);
+    font-size: clamp(40px, min(4.4vw, 8svh), 60px);
     line-height: 1.02;
 }
 
 .abertura .subtitulo {
-    margin: 0 0 clamp(24px, 5svh, 48px);
+    margin: 0 0 clamp(18px, 4svh, 48px);
     font-size: 22px;
     color: #D9DBA0;
 }
@@ -127,145 +161,14 @@ figcaption {
     margin: 0;
     font-family: var(--fonte-script);
     font-weight: 400;
-    font-size: clamp(64px, 6.4vw, 96px);
+    font-size: clamp(60px, min(6.4vw, 13svh), 96px);
     line-height: 0.9;
     white-space: nowrap;
-}
-
-.nome-script.grande {
-    margin-bottom: 16px;
-    font-size: clamp(110px, 11vw, 170px);
 }
 
 .nome-texto {
     margin: 12px 0 0;
     color: #D9DBA0;
-}
-
-.capitulo-numero {
-    margin: 0 0 12px;
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: 24px;
-    color: var(--destaque);
-}
-
-.titulo {
-    margin: 0 0 24px;
-    font-family: var(--fonte-titulo);
-    font-size: clamp(32px, 3.4vw, 42px);
-    line-height: 1.05;
-}
-
-.leitura {
-    font-family: var(--fonte-titulo);
-    font-size: 25px;
-    line-height: 1.6;
-}
-
-.leitura p {
-    margin: 0 0 16px;
-}
-
-.citacao {
-    margin: 0;
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: clamp(32px, 3.6vw, 48px);
-    line-height: 1.15;
-}
-
-.colo {
-    min-height: calc(100svh - var(--menu-h));
-    display: flex;
-    align-items: center;
-    padding: 24px 0;
-}
-
-.foto-grande {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 14px 14px 10px;
-    border-radius: 10px;
-    background: #FFFDF9;
-    box-shadow: 0 40px 70px -34px rgba(47, 27, 26, 0.6);
-    text-align: center;
-}
-
-.foto-grande img {
-    width: auto;
-    max-height: calc(100svh - var(--menu-h) - 130px);
-    box-shadow: none;
-}
-
-.foto-grande figcaption {
-    margin-top: 10px;
-    font-size: 20px;
-    color: #640017;
-}
-
-.memoria {
-    min-height: calc(100svh - var(--menu-h));
-    display: flex;
-    align-items: center;
-    padding: 40px 0;
-}
-
-.memoria .capa-disco {
-    width: min(100%, 420px, 56svh);
-}
-
-.memoria .capa-disco img {
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center 38%;
-}
-
-.memoria .leitura {
-    font-size: clamp(20px, 3.2svh, 25px);
-    line-height: 1.55;
-}
-
-.album {
-    padding-top: 0;
-}
-
-.album .largura {
-    width: min(960px, 100% - 48px);
-}
-
-.album-fila {
-    display: grid;
-    grid-template-columns: 1.78fr 1fr 1fr 1fr;
-    align-items: start;
-    gap: 16px;
-}
-
-.album-fila figure {
-    padding: 8px 8px 10px;
-    border-radius: 4px;
-    background: #FFFDF9;
-    box-shadow: 0 24px 40px -26px rgba(47, 27, 26, 0.7);
-}
-
-.album-fila img {
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 2px;
-    box-shadow: none;
-}
-
-.album-fila figure:first-child img {
-    aspect-ratio: 4 / 3;
-}
-
-.album-fila figcaption {
-    margin-top: 8px;
-    font-size: 15px;
-    line-height: 1.2;
-    text-align: center;
-    color: #6E5F58;
 }
 
 .favorito {
@@ -280,6 +183,7 @@ figcaption {
     font-size: 20px;
     line-height: 1.1;
     text-decoration: none;
+    transition: background 0.3s, border-color 0.3s;
 }
 
 .favorito:hover {
@@ -301,74 +205,210 @@ figcaption {
     color: #F0B23B;
 }
 
-.descoberta .capitulo-numero {
-    font-size: 24px;
+.citacao {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(32px, min(3.6vw, 7svh), 48px);
+    line-height: 1.2;
 }
 
-.descoberta .leitura {
-    font-size: 25px;
+/* ---------- I · a memória ---------- */
+.memoria .titulo {
+    max-width: 20ch;
+    margin-bottom: clamp(40px, 7svh, 64px);
+}
+
+.lembranca {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--vao);
+}
+
+.lembranca + .lembranca { margin-top: var(--respiro); }
+
+.lembranca .foto {
+    justify-self: center;
+    width: 100%;
+    rotate: -2deg;
+}
+
+.lembranca .foto img:not(.em-pe) { max-height: 52svh; }
+
+.lembranca .em-pe {
+    aspect-ratio: 4 / 5;
+    object-position: center 35%;
+}
+
+.lembranca .foto:has(.em-pe) { width: min(100%, 340px, 46svh); }
+.lembranca img.em-pe.colo-2008 { object-position: 39% center; }
+
+.lembranca > p {
+    max-width: 34ch;
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: var(--leitura);
+    line-height: 1.6;
+}
+
+.lembranca.virada .foto { order: 2; rotate: 2.5deg; }
+
+/* ---------- II · a descoberta ---------- */
+.descoberta .largura {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--vao);
 }
 
 .recortes {
     position: relative;
-    width: min(100%, 500px);
-    aspect-ratio: 1;
+    justify-self: center;
+    width: min(100%, 460px, 70svh);
+    aspect-ratio: 5 / 6;
 }
 
 .recortes img {
     position: absolute;
-    width: 58%;
+    width: 56%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border: 10px solid #FFFDF9;
+    border: 10px solid var(--papel);
     border-radius: 4px;
     box-shadow: 0 24px 44px -22px rgba(47, 27, 26, 0.7);
 }
 
-.recortes img:first-child {
-    top: 0;
-    left: 0;
-    rotate: -5deg;
+.recortes img:first-child { top: 0; left: 0; rotate: -4deg; }
+.recortes img:last-child { right: 0; bottom: 0; rotate: 4deg; }
+
+.descoberta-texto {
+    font-family: var(--fonte-titulo);
+    font-size: var(--leitura);
+    line-height: 1.6;
 }
 
-.recortes img:last-child {
-    right: 0;
-    bottom: 0;
-    rotate: 5deg;
+.descoberta-texto p { max-width: 46ch; margin: 0 0 18px; }
+.descoberta-texto p:last-child { margin-bottom: 0; }
+
+.pergunta {
+    margin: 0 0 28px;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(40px, 4.6vw, 62px);
+    line-height: 1;
+    color: #640017;
 }
 
-.disco-sozinho {
-    display: flex;
-    justify-content: center;
+.descoberta-texto .resposta {
+    margin: 24px 0 20px;
+    font-family: var(--fonte-script);
+    font-size: clamp(56px, min(6.4vw, 12svh), 92px);
+    line-height: 0.9;
+    color: var(--coral);
 }
 
-.disco-sozinho .disco {
-    width: min(100%, 320px);
-}
-
-.encerramento {
+/* ---------- álbum ---------- */
+.album {
+    background: var(--superficie);
     text-align: center;
 }
 
-.encerramento-frase {
-    max-width: 30ch;
-    margin: 0 auto 32px;
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: clamp(28px, 3vw, 36px);
-    line-height: 1.2;
+.mural {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: min(1040px, 100% - 64px, 104svh);
+    margin: clamp(32px, 6svh, 56px) auto 0;
 }
 
-.encerramento-acoes {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
+.mural .foto {
+    padding: 8px 8px 0;
+    transition: translate 0.4s var(--suave), rotate 0.4s var(--suave);
+}
+
+.mural .foto:nth-child(odd) { rotate: -1.5deg; }
+.mural .foto:nth-child(even) { rotate: 1.5deg; }
+.mural .foto:hover { translate: 0 -8px; rotate: 0deg; }
+.mural img { aspect-ratio: 1; }
+
+.mural figcaption {
+    padding: 8px 2px 12px;
+    font-size: 15px;
+}
+
+/* ---------- III · o nascimento ---------- */
+.nascimento {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(50% 70% at 22% 50%, rgba(140, 20, 44, 0.45), transparent 70%),
+        var(--noite);
+    color: var(--creme);
+    border-bottom: 1px solid rgba(239, 239, 201, 0.16);
+}
+
+.nascimento .gigante {
+    position: absolute;
+    right: -8vw;
+    top: calc(50% - 20vw);
+    width: 40vw;
+    animation: girar 30s linear infinite;
+}
+
+.nascimento-texto {
+    position: relative;
+    width: var(--largura);
+    margin: 0 auto;
+    font-family: var(--fonte-titulo);
+    font-size: var(--leitura);
+    line-height: 1.6;
+}
+
+.nascimento-texto > * { max-width: 30em; }
+.nascimento-texto p:last-child { margin-bottom: 0; }
+.nascimento .rotulo { color: #F0B23B; }
+
+.nascimento .nome {
+    margin: 0 0 24px;
+    font-family: var(--fonte-script);
+    font-weight: 400;
+    font-size: clamp(90px, min(11vw, 22svh), 150px);
+    line-height: 0.95;
+    color: var(--coral);
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 760px) {
+    .pagina-clara {
+        --respiro: 64px;
+        --largura: min(1040px, 100% - 48px);
+    }
+
+    .menu .container { gap: 10px; }
+    .menu-links { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+
+    .lado-a-lado,
+    .lembranca,
+    .descoberta .largura { grid-template-columns: 1fr; }
+
+    .lembranca.virada .foto { order: 0; }
+
+    .mural {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        width: var(--largura);
+    }
+
+    .capa-disco { justify-self: center; }
+    .nome-script { white-space: normal; }
+
+    .nascimento .gigante { right: -45vw; top: -20vw; width: 100vw; opacity: 0.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .vinil,
-    .girando {
-        animation: none;
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
