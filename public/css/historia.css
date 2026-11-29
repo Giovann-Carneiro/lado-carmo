@@ -95,6 +95,10 @@ figcaption {
     padding: 48px 0;
 }
 
+.abertura .capitulo-numero {
+    font-size: 19px;
+}
+
 .abertura .capa-disco {
     width: min(100%, 400px, 56svh);
 }
@@ -142,7 +146,7 @@ figcaption {
     margin: 0 0 12px;
     font-family: var(--fonte-titulo);
     font-style: italic;
-    font-size: 19px;
+    font-size: 24px;
     color: var(--destaque);
 }
 
@@ -155,7 +159,7 @@ figcaption {
 
 .leitura {
     font-family: var(--fonte-titulo);
-    font-size: 20px;
+    font-size: 25px;
     line-height: 1.6;
 }
 
@@ -219,7 +223,7 @@ figcaption {
 }
 
 .memoria .leitura {
-    font-size: clamp(17px, 2.2svh, 20px);
+    font-size: clamp(20px, 3.2svh, 25px);
     line-height: 1.55;
 }
 
@@ -262,6 +266,47 @@ figcaption {
     line-height: 1.2;
     text-align: center;
     color: #6E5F58;
+}
+
+.favorito {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(16px, 3svh, 24px);
+    padding: 6px 20px 6px 6px;
+    border: 1px solid rgba(239, 239, 201, 0.25);
+    border-radius: 999px;
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.favorito:hover {
+    border-color: #F0B23B;
+    background: rgba(239, 239, 201, 0.08);
+}
+
+.favorito img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.favorito small {
+    display: block;
+    font-family: var(--fonte-texto);
+    font-size: 12px;
+    color: #F0B23B;
+}
+
+.descoberta .capitulo-numero {
+    font-size: 24px;
+}
+
+.descoberta .leitura {
+    font-size: 25px;
 }
 
 .recortes {
