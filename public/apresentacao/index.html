@@ -13,9 +13,7 @@
     N ..................... roteiro do slide
     ?pdf no endereço ...... um slide por página (para salvar em PDF)
 
-  Fotos que ainda dá para colocar na linha da vida (salve em apresentacao/img/):
-    linha-pais.jpg, linha-escola.jpg, linha-sptech.jpg
-  Enquanto não existirem, aparece um cartão escrito no lugar.
+  As fotos da linha da vida ficam em img/linha/ (cópias menores da pasta img/linha da vida/).
 -->
 <style>
 :root {
@@ -233,60 +231,6 @@ h1, h2, h3 { font-weight: 500; }
 .rot.r3::after { left: -200px; width: 175px; }
 .s-quebrado .vale { position: absolute; left: 130px; top: 790px; width: 430px; padding-top: 26px; border-top: 1px solid rgba(239,239,201,.25); font-family: var(--titulo); font-style: italic; font-size: 38px; line-height: 1.25; color: var(--creme-suave); }
 
-/* ===================== OBJETIVO E MÉTODO ===================== */
-.s-objetivo .cabeca { left: 130px; top: 160px; width: 1000px; }
-.s-objetivo h2 { font-family: var(--titulo); font-size: 102px; line-height: 1; letter-spacing: -.02em; }
-.s-objetivo .junto { margin-top: 34px; font-size: 32px; opacity: .85; }
-/* vitrola vista de cima */
-.vitrola { position: absolute; left: 1180px; top: 150px; width: 620px; height: 520px; border-radius: 26px; background: linear-gradient(145deg, #33131a, #17070a); box-shadow: 0 60px 90px -36px rgba(0,0,0,.85), inset 0 0 0 2px rgba(239,239,201,.14); rotate: 2deg; }
-.vitrola .disco { position: absolute; left: 32px; top: 35px; width: 450px; }
-.vitrola .reflexo { position: absolute; left: 32px; top: 35px; width: 450px; height: 450px; }
-.vitrola .selo-c { position: absolute; left: 32px; top: 192px; width: 450px; text-align: center; font-family: var(--script); font-size: 66px; line-height: 1; color: var(--creme); text-shadow: 0 3px 12px #000; }
-.braco { position: absolute; right: 62px; top: 52px; width: 14px; height: 340px; border-radius: 10px; background: linear-gradient(90deg, #8c8a78, var(--creme), #8c8a78); transform-origin: 50% 20px; transform: rotate(30deg); box-shadow: 0 14px 20px rgba(0,0,0,.5); }
-.braco::before { content: ""; position: absolute; left: -25px; top: -14px; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle, var(--creme) 0 18%, #6d6a5c 22% 60%, #2a1a1c 64%); }
-.braco::after { content: ""; position: absolute; left: -11px; bottom: -14px; width: 36px; height: 62px; border-radius: 7px; background: var(--coral); }
-.slide.ativo .braco { animation: pousar 1.6s var(--suave) .9s both; }
-@keyframes pousar { from { transform: rotate(-4deg); } }
-.vitrola .botao { position: absolute; right: 46px; bottom: 44px; width: 50px; height: 50px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 8px rgba(240,178,59,.2); }
-.vitrola .nota-m { color: var(--sol); }
-.como { position: absolute; left: 130px; top: 700px; font-family: var(--titulo); font-style: italic; font-size: 44px; color: var(--sol); }
-/* ingressos */
-.ingressos { position: absolute; left: 130px; right: 130px; top: 776px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-.ingresso { display: grid; grid-template-columns: 128px 1fr; height: 220px; color: var(--tinta); rotate: var(--g, 0deg); filter: drop-shadow(0 30px 26px rgba(0,0,0,.45)); transition: translate .4s var(--suave); }
-.ingresso:hover { translate: 0 -14px; }
-.ingresso .canhoto, .ingresso .corpo-i { background: radial-gradient(circle at var(--furo) 0, transparent 17px, var(--cor) 18px) top / 100% 51% no-repeat, radial-gradient(circle at var(--furo) 100%, transparent 17px, var(--cor) 18px) bottom / 100% 51% no-repeat; }
-.ingresso .canhoto { --furo: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 16px 0 0 16px; border-right: 3px dashed rgba(47,27,26,.35); }
-.ingresso .canhoto b { font-family: var(--titulo); font-weight: 500; font-size: 100px; line-height: .9; }
-.ingresso .canhoto span { font-family: var(--mono); font-size: 17px; letter-spacing: .14em; text-transform: uppercase; }
-.ingresso .corpo-i { --furo: 0%; padding: 30px 30px 0 34px; border-radius: 0 16px 16px 0; }
-.ingresso h3 { font-family: var(--titulo); font-size: 60px; line-height: 1; margin-bottom: 10px; }
-.ingresso p { font-size: 25px; line-height: 1.4; }
-
-/* ===================== 8. LINHA DA VIDA ===================== */
-.s-vida .fixo { left: 130px; top: 128px; z-index: 5; }
-.s-vida .titulo { font-size: 84px; }
-.s-vida .capitulo { margin-bottom: 4px; }
-.passos-ind { right: 130px; top: 165px; z-index: 5; display: flex; gap: 14px; align-items: center; font-family: var(--mono); font-size: 20px; }
-.passos-ind i { width: 46px; height: 6px; border-radius: 6px; background: rgba(239,239,201,.25); transition: background .4s; }
-.trilho { position: absolute; left: 0; top: 0; width: 5760px; height: 100%; transition: transform 1.5s cubic-bezier(.7,0,.2,1); }
-.s-vida[data-passo="1"] .trilho { transform: translateX(-1920px); }
-.s-vida[data-passo="2"] .trilho { transform: translateX(-3840px); }
-.s-vida[data-passo="0"] .passos-ind i:nth-of-type(1),
-.s-vida[data-passo="1"] .passos-ind i:nth-of-type(2),
-.s-vida[data-passo="2"] .passos-ind i:nth-of-type(3) { background: var(--coral); }
-.linha-svg { position: absolute; left: 0; top: 560px; width: 5760px; height: 200px; }
-.linha-svg path { fill: none; stroke: var(--coral); stroke-width: 5; }
-.trilho .polaroid { position: absolute; }
-.trilho .polaroid:hover { z-index: 6; scale: 1.05; }
-.trilho .polaroid { transition: scale .4s var(--suave); }
-.fase { position: absolute; top: 300px; font-family: var(--script); font-size: 120px; line-height: 1; color: var(--sol); white-space: nowrap; }
-.trilho .polaroid { top: 460px; width: 480px; --h: 430px; }
-.capa-carmo { height: var(--h); display: flex; align-items: center; justify-content: center; background: var(--noite); border-radius: 2px; }
-.capa-carmo .disco { width: 78%; }
-/* cartão que fica no lugar de uma foto que ainda não existe */
-.cartao { position: relative; height: var(--h, 320px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; background: var(--superficie); font-family: var(--titulo); font-style: italic; font-size: 52px; line-height: 1.05; color: var(--vinho); }
-.cartao img { position: absolute; inset: 0; height: 100%; }
-
 /* ===================== A VÓ: capa do disco e carta ===================== */
 .s-vo3 .lp { position: absolute; left: 120px; top: 190px; width: 740px; height: 740px; }
 .s-vo3 .lp .disco { position: absolute; left: 250px; top: 20px; width: 700px; }
@@ -328,7 +272,7 @@ h1, h2, h3 { font-weight: 500; }
 
 /* ===================== NO MEU DIA A DIA ===================== */
 .s-diaadia .esq { position: absolute; left: 130px; top: 150px; width: 840px; }
-.s-diaadia .titulo { margin-bottom: 34px; }
+.s-diaadia .titulo { margin-bottom: 30px; font-size: 96px; }
 .sentir li { display: grid; grid-template-columns: 96px 1fr; align-items: center; column-gap: 30px; padding: 24px 0; border-top: 1px solid rgba(47,27,26,.18); }
 .sentir .disco { width: 96px; box-shadow: 0 14px 20px -8px rgba(47,27,26,.6); }
 .sentir b { font-family: var(--titulo); font-weight: 500; font-size: 62px; line-height: 1; color: var(--vinho); }
@@ -464,16 +408,18 @@ h1, h2, h3 { font-weight: 500; }
 .s-superacao[data-passo="1"] .fecho { opacity: .9; }
 
 /* ===================== 19. OBRIGADA ===================== */
-.s-gratidao .cabeca { left: 130px; top: 160px; display: flex; align-items: baseline; gap: 60px; }
+.s-gratidao .cabeca { left: 130px; top: 130px; display: flex; align-items: baseline; gap: 60px; }
 .s-gratidao h2 { font-size: 180px; color: var(--vinho); padding: 0 30px 20px 0; }
-.varal { left: 0; top: 405px; width: 1920px; height: 130px; }
+.varal { left: 0; top: 375px; width: 1920px; height: 130px; }
 .varal path { fill: none; stroke: var(--tinta); stroke-width: 3; }
-.pendurados { position: absolute; left: 110px; right: 110px; top: 450px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px; align-items: start; }
-.pendurados .polaroid { --h: 350px; transform-origin: top center; }
+.pendurados { position: absolute; left: 84px; right: 84px; top: 420px; display: grid; grid-template-columns: 1.12fr 1.12fr 1fr 1fr; gap: 30px; align-items: start; }
+.pendurados .polaroid { --h: 380px; transform-origin: top center; }
+.pendurados .polaroid.em-foco { --h: 415px; }
 .slide.ativo .pendurados .polaroid { animation: cair .9s var(--suave) both, pendulo 4s ease-in-out infinite alternate; animation-delay: calc(.5s + var(--i) * .14s), calc(1.6s + var(--i) * .3s); }
 @keyframes pendulo { 50% { transform: rotate(1.8deg); } 100% { transform: rotate(-1.8deg); } }
-.pendurados figcaption b { display: block; font-weight: 500; font-size: 34px; color: var(--tinta); }
-.pendurados figcaption span { display: block; margin-top: 6px; font-family: var(--texto-f); font-style: normal; font-size: 22px; line-height: 1.3; }
+.s-gratidao .corpo { font-size: 44px; }
+.pendurados figcaption b { display: block; font-weight: 500; font-size: 39px; white-space: nowrap; color: var(--tinta); }
+.pendurados figcaption span { display: block; margin-top: 6px; font-family: var(--texto-f); font-style: normal; font-size: 27px; line-height: 1.25; white-space: nowrap; }
 .pendurados .polaroid::before { content: ""; position: absolute; z-index: 2; top: -26px; left: 50%; width: 22px; height: 56px; margin-left: -11px; border-radius: 4px; background: var(--vinho); }
 
 /* ===================== 20. O ÚLTIMO ===================== */
@@ -485,6 +431,29 @@ h1, h2, h3 { font-weight: 500; }
 .assinatura img { width: 80px; height: 80px; }
 .assinatura p { font-family: var(--titulo); font-size: 40px; }
 .assinatura small { display: block; font-family: var(--texto-f); font-size: 24px; opacity: .72; margin-top: 6px; }
+
+/* ===================== LINHA DA VIDA (cordão que vai e volta) ===================== */
+.s-vida2 .v2-titulo { left: 96px; top: 110px; }
+.s-vida2 .titulo { font-size: 76px; }
+.s-vida2 .capitulo { margin-bottom: 0; font-size: 32px; }
+.s-vida2 .v2-fecho { right: 96px; top: 132px; text-align: right; font-family: var(--titulo); font-style: italic; font-size: 36px; line-height: 1.2; color: var(--creme-suave); }
+.v2-cordao { left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+.v2-fio { fill: none; stroke: var(--sol); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); }
+.slide.ativo.s-vida2 .desenho path { animation: desenhar 3.2s linear .45s both; }
+.v2-disco { width: 60px; box-shadow: 0 0 0 3px var(--sol), 0 10px 20px rgba(0,0,0,.5); }
+.v2-marco { left: 56px; width: 170px; text-align: center; font-family: var(--script); font-size: 68px; line-height: 1.2; color: var(--creme); }
+.v2-marco.v2-comeco { translate: 0 -2px; }
+.v2-foto { position: absolute; width: 356px; --h: 246px; transform-origin: top center; padding: 12px 12px 0; }
+.v2-foto img { filter: brightness(var(--luz, 1)) saturate(1.04); }
+.v2-foto figcaption { padding: 9px 2px 13px; font-size: 27px; white-space: nowrap; color: #4A3A36; }
+.v2-foto:hover { z-index: 6; scale: 1.05; }
+/* pregador de madeira */
+.v2-foto::before { content: ""; position: absolute; z-index: 2; top: -30px; left: 50%; width: 18px; height: 52px; margin-left: -9px; border-radius: 5px 5px 3px 3px;
+    background: linear-gradient(transparent 44%, #6d6a5c 44% 52%, transparent 52%), linear-gradient(90deg, #A8723F, #E0B27A 45%, #A8723F); box-shadow: 0 5px 8px rgba(0,0,0,.45); }
+.slide.ativo .v2-foto { animation: cair .7s var(--suave) var(--atraso) both; }
+.slide.ativo .v2-comeco { animation: aparecer .6s var(--suave) .3s both; }
+.slide.ativo .v2-final { animation: aparecer .6s var(--suave) var(--atraso) both; }
+.slide.ativo .v2-disco.v2-final { animation: crescer .6s var(--suave) var(--atraso) both, girar 14s linear infinite; }
 
 /* ---------- transições ---------- */
 .troca { position: absolute; z-index: 35; inset: 0; pointer-events: none; }
@@ -549,7 +518,7 @@ h1, h2, h3 { font-weight: 500; }
     </nav>
 
     <!-- 1. CAPA -->
-    <section class="slide escuro" data-capitulo="0" data-notas="<li>Boa tarde, banca. Eu sou a Giovanna, de ADS, e este é o meu projeto individual: o Carmo. Já já vocês entendem o nome.</li><li><i>10s neste slide · saia dele com 0:10 no relógio</i></li>">
+    <section class="slide escuro" data-capitulo="0" data-notas="<li>Boa tarde! Meu nome é Giovanna e eu vou apresentar pra vocês o meu projeto individual: o Carmo.</li><li><i>8s neste slide · saia dele com 0:08 no relógio</i></li>">
         <div class="abs capa-disco-caixa capa-disco"><span class="disco girando"></span></div>
         <div class="abs capa-arco cresce"><img src="img/capa-toca-discos.jpg" alt="O toca-discos com um disco de selo vermelho"></div>
         <span class="nota-m" style="left:780px;top:330px;--d:1s">♪</span>
@@ -565,7 +534,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 2. DO QUE FALA -->
-    <section class="slide s-fala" data-capitulo="0" data-notas="<li>O Carmo é um site sobre a música brasileira: os artistas, as histórias deles e as músicas.</li><li><i>15s neste slide · saia dele com 0:25 no relógio</i></li>">
+    <section class="slide s-fala" data-capitulo="0" data-notas="<li>O Carmo é um site sobre a música brasileira: os artistas, as músicas e a história que elas carregam até hoje.</li><li><i>10s neste slide · saia dele com 0:18 no relógio</i></li>">
         <div class="abs miolo">
             <p class="capitulo entra">Do que o site fala</p>
             <h2><span class="palavras">O Carmo fala de música</span><span class="script abre" style="--i:5">brasileira</span></h2>
@@ -575,7 +544,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- CONTEXTO -->
-    <section class="slide escuro s-quebrado" data-capitulo="0" data-notas="<li>Hoje a música está a um toque, mas a história dela fica espalhada: o app toca, um site conta a vida, outro explica o gênero.</li><li>Ouvir é fácil; conhecer, nem tanto. E vale conhecer: cada gênero nasceu de um lugar, de uma época, de um povo.</li><li><i>25s neste slide · saia dele com 0:50 no relógio</i></li>">
+    <section class="slide escuro s-quebrado" data-capitulo="0" data-notas="<li>Hoje, ouvir música é muito fácil. Mas muitas vezes a gente sabe quem canta e não sabe a história por trás: a luta daquele artista, o impacto que aquela música teve. E isso tá espalhado: a música num app, a biografia em outro site. Por isso eu criei o Carmo, pra juntar tudo num lugar só.</li><li><i>24s neste slide · saia dele com 0:42 no relógio</i></li>">
         <div class="abs cabeca">
             <p class="capitulo entra">O contexto</p>
             <h2 class="entra" style="--i:1">Ouvir é fácil. <em>Conhecer, nem tanto.</em></h2>
@@ -589,36 +558,12 @@ h1, h2, h3 { font-weight: 500; }
         </div>
         <div class="abs rot r1 entra" style="--i:8"><span>num app</span><h3>A música</h3><p>toca, mas não conta quem fez</p></div>
         <div class="abs rot r2 entra" style="--i:9"><span>em outro site</span><h3>A biografia</h3><p>conta a vida, mas não toca</p></div>
-        <div class="abs rot r3 entra" style="--i:10"><span>em mais um</span><h3>O gênero</h3><p>explica a época, bem longe dali</p></div>
-        <p class="vale entra" style="--i:12">E vale conhecer: cada gênero nasceu de um lugar, de uma época, de um povo.</p>
-    </section>
-
-    <!-- OBJETIVO E MÉTODO -->
-    <section class="slide vermelho s-objetivo" data-capitulo="0" data-notas="<li>Meu objetivo é que a música brasileira seja conhecida, e não só ouvida, reunindo tudo no mesmo lugar.</li><li>Para isso, três passos: conhecer cada artista, jogar o quiz para despertar a curiosidade e descobrir no histórico o quanto já sabe.</li><li><i>30s neste slide · saia dele com 1:20 no relógio</i></li>">
-        <div class="abs cabeca">
-            <p class="capitulo entra">O objetivo</p>
-            <h2><span class="palavras">Fazer a música brasileira ser conhecida,</span> <span class="palavras marca">e não só ouvida.</span></h2>
-            <p class="junto entra" style="--i:7">Com artistas, histórias e músicas reunidos no mesmo lugar.</p>
-        </div>
-        <div class="vitrola cresce" style="--i:2">
-            <span class="disco girando"></span>
-            <span class="reflexo"></span>
-            <p class="selo-c">Carmo</p>
-            <span class="braco"></span>
-            <span class="botao"></span>
-            <span class="nota-m" style="left:30px;top:430px;--d:1.5s">♪</span>
-            <span class="nota-m" style="left:500px;top:300px;--d:3.5s">♫</span>
-        </div>
-        <p class="como entra" style="--i:8">O método, em três entradas</p>
-        <div class="ingressos">
-            <article class="ingresso cai" style="--cor:var(--creme);--g:-1.4deg;--i:9"><div class="canhoto"><b>1</b><span>faixa</span></div><div class="corpo-i"><h3>Conhecer</h3><p>A história, os marcos, as músicas e os discos de cada artista.</p></div></article>
-            <article class="ingresso cai" style="--cor:var(--sol);--g:1deg;--i:11"><div class="canhoto"><b>2</b><span>faixa</span></div><div class="corpo-i"><h3>Jogar</h3><p>Completar a letra no quiz desperta a curiosidade.</p></div></article>
-            <article class="ingresso cai" style="--cor:#F4A6A0;--g:-1deg;--i:13"><div class="canhoto"><b>3</b><span>faixa</span></div><div class="corpo-i"><h3>Descobrir</h3><p>O histórico mostra a evolução e o que a pessoa mais acerta.</p></div></article>
-        </div>
+        <div class="abs rot r3 entra" style="--i:10"><span>em mais um</span><h3>O impacto</h3><p>o que ela mudou fica longe dali</p></div>
+        <p class="vale entra" style="--i:12">E vale conhecer: cada música nasceu de um lugar, de uma época, de um povo.</p>
     </section>
 
     <!-- 4. DUAS HISTÓRIAS -->
-    <section class="slide escuro s-duas" data-capitulo="0" data-notas="<li>Toda música guarda duas histórias: a de quem fez e a de quem cresceu ouvindo.</li><li><i>15s neste slide · saia dele com 1:35 no relógio</i></li>">
+    <section class="slide escuro s-duas" data-capitulo="0" data-notas="<li>E isso importa porque toda música guarda duas histórias: a de quem fez e a de quem ouviu, das pessoas que cresceram e viveram as próprias histórias com ela.</li><li><i>13s neste slide · saia dele com 0:55 no relógio</i></li>">
         <div class="abs cabeca">
             <p class="capitulo entra">Por que importa</p>
             <h2 class="titulo entra" style="--i:1">Toda música guarda duas histórias.</h2>
@@ -641,38 +586,32 @@ h1, h2, h3 { font-weight: 500; }
         <p class="abs rodape entra" style="--i:8">Preservar essas músicas é preservar a nossa memória.</p>
     </section>
 
-    <!-- LINHA DA VIDA (três fases: → anda pela linha) -->
-    <section class="slide escuro s-vida" data-capitulo="1" data-passos="3" data-passo="0" data-notas="<li><b>Infância:</b> nasci em 2007, com meus pais, minha irmã e uma família que sempre se reuniu com música.</li><li><b>Crescendo:</b> festa em família, dança em casa. Na escola, descobri que chamavam o que eu ouvia de &quot;música de velho&quot;.</li><li><b>Hoje:</b> fiz 18, entrei na SPTech, fiz amigos que me incentivam, e nasceu o Carmo.</li><li><i>45s neste slide · saia dele com 2:20 no relógio</i></li>">
-        <div class="abs fixo">
-            <p class="capitulo entra">Quando tudo começou</p>
+    <!-- LINHA DA VIDA (um cordão que vai e volta) -->
+    <section class="slide escuro s-vida2" data-capitulo="1" data-notas="<li>E essa é a minha história de quem ouviu: a minha linha da vida. Eu nasci em 2007, numa família muito unida, sempre com a minha irmã. Cresci pertinho da minha avó, dei meus primeiros cliques no computador, apresentei meu TCC na Etec e cheguei na faculdade. Em todas as fases: família reunida e música junto.</li><li><i>25s neste slide · saia dele com 1:20 no relógio</i></li>">
+        <div class="abs v2-titulo">
+            <p class="capitulo entra">A minha história de quem ouviu</p>
             <h2 class="titulo entra" style="--i:1">Minha linha da vida</h2>
         </div>
-        <div class="abs passos-ind"><i></i><i></i><i></i></div>
-        <div class="trilho">
-            <svg class="linha-svg desenho" viewBox="0 0 5760 200" aria-hidden="true"><path pathLength="1" d="M0 100 C 480 -10, 960 210, 1440 100 S 2400 -10, 2880 100 S 3840 210, 4320 100 S 5280 -10, 5760 100"/></svg>
-
-            <!-- fase 1 -->
-            <span class="fase entra" style="left:150px;--i:2">2007 · a infância</span>
-            <figure class="polaroid fita cai" style="left:150px;--g:-2deg;--i:3"><img src="img/colo.jpg" alt="Giovanna recém-nascida" style="object-position:72% center"><figcaption>eu cheguei</figcaption></figure>
-            <figure class="polaroid cai" style="left:720px;--g:2deg;--i:4"><div class="cartao">meus pais<img src="img/linha-pais.jpg" alt="Giovanna com os pais" onerror="this.remove()"></div><figcaption>a casa sempre com música</figcaption></figure>
-            <figure class="polaroid fita cai" style="left:1290px;--g:-2deg;--i:5"><img src="img/vo-e-netas.jpg" alt="Giovanna e a irmã com a avó"><figcaption>eu e minha irmã</figcaption></figure>
-
-            <!-- fase 2 -->
-            <span class="fase" style="left:2070px">crescendo</span>
-            <figure class="polaroid" style="left:2070px;--g:2deg"><img src="img/festa.jpg" alt="Giovanna pequena em uma festa" style="object-position:center 45%"><figcaption>festa em família</figcaption></figure>
-            <figure class="polaroid fita" style="left:2640px;--g:-2deg"><img src="img/dancando.jpg" alt="Giovanna dançando" style="object-position:center 30%"><figcaption>dançando em casa</figcaption></figure>
-            <figure class="polaroid" style="left:3210px;--g:2deg"><div class="cartao">a escola<img src="img/linha-escola.jpg" alt="Giovanna com os amigos da escola" onerror="this.remove()"></div><figcaption>“música de velho”</figcaption></figure>
-
-            <!-- fase 3 -->
-            <span class="fase" style="left:3990px">hoje</span>
-            <figure class="polaroid fita" style="left:3990px;--g:-2deg"><img src="img/18-anos.jpg" alt="Giovanna na festa de 18 anos" style="object-position:center 45%"><figcaption>os meus 18</figcaption></figure>
-            <figure class="polaroid" style="left:4560px;--g:2deg"><div class="cartao">a SPTech<img src="img/linha-sptech.jpg" alt="Giovanna com os amigos da faculdade" onerror="this.remove()"></div><figcaption>amigos que me incentivam</figcaption></figure>
-            <figure class="polaroid fita" style="left:5130px;--g:-2deg"><div class="capa-carmo"><span class="disco girando"></span></div><figcaption>e nasce o Carmo</figcaption></figure>
-        </div>
+        <p class="abs v2-fecho entra" style="--i:3">Em todas as fases: família reunida<br>e música junto.</p>
+        <svg class="abs v2-cordao desenho" viewBox="0 0 1920 1080" aria-hidden="true">
+            <path class="v2-fio" pathLength="1" d="M176 292 Q 988 336 1800 292 C 1900 288, 1900 672, 1800 668 Q 988 712 176 668"/>
+        </svg>
+        <span class="abs v2-marco v2-comeco" style="top:326px">2007</span>
+        <span class="abs disco v2-disco girando" style="left:146px;top:262px"></span>
+        <span class="abs v2-marco v2-final" style="top:702px;--atraso:3.65s">hoje</span>
+        <span class="abs disco v2-disco v2-final girando" style="left:146px;top:638px;--atraso:3.65s"></span>
+        <figure class="polaroid v2-foto" style="left:238px;top:317px;--g:-1.6deg;--foco:center 40%;--luz:1;--atraso:0.66s"><img src="img/linha/2.jpg" alt="Giovanna bebê deitada ao lado da irmã"><figcaption>eu e a minha irmã, desde sempre</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:642px;top:327px;--g:1.1deg;--foco:center 35%;--luz:1.3;--atraso:1.00s"><img src="img/linha/1.jpg" alt="Giovanna bebê com uma tiara de corações"><figcaption>eu bem pequenininha</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:1046px;top:326px;--g:-0.9deg;--foco:center 40%;--luz:1.05;--atraso:1.35s"><img src="img/linha/4.jpg" alt="A festa de um ano com os pais e a irmã"><figcaption>meu primeiro aninho</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:1450px;top:314px;--g:1.4deg;--foco:center 35%;--luz:1.3;--atraso:1.70s"><img src="img/linha/vo-natal.jpg" alt="Giovanna bebê no colo da avó, com a irmã, no Natal de 2008"><figcaption>crescendo juntas com a vovó</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:1450px;top:690px;--g:1.2deg;--foco:center 45%;--luz:1.25;--atraso:2.40s"><img src="img/linha/7.jpg" alt="Giovanna criança no computador"><figcaption>meus primeiros cliques</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:1046px;top:702px;--g:-1.3deg;--foco:center 40%;--luz:1;--atraso:2.75s"><img src="img/linha/9.jpg" alt="Selfie de Giovanna com a irmã num parque"><figcaption>irmãs, sempre juntas</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:642px;top:703px;--g:1deg;--foco:center 25%;--luz:1;--atraso:3.10s"><img src="img/linha/10.jpg" alt="Giovanna entre os pais na Etec"><figcaption>o TCC na Etec</figcaption></figure>
+        <figure class="polaroid v2-foto" style="left:238px;top:693px;--g:-1.5deg;--foco:center 50%;--luz:1.05;--atraso:3.44s"><img src="img/linha/14.jpg" alt="Os amigos da faculdade em volta de uma mesa"><figcaption>a turma da faculdade</figcaption></figure>
     </section>
 
     <!-- A VÓ: capa do disco e carta -->
-    <section class="slide vermelho s-vo3" data-capitulo="1" data-notas="<li>Carmo é o sobrenome da minha avó, Maria do Carmo. Ela me apresentou a MPB e eu cresci com isso.</li><li>Foi por isso que escolhi este tema: para homenagear e agradecer a ela.</li><li><i>35s neste slide · saia dele com 2:55 no relógio</i></li>">
+    <section class="slide vermelho s-vo3" data-capitulo="1" data-notas="<li>E quem trouxe essa música pra minha vida foi a minha avó, Maria do Carmo. Carmo é o sobrenome dela. Ela me criou por boa parte da vida, colocava os discos pra eu e minha irmã dançarmos, e foi assim que eu conheci a MPB. O site é a minha forma de agradecer.</li><li><i>23s neste slide · saia dele com 1:43 no relógio</i></li>">
         <div class="lp">
             <span class="disco"></span>
             <div class="manga-lp cresce">
@@ -690,10 +629,10 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- NO MEU DIA A DIA -->
-    <section class="slide s-diaadia" data-capitulo="1" data-notas="<li>Hoje a música faz parte do meu dia: me traz tranquilidade, alegria quando estou cansada e motivação para continuar.</li><li>Gosto muito de Rita Lee, Marina Lima, Djavan, Charlie Brown Jr. e Jorge Vercillo.</li><li><i>20s neste slide · saia dele com 3:15 no relógio</i></li>">
+    <section class="slide s-diaadia" data-capitulo="1" data-notas="<li>Com o tempo, eu mesma comecei a procurar essas músicas, e a música deixa a minha vida mais leve: me acalma, me traz alegria quando eu tô cansada e me motiva a continuar.</li><li><i>15s neste slide · saia dele com 1:58 no relógio</i></li>">
         <div class="esq">
             <p class="capitulo entra">No meu dia a dia</p>
-            <h2 class="titulo entra" style="--i:1">A música me acalma.</h2>
+            <h2 class="titulo entra" style="--i:1">A música deixa a vida mais leve.</h2>
             <ul class="sentir">
                 <li class="entra" style="--i:2"><span class="disco girando"></span><div><b>Tranquilidade</b><span>quando eu preciso desacelerar</span></div></li>
                 <li class="entra" style="--i:4"><span class="disco girando"></span><div><b>Alegria</b><span>quando estou cansada</span></div></li>
@@ -711,7 +650,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- VALORES: o disco, do centro para fora -->
-    <section class="slide escuro s-sulcos" data-capitulo="1" data-notas="<li>Família e gratidão, valorização cultural, curiosidade, persistência e autenticidade.</li><li><i>20s neste slide · saia dele com 3:35 no relógio</i></li>">
+    <section class="slide escuro s-sulcos" data-capitulo="1" data-notas="<li>Por isso o projeto tem tudo a ver com os meus valores: família e gratidão; valorização da cultura; curiosidade, pra entender o porquê de tudo; persistência, porque nem tudo eu dominava; e autenticidade, porque ficou com a minha cara.</li><li><i>17s neste slide · saia dele com 2:15 no relógio</i></li>">
         <div class="bolachao cresce">
             <span class="anel-v" style="--d:810px;--cor:#9C1B3A;--n:4"></span>
             <span class="anel-v" style="--d:660px;--cor:var(--creme);--n:3"></span>
@@ -736,7 +675,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 12. ODS -->
-    <section class="slide s-ods" data-capitulo="2" data-notas="<li>ODS 4, educação de qualidade; 10, redução das desigualdades; e 11, na proteção do patrimônio cultural.</li><li><i>25s neste slide · saia dele com 4:00 no relógio</i></li>">
+    <section class="slide s-ods" data-capitulo="2" data-notas="<li>E ele se conecta com três ODS: a 4, educação de qualidade, porque ensina lendo e jogando; a 10, redução das desigualdades, porque esse conhecimento não pode ficar só com quem teve uma boa escola; e a 11, porque preservar essas músicas é proteger o nosso patrimônio.</li><li><i>20s neste slide · saia dele com 2:35 no relógio</i></li>">
         <div class="abs cabeca">
             <p class="capitulo entra">Objetivos de Desenvolvimento Sustentável</p>
             <h2 class="titulo entra" style="--i:1">Música também é educação e memória.</h2>
@@ -749,7 +688,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 13. O SITE -->
-    <section class="slide escuro s-site" data-capitulo="3" data-notas="<li>Clique num botão: o site abre em outra aba (o npm start precisa estar rodando).</li><li><b>Início</b> (15s): o toca-discos da minha avó e a paleta.</li><li><b>Artistas</b> (35s): Charlie Brown Jr. ou Cazuza: história, marcos, músicas e discos.</li><li><b>Quiz</b> (55s): completar a letra, 10 rodadas de 15 segundos, pontos pela rapidez.</li><li><b>Meu histórico</b> (30s): evolução e artistas que mais acerto.</li><li><b>A história</b> (15s). Voltar para esta aba.</li><li><i>150s neste slide · saia dele com 6:30 no relógio</i></li>">
+    <section class="slide escuro s-site" data-capitulo="3" data-notas="<li>E agora… vamos ouvir? Vou mostrar o site pra vocês.</li><li>Clique em <b>Início</b>: o site abre em outra aba (npm start rodando, entrar deslogada).</li><li><b>Início</b> (30s): capa, proposta, prévia dos artistas, objetivo → Conheça a história.</li><li><b>A história</b> (30s): Roberto Carlos, memórias, “música de velho”, mural. Voltar ao Início → Ver todos os artistas.</li><li><b>Artistas</b> (25s): top 4, o disco saindo no hover (CSS), 31 artistas no dados.js.</li><li><b>Chico Buarque</b> (35s): por que eu gosto, história, época, marcos, músicas, discos → Jogar o quiz.</li><li><b>Quiz</b> (95s): três telas; sorteio com for; Date.now + setInterval; 100 + 10 por segundo; compara com a certa (perguntas.js, não o banco).</li><li><b>Resultado</b> (15s): sem login a partida não salva → Ver meu histórico.</li><li><b>Login</b> (30s): validações com if embaixo dos campos, for na força da senha; entrar na conta pronta.</li><li><b>Dash</b> (35s): fetch salva partida e respostas; outro fetch monta os gráficos. Voltar para esta aba.</li><li><i>5s de fala + 4:45 de site · volte para o slide 11 com 7:25 no relógio</i></li>">
         <span class="abs disco grandao girando"></span>
         <div class="abs miolo">
             <p class="script abre">Vamos ouvir?</p>
@@ -766,7 +705,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 14. BANCO -->
-    <section class="slide s-banco" data-capitulo="4" data-notas="<li>São 7 tabelas. Um usuário joga várias partidas; partida e pergunta têm várias respostas.</li><li>Artista e gênero é N para N, por isso a tabela associativa artista_genero.</li><li><i>25s neste slide · saia dele com 6:55 no relógio</i></li>">
+    <section class="slide s-banco" data-capitulo="4" data-notas="<li>Esse é o banco por trás do site. Em cima, o quiz: o usuário joga partidas, e cada partida guarda as 10 respostas, ligadas às perguntas. Embaixo, os artistas e os gêneros. É guardando cada resposta que eu monto o histórico.</li><li><i>18s neste slide · saia dele com 7:43 no relógio</i></li>">
         <div class="topo entra">
             <h2 class="titulo">O banco de dados<small>7 tabelas, 6 relacionamentos</small></h2>
             <div class="legenda">
@@ -782,7 +721,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 15. GESTÃO -->
-    <section class="slide escuro luz-direita s-gestao" data-capitulo="4" data-notas="<li>No Trello organizei as tarefas; no Git ficou o histórico de cada passo.</li><li><i>15s neste slide · saia dele com 7:10 no relógio</i></li>">
+    <section class="slide escuro luz-direita s-gestao" data-capitulo="4" data-notas="<li>Pra me organizar, usei o Trello, com as tarefas e as datas de entrega, e o GitHub, pra guardar o código e o histórico de cada passo.</li><li><i>12s neste slide · saia dele com 7:55 no relógio</i></li>">
         <div class="abs cabeca">
             <p class="capitulo entra">Ferramentas de gestão</p>
             <h2 class="titulo entra" style="--i:1">Como eu me organizei</h2>
@@ -798,7 +737,7 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 16. IA -->
-    <section class="slide s-ia" data-capitulo="4" data-notas="<li>Usei a IA principalmente como professora: CSS, API, validação, quiz, segurança e os JSON que eu especifiquei.</li><li>E usei com responsabilidade: como professora, ajudante e supervisora, entendendo o que eu aplicava.</li><li><i>25s neste slide · saia dele com 7:35 no relógio</i></li>">
+    <section class="slide s-ia" data-capitulo="4" data-notas="<li>A IA eu usei principalmente como professora. Eu não dominava a API nem fluxos grandes de JavaScript, então ela me explicava, me dava um norte e corrigia meus erros. Também me ajudou no CSS e a montar os dados dos artistas, do jeito que eu especifiquei. Sempre entendendo o que eu aplicava.</li><li><i>23s neste slide · saia dele com 8:18 no relógio</i></li>">
         <div class="abs esq">
             <p class="capitulo entra">O uso de IA</p>
             <h2 class="titulo entra" style="--i:1">Onde e como usei IA</h2>
@@ -820,26 +759,26 @@ h1, h2, h3 { font-weight: 500; }
     </section>
 
     <!-- 17. DESAFIO -->
-    <section class="slide escuro s-desafio" data-capitulo="5" data-notas="<li>Equilibrar os pratos: tempo, distância e prazos, a API e a segurança.</li><li>Pesquisei, perguntei e me adaptei.</li><li><i>20s neste slide · saia dele com 7:55 no relógio</i></li>">
+    <section class="slide escuro s-desafio" data-capitulo="5" data-notas="<li>Meu maior desafio foi o que o professor Frizzarini chama de equilibrar os pratos: o tempo, aprender a API e as lógicas mais complexas e dar conta das outras demandas enquanto eu construía o projeto.</li><li><i>15s neste slide · saia dele com 8:33 no relógio</i></li>">
         <div class="abs esq">
             <p class="capitulo entra">O desafio</p>
             <h2 class="titulo entra" style="--i:1">Equilibrar os pratos</h2>
             <ol class="travas">
                 <li class="entra" style="--i:2"><i>01</i><b>O tempo</b><span>a distância e os prazos</span></li>
-                <li class="entra" style="--i:3"><i>02</i><b>A API e as lógicas</b><span>as partes mais complexas do quiz</span></li>
-                <li class="entra" style="--i:4"><i>03</i><b>A segurança</b><span>proteger os dados de quem se cadastra</span></li>
+                <li class="entra" style="--i:3"><i>02</i><b>Aprender a API</b><span>e as lógicas mais complexas</span></li>
+                <li class="entra" style="--i:4"><i>03</i><b>Outras demandas</b><span>tudo o que eu fazia enquanto construía o projeto</span></li>
             </ol>
             <p class="nota entra" style="--i:5">Pesquisei no YouTube, perguntei para quem eu conhecia e me adaptei.</p>
         </div>
         <div class="pratos entra" style="--i:2">
             <div class="haste" style="left:130px;height:640px;--d:0s"><span class="prato"></span><p>tempo</p></div>
             <div class="haste" style="left:360px;height:760px;--d:-1.4s"><span class="prato"></span><p>API</p></div>
-            <div class="haste" style="left:560px;height:520px;--d:-2.3s"><span class="prato"></span><p>segurança</p></div>
+            <div class="haste" style="left:560px;height:520px;--d:-2.3s"><span class="prato"></span><p>demandas</p></div>
         </div>
     </section>
 
     <!-- 18. SUPERAÇÃO (→ vira os discos do "antes" para o "hoje") -->
-    <section class="slide vermelho s-superacao" data-capitulo="5" data-passos="2" data-passo="0" data-notas="<li><b>Antes:</b> API, quiz e Git pareciam grandes demais.</li><li><b>Aperte →</b> para virar os discos: hoje eu entendo e tenho orgulho do quanto evoluí.</li><li><i>25s neste slide · saia dele com 8:20 no relógio</i></li>">
+    <section class="slide vermelho s-superacao" data-capitulo="5" data-passos="2" data-passo="0" data-notas="<li>A minha maior superação foi ter conseguido aprender. Fazendo esses slides, olhei pro projeto e ele não era mais um bicho de sete cabeças. <b>→</b> Hoje eu entendo a API e o quiz, fiz do meu jeito e me sinto muito mais confiante pro próximo desafio.</li><li><i>20s neste slide · saia dele com 8:53 no relógio</i></li>">
         <div class="abs cabeca">
             <p class="capitulo entra">A superação</p>
             <blockquote><span class="palavras">Hoje eu olho para este projeto com olhos totalmente diferentes.</span></blockquote>
@@ -854,31 +793,30 @@ h1, h2, h3 { font-weight: 500; }
                 <div class="face hoje"><span class="quando">hoje</span><span class="disco girando"></span><h3>Quiz</h3><p>entendo as rodadas, o tempo e a pontuação</p></div>
             </div></div>
             <div class="virada cai" style="--i:6"><div class="virada-dentro" style="--atraso:.5s">
-                <div class="face antes"><span class="quando">antes</span><span class="disco"></span><h3>Git</h3><p>comandos que pareciam só para decorar</p></div>
-                <div class="face hoje"><span class="quando">hoje</span><span class="disco girando"></span><h3>Git</h3><p>guardo a história do projeto, passo a passo</p></div>
+                <div class="face antes"><span class="quando">antes</span><span class="disco"></span><h3>Confiança</h3><p>eu me sentia insegura diante desse desafio</p></div>
+                <div class="face hoje"><span class="quando">hoje</span><span class="disco girando"></span><h3>Confiança</h3><p>encaro o próximo desafio bem mais segura</p></div>
             </div></div>
         </div>
-        <p class="abs fecho">No processo, a gente nem sempre enxerga. Hoje eu vejo o quanto evoluí e o quanto aprendi.</p>
+        <p class="abs fecho">Minha maior superação: aprender, construir do meu jeito e hoje me sentir segura com este projeto.</p>
     </section>
 
     <!-- 19. AGRADECIMENTOS -->
-    <section class="slide s-gratidao" data-capitulo="6" data-notas="<li>Aos meus pais, disparado. À minha irmã, que sempre me deu a mão. Aos amigos, à SPTech e aos professores. E à minha avó.</li><li><i>25s neste slide · saia dele com 8:45 no relógio</i></li>">
+    <section class="slide s-gratidao" data-capitulo="6" data-notas="<li>E eu agradeço muito aos meus pais, que entraram nessa luta comigo; à minha irmã, que sempre me ajuda; à SPTech e aos professores; e à minha avó, a maior motivação deste site.</li><li><i>15s neste slide · saia dele com 9:08 no relógio</i></li>">
         <div class="abs cabeca">
             <h2 class="script abre">Obrigada</h2>
             <p class="corpo entra" style="--i:3">Cada uma dessas pessoas é uma faixa deste disco.</p>
         </div>
         <svg class="abs varal desenho" viewBox="0 0 1920 130" aria-hidden="true"><path pathLength="1" d="M0 20 Q 960 90 1920 20"/></svg>
         <div class="pendurados">
-            <figure class="polaroid" style="--i:2;margin-top:0"><div class="cartao" style="--h:350px">pai e mãe<img src="img/obrigada-pais.jpg" alt="Os pais de Giovanna" onerror="this.remove()"></div><figcaption><b>Meu pai e minha mãe</b><span>essa luta também é por eles</span></figcaption></figure>
-            <figure class="polaroid" style="--i:3;margin-top:22px"><div class="cartao" style="--h:350px">minha irmã<img src="img/obrigada-irma.jpg" alt="A irmã de Giovanna" onerror="this.remove()"></div><figcaption><b>Minha irmã</b><span>sempre me deu a mão</span></figcaption></figure>
-            <figure class="polaroid" style="--i:4;margin-top:30px"><div class="cartao" style="--h:350px">meus amigos<img src="img/obrigada-amigos.jpg" alt="Os amigos de Giovanna" onerror="this.remove()"></div><figcaption><b>Meus amigos</b><span>a comunidade de todo dia</span></figcaption></figure>
-            <figure class="polaroid" style="--i:5;margin-top:22px"><div class="cartao" style="--h:350px">SPTech<img src="img/obrigada-sptech.jpg" alt="A SPTech" onerror="this.remove()"></div><figcaption><b>SPTech e professores</b><span>ensinam e inspiram</span></figcaption></figure>
-            <figure class="polaroid" style="--i:6;margin-top:0"><img src="img/juntas.jpg" alt="Giovanna abraçada com a avó"><figcaption><b><span style="display:inline;font-size:inherit;color:var(--coral)">♥</span> Vó Maria do Carmo</b><span>onde tudo começou</span></figcaption></figure>
+            <figure class="polaroid em-foco" style="--i:2;margin-top:0"><img src="img/linha/13.jpg" alt="Giovanna de vestido de formatura entre os pais" style="object-position:center 30%"><figcaption><b>Meu pai e minha mãe</b><span>essa luta também é por eles</span></figcaption></figure>
+            <figure class="polaroid em-foco" style="--i:3;margin-top:18px"><img src="img/obrigada-irma.jpg" alt="A irmã de Giovanna" style="object-position:center 35%"><figcaption><b>Minha irmã</b><span>sempre me deu a mão</span></figcaption></figure>
+            <figure class="polaroid" style="--i:4;margin-top:18px"><img src="img/linha/15.jpg" alt="Os colegas da SPTech ajudando em volta de um notebook" style="object-position:center 40%"><figcaption><b>SPTech e professores</b><span>ensinam e inspiram</span></figcaption></figure>
+            <figure class="polaroid" style="--i:5;margin-top:0"><img src="img/obrigada-avo.jpg" alt="Giovanna bebê de óculos de sol no colo da avó" style="object-position:66% center"><figcaption><b><span style="display:inline;font-size:inherit;color:var(--coral)">♥</span> Vó Maria do Carmo</b><span>onde tudo começou</span></figcaption></figure>
         </div>
     </section>
 
     <!-- 20. O ÚLTIMO -->
-    <section class="slide escuro" data-capitulo="6" data-notas="<li>Ler a frase. Espero que quem visitar descubra uma história e se lembre de alguém. Obrigada!</li><li><i>20s neste slide · saia dele com 9:05 no relógio</i></li>">
+    <section class="slide escuro" data-capitulo="6" data-notas="<li>E eu queria terminar com uma frase: algumas músicas me fizeram conhecer artistas, épocas e histórias. Mas, antes de tudo, me fizeram lembrar de onde eu vim. Obrigada por ouvirem a minha história!</li><li><i>15s neste slide · saia dele com 9:23 no relógio</i></li>">
         <div class="s-fim">
             <span class="abs disco atras girando"></span>
             <figure class="polaroid fita cai" style="--g:-4deg"><img src="img/juntas-hoje.jpg" alt="Giovanna abraçada com a avó"><figcaption>eu e a Maria do Carmo</figcaption></figure>
