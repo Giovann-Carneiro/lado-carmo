@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo/logo-disco-icone.png">
+    <title>Carmo | Últimas partidas</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Mrs+Saint+Delafield&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/historico.css">
+    <link rel="stylesheet" href="css/ultimas-partidas.css">
+</head>
+<body class="tema-escuro">
+
+    <nav class="menu">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="img/logo/logo-disco-icone.png" alt="">Carmo</a>
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="artistas.html">Artistas</a>
+                <a href="quiz.html">Quiz</a>
+                <a href="historico.html" class="atual">Meu histórico</a>
+                <a href="historia.html" class="menu-historia">A história</a>
+            </div>
+            <span id="span_conta"><a href="login.html" class="botao botao-secundario botao-pequeno">Entrar</a></span>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <header class="cabecalho-historico">
+            <div>
+                <h1>Últimas partidas</h1>
+                <p id="p_total" class="subtitulo-pequeno"></p>
+            </div>
+            <div class="acoes-cabecalho">
+                <a href="historico.html" class="botao botao-secundario">← Voltar ao histórico</a>
+                <a href="quiz.html" class="botao botao-principal">Nova partida</a>
+            </div>
+        </header>
+
+        <div class="ultimas-grade">
+            <article id="article_destaque" class="destaque"></article>
+            <ol id="ol_partidas" class="lista-partidas"></ol>
+        </div>
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/conta.js"></script>
+    <script>
+        buscarPartidas();
+
+        function buscarPartidas() {
+            if (sessionStorage.ID_USUARIO == undefined) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            fetch(`/partidas/listar/${sessionStorage.ID_USUARIO}`)
+                .then(function (resposta) {
+                    return resposta.json();
+                })
+                .then(mostrarUltimas)
+                .catch(function () {
+                    p_total.innerHTML = "Não consegui buscar suas partidas no servidor.";
+                });
+        }
+
+        // soma o tempo de cada resposta da partida
+        function segundosDaPartida(partida) {
+            let total = 0;
+            for (let j = 0; j < partida.respostas.length; j++) {
+                total += partida.respostas[j].tempo;
+            }
+            return total;
+        }
+
+        // deixa em "52 s" ou "1 min 12 s"
+        function tempoDaPartida(partida) {
+            let total = Math.round(segundosDaPartida(partida));
+            if (total < 60) {
+                return `${total} s`;
+            }
+            return `${Math.floor(total / 60)} min ${total % 60} s`;
+        }
+
+        function achaArtista(id) {
+            for (let a = 0; a < artistas.length; a++) {
+                if (artistas[a].id == id) {
+                    return artistas[a];
+                }
+            }
+            return null;
+        }
+
+        // uma bolinha com a foto do artista de cada pergunta: verde se acertou, vermelha se errou
+        function htmlRespostas(partida, classe) {
+            let html = `<ul class="respostas ${classe}">`;
+            for (let j = 0; j < partida.respostas.length; j++) {
+                let r = partida.respostas[j];
+                let artista = achaArtista(r.artistaId);
+                let nome = artista ? artista.nome : "Artista";
+                let foto = artista ? artista.imagem : "";
+                html += `
+                    <li class="resposta ${r.acertou ? "" : "errou"}" title="${nome}: ${r.acertou ? "acertou" : "errou"}">
+                        <img src="${foto}" alt="${nome}">
+                        <span class="marca" aria-label="${r.acertou ? "Acertou" : "Errou"}">${r.acertou ? "✓" : "✕"}</span>
+                    </li>`;
+            }
+            return html + "</ul>";
+        }
+
+        function mostrarUltimas(partidas) {
+            if (partidas.length == 0) {
+                p_total.innerHTML = "Você ainda não jogou.";
+                return;
+            }
+            p_total.innerHTML = `${partidas.length} partidas jogadas`;
+
+            // máximo possível: cada acerto vale no máximo 250 (100 + 150 de bônus de tempo), em 5 perguntas
+            const MAXIMO = 1250;
+            let recorde = 0;
+            for (let i = 0; i < partidas.length; i++) {
+                if (partidas[i].pontos > recorde) {
+                    recorde = partidas[i].pontos;
+                }
+            }
+
+            // destaque: a partida mais recente
+            let ultima = partidas[partidas.length - 1];
+            article_destaque.innerHTML = `
+                <div class="destaque-disco" aria-hidden="true"></div>
+                <div>
+                    <span class="destaque-selo">Sua última partida</span>
+                    <h2 class="destaque-titulo">${ultima.titulo}</h2>
+                    <p class="destaque-data">${new Date(ultima.data).toLocaleDateString("pt-BR")}</p>
+                </div>
+                ${htmlRespostas(ultima, "respostas-grandes")}
+                <p class="destaque-pontos"><strong>${ultima.pontos}</strong><span>de ${MAXIMO} pontos</span></p>
+                <p class="destaque-resumo">
+                    <span><b>${ultima.acertos}</b> de ${ultima.respostas.length} acertos</span>
+                    <span><b>${tempoDaPartida(ultima)}</b></span>
+                </p>`;
+
+            // as anteriores, da mais nova para a mais antiga
+            let html = "";
+            for (let i = partidas.length - 2; i >= 0; i--) {
+                let p = partidas[i];
+                let largura = Math.round(p.pontos / MAXIMO * 100);
+                let ehRecorde = p.pontos == recorde;
+                html += `
+                    <li class="partida">
+                        <div>
+                            <h3 class="partida-titulo">${p.titulo}</h3>
+                            <p class="partida-data">${new Date(p.data).toLocaleDateString("pt-BR")}</p>
+                        </div>
+                        ${htmlRespostas(p, "")}
+                        <div class="partida-pontos ${ehRecorde ? "recorde" : ""}">
+                            <strong>${p.pontos}</strong>
+                            <div class="partida-barra"><span style="width: ${largura}%"></span></div>
+                            ${ehRecorde ? "<small>Recorde</small>" : ""}
+                        </div>
+                        <span class="partida-tempo">${tempoDaPartida(p)}</span>
+                    </li>`;
+            }
+            ol_partidas.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

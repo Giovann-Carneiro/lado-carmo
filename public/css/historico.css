@@ -1,8 +1,8 @@
-body.tema-escuro {
+﻿body.tema-escuro {
     --fundo: #170B0C;
     --superficie: #1F1011;
     --texto: #F3ECDC;
-    --texto-suave: rgba(243, 236, 220, 0.62);
+    --texto-suave: rgba(243, 236, 220, 0.78);
     --linha: rgba(243, 236, 220, 0.11);
 
     --marfim: #F3ECDC;
@@ -72,7 +72,30 @@ button:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 24px;
-    padding: 8px 0 var(--vao);
+    padding: 14px 0 var(--vao);
+}
+
+.cabecalho-historico .titulo-atual {
+    margin: 0;
+    font-size: 16px;
+    color: var(--texto-suave);
+}
+
+.cabecalho-historico .titulo-atual em {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    color: var(--marfim);
+}
+
+.legenda-grafico {
+    margin: 6px 0 0;
+    font-size: clamp(15px, 2.1svh, 18px);
+    color: var(--texto-suave);
+}
+
+.legenda-grafico em {
+    font-style: normal;
+    color: var(--latao);
 }
 
 .cabecalho-historico > div {
@@ -129,15 +152,33 @@ button:focus-visible {
 
 .grade {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1.3fr;
-    grid-template-rows: auto 1.45fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1.35fr;
+    grid-template-rows: auto 1fr;
     gap: var(--vao);
 }
 
-.bloco-evolucao { grid-column: 1 / 3; grid-row: 2; }
-.bloco-tipos    { grid-column: 3;     grid-row: 2; }
-.bloco-ultimas  { grid-column: 1 / 4; grid-row: 3; }
-.encarte        { grid-column: 4;     grid-row: 2 / 4; }
+.bloco-evolucao { grid-column: 1 / 4; grid-row: 2; }
+.encarte        { grid-column: 4;     grid-row: 2; }
+
+.cabecalho-historico > .acoes-cabecalho {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.cabecalho-historico .botao-secundario {
+    background: transparent;
+    border-color: rgba(243, 236, 220, 0.3);
+    color: var(--marfim);
+    box-shadow: none;
+}
+
+.cabecalho-historico .botao-secundario:hover {
+    border-color: var(--latao);
+    color: var(--latao);
+}
 
 .cartao {
     display: flex;
@@ -164,20 +205,21 @@ button:focus-visible {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: end;
-    padding-top: clamp(18px, 2.8svh, 30px);
-    padding-bottom: clamp(18px, 2.8svh, 30px);
+    padding-top: clamp(6px, 1svh, 10px);
+    padding-bottom: clamp(6px, 1svh, 10px);
 }
 
 .kpi-nome {
     grid-column: 1 / 3;
     align-self: start;
     margin: 0;
-    font-size: clamp(17px, 2.4svh, 21px);
-    color: var(--texto-suave);
+    font-size: clamp(19px, 2.8svh, 25px);
+    color: rgba(243, 236, 220, 0.72);
 }
 
 .kpi-valor {
     margin: 2px 0 0;
+    font-size: clamp(18px, 2.6svh, 24px);
     line-height: 1;
     color: var(--texto-suave);
 }
@@ -185,12 +227,17 @@ button:focus-visible {
 .kpi-valor strong {
     font-family: var(--fonte-titulo);
     font-weight: 500;
-    font-size: clamp(44px, 7svh, 72px);
+    font-size: clamp(44px, 7svh, 66px);
     color: var(--marfim);
 }
 
-.kpi:nth-child(3) strong { color: var(--latao); }
-.kpi:nth-child(4) strong { color: var(--salvia); }
+/* o ícone/anel/bolinhas ficam sempre à direita, na linha do número */
+.kpi > svg,
+.kpi > .mini-sequencia {
+    grid-row: 2;
+    grid-column: 2;
+}
+
 
 .mini-barras {
     display: flex;
@@ -206,12 +253,17 @@ button:focus-visible {
     background: var(--marfim);
 }
 
+.mini-barras span {
+    opacity: 0.55;
+}
+
 .mini-barras span:last-child {
-    background: var(--carmim);
+    background: var(--latao);
+    opacity: 1;
 }
 
 .mini-anel {
-    width: clamp(54px, 7.6svh, 72px);
+    width: clamp(44px, 6.4svh, 60px);
     transform: rotate(-90deg);
 }
 
@@ -237,7 +289,7 @@ button:focus-visible {
 }
 
 .mini-sequencia .acesa {
-    background: var(--salvia);
+    background: var(--latao);
 }
 
 .kpi-recorde {
@@ -247,17 +299,13 @@ button:focus-visible {
 }
 
 .kpi-recorde .kpi-nome,
-.kpi-recorde .kpi-valor {
+.kpi-recorde .kpi-valor,
+.kpi-recorde .kpi-legenda {
     position: relative;
     z-index: 1;
     color: var(--marfim);
 }
 
-.kpi-recorde .kpi-nome {
-    font-family: var(--fonte-titulo);
-    font-style: italic;
-    font-size: clamp(23px, 3.6svh, 31px);
-}
 
 .kpi-recorde .disco {
     position: absolute;
@@ -312,9 +360,9 @@ table {
 }
 
 th {
-    padding: 0 16px 6px 0;
+    padding: 0 44px 6px 0;
     text-align: left;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -322,7 +370,7 @@ th {
 }
 
 td {
-    padding: clamp(3px, 0.8svh, 9px) 16px clamp(3px, 0.8svh, 9px) 0;
+    padding: clamp(3px, 0.8svh, 9px) 44px clamp(3px, 0.8svh, 9px) 0;
     border-top: 1px solid var(--linha);
     white-space: nowrap;
 }
@@ -333,12 +381,19 @@ td:first-child {
 }
 
 td:first-child {
-    box-shadow: inset 3px 0 0 var(--carmim);
+    box-shadow: inset 3px 0 0 var(--latao);
 }
 
-td:last-child {
-    width: 100%;
+td {
     color: var(--texto-suave);
+}
+
+td.celula-titulo {
+    width: 100%;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(20px, 3.2svh, 26px);
+    color: var(--marfim);
 }
 
 td strong {
@@ -346,7 +401,7 @@ td strong {
     font-size: clamp(20px, 3.2svh, 27px);
     font-weight: 500;
     line-height: 1;
-    color: var(--carmim);
+    color: var(--marfim);
 }
 
 .encarte {
@@ -367,7 +422,7 @@ td strong {
 
 .encarte h3 {
     margin: clamp(12px, 2.4svh, 24px) 0 clamp(8px, 1.4svh, 14px);
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -377,6 +432,23 @@ td strong {
 .encarte h3:nth-of-type(2) {
     margin-top: auto;
     padding-top: 16px;
+}
+
+.artista-foto {
+    flex: none;
+    width: clamp(40px, 6svh, 54px);
+    height: clamp(40px, 6svh, 54px);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px rgba(92, 10, 28, 0.25);
+}
+
+.lista-pior .artista-foto {
+    box-shadow: 0 0 0 2px rgba(243, 236, 220, 0.4);
+}
+
+.lista-pior .artista-taxa {
+    color: var(--marfim);
 }
 
 .lista-artistas {
@@ -396,15 +468,19 @@ td strong {
 
 .lista-artistas li.legenda,
 .artista-detalhe {
-    font-size: 14px;
-    color: #6B5750;
+    font-size: 17px;
+    color: #5A453F;
+}
+
+.artista-taxa {
+    color: var(--vinho);
 }
 
 .posicao {
     width: 26px;
     font-family: var(--fonte-titulo);
     font-style: italic;
-    font-size: clamp(34px, 5.4svh, 46px);
+    font-size: clamp(42px, 6.4svh, 56px);
     line-height: 1;
     text-align: center;
     color: var(--vinho);
@@ -423,7 +499,7 @@ td strong {
 }
 
 .artista-nome {
-    font-size: 18px;
+    font-size: 23px;
     font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -432,7 +508,7 @@ td strong {
 
 .artista-taxa {
     font-family: var(--fonte-titulo);
-    font-size: clamp(24px, 4svh, 32px);
+    font-size: clamp(30px, 4.6svh, 40px);
     line-height: 1;
 }
 
@@ -493,16 +569,32 @@ td strong {
     .grafico {
         min-height: 0;
     }
-
-    tbody tr:nth-child(n+5) {
-        display: none;
-    }
 }
 
-@media (min-width: 1100px) and (max-height: 940px) {
-    tbody tr:nth-child(n+4),
+@media (min-width: 1100px) and (max-height: 1000px) {
     .artista-detalhe {
         display: none;
+    }
+
+    .artista-foto {
+        width: 42px;
+        height: 42px;
+    }
+
+    .lista-artistas {
+        gap: 8px;
+    }
+
+    .encarte h3 {
+        margin: 10px 0 8px;
+    }
+
+    .posicao {
+        font-size: 40px;
+    }
+
+    .lista-pior li:not(.legenda) {
+        padding: 8px 14px;
     }
 }
 
@@ -524,8 +616,119 @@ td strong {
     }
 }
 
-@media (min-width: 1100px) and (max-height: 880px) {
-    tbody tr:nth-child(n+3) {
-        display: none;
+
+/* Últimas partidas: lista que rola (até as 10 mais recentes) */
+.bloco-ultimas {
+    overflow: hidden;
+}
+
+.tabela-rolagem {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(243, 236, 220, 0.3) transparent;
+}
+
+.tabela-rolagem table {
+    margin-top: 0;
+}
+
+.tabela-rolagem th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--superficie);
+}
+
+/* Botão "Últimas partidas": contorno marfim, igual ao "Nova partida" em tamanho; a seta dourada anda no hover */
+.botao-ultimas {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px 12px 26px;
+    border: 1px solid rgba(243, 236, 220, 0.45);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--marfim);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-ultimas:hover {
+    border-color: var(--latao);
+    background: rgba(201, 164, 104, 0.12);
+}
+
+.ultimas-texto {
+    letter-spacing: 0.01em;
+}
+
+.ultimas-seta {
+    display: inline-block;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--latao);
+    transition: transform 0.2s ease;
+}
+
+.botao-ultimas:hover .ultimas-seta {
+    transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botao-ultimas,
+    .ultimas-seta {
+        transition: none;
     }
+}
+
+.painel-lista {
+    flex: 1;
+    margin-bottom: var(--vao);
+}
+
+.cabecalho-historico .subtitulo-pequeno {
+    flex-basis: 100%;
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--texto-suave);
+}
+
+.kpi-legenda {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    margin: 4px 0 0;
+    font-size: clamp(16px, 2.3svh, 20px);
+    color: var(--texto-suave);
+}
+
+.kpi-legenda em {
+    font-style: normal;
+    color: var(--latao);
+}
+
+.mini-icone {
+    width: clamp(40px, 6svh, 54px);
+    color: var(--salvia);
+}
+
+/* KPIs no estilo original: título do recorde em itálico serifado, números coloridos */
+.kpi-recorde .kpi-nome {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(23px, 3.4svh, 31px);
+    color: var(--marfim);
+}
+
+.kpi:nth-child(n+2) strong { color: var(--salvia); }
+.kpi .anel-valor { stroke: var(--salvia); }
+.kpi .mini-sequencia .acesa { background: var(--salvia); }
+
+.kpi .mini-sequencia {
+    width: clamp(90px, 13svh, 120px);
+    gap: 5px;
 }
