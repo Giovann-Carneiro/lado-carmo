@@ -9,6 +9,7 @@ let inicio = 0;
 let respondeu = false;
 let relogio = null;
 const TEMPO_RODADA = 15;
+const RODADAS = 5;
 
 function mostrarTela(tela) {
   tela_abertura.classList.add("tela-escondida");
@@ -26,7 +27,7 @@ function comecarPartida() {
   maiorSequencia = 0;
   respostas = [];
 
-  while (jogo.length < 10) {
+  while (jogo.length < RODADAS) {
     let indice = Math.floor(Math.random() * perguntas.length);
     let repetida = false;
 
@@ -50,7 +51,7 @@ function mostrarRodada() {
   respondeu = false;
   inicio = Date.now();  
 
-  p_rodada.innerHTML = `Rodada ${rodadaAtual + 1} de 10`;
+  p_rodada.innerHTML = `Rodada ${rodadaAtual + 1} de ${RODADAS}`;
   span_pontos.innerHTML = pontos;
   div_revelacao.innerHTML = "";
 
@@ -198,7 +199,7 @@ function responder(indice) {
 
 function proximaRodada() {
   rodadaAtual++;
-  if (rodadaAtual < 10) {
+  if (rodadaAtual < RODADAS) {
     mostrarRodada();
   } else {
     mostrarResultado();
@@ -206,13 +207,13 @@ function proximaRodada() {
 }
 
 function tituloPorAcertos(qtd) {
-  if (qtd <= 2) {
+  if (qtd <= 1) {
     return "Turista musical";
-  } else if (qtd <= 4) {
+  } else if (qtd == 2) {
     return "Ouvinte de rádio";
-  } else if (qtd <= 6) {
+  } else if (qtd == 3) {
     return "Fã de carteirinha";
-  } else if (qtd <= 8) {
+  } else if (qtd == 4) {
     return "Colecionador de vinil";
   } else {
     return "Enciclopédia da MPB";

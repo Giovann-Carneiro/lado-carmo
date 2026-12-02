@@ -12,8 +12,8 @@ function salvar(req, res) {
         res.status(400).send("O usuário está undefined!");
     } else if (pontos == undefined || acertos == undefined) {
         res.status(400).send("Os pontos estão undefined!");
-    } else if (!Array.isArray(respostas) || respostas.length != 10) {
-        res.status(400).send("A partida precisa ter 10 respostas.");
+    } else if (!Array.isArray(respostas) || respostas.length != 5) {
+        res.status(400).send("A partida precisa ter 5 respostas.");
     } else {
 
         partidaModel.salvarPartida(idUsuario, pontos, acertos, maiorSequencia, titulo)

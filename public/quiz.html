@@ -31,11 +31,24 @@
             <img src="img/logo/logo-disco-medio.png" class="girando abertura-disco" alt="">
 
             <h1 class="display-l">Adivinhe a música</h1>
-            <p class="subtitulo">10 rodadas. Leia, escolha e quanto mais rápido, mais pontos.</p>
+            <p class="subtitulo">5 rodadas. Leia, escolha e quanto mais rápido, mais pontos.</p>
 
             <ul class="tipos">
-                <li title="Falta uma palavra no nome da música">✍️ Complete a música</li>
-                <li title="Uma pergunta sobre a carreira do artista">🎤 Sobre o artista</li>
+                <li title="Falta uma palavra no nome da música">
+                    <svg class="icone-tipo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                    </svg>
+                    Complete a música
+                </li>
+                <li title="Uma pergunta sobre a carreira do artista">
+                    <svg class="icone-tipo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="12" rx="3"/>
+                        <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+                        <path d="M12 18v4"/>
+                    </svg>
+                    Sobre o artista
+                </li>
             </ul>
 
             <p id="p_recorde" class="recorde"></p>
@@ -46,7 +59,7 @@
         <section id="tela_rodada" class="tela-escondida">
 
             <div class="placar">
-                <p id="p_rodada">Rodada 1 de 10</p>
+                <p id="p_rodada">Rodada 1 de 5</p>
                 <p><span id="span_pontos">0</span> pontos</p>
             </div>
 
@@ -82,7 +95,7 @@
                 </div>
 
                 <div class="resumo">
-                    <div><strong id="strong_acertos">0</strong><span>acertos de 10</span></div>
+                    <div><strong id="strong_acertos">0</strong><span>acertos de 5</span></div>
                     <div><strong id="strong_sequencia">0</strong><span>acertos seguidos (o máximo)</span></div>
                     <div><strong id="strong_tempo">0 s</strong><span>tempo médio por resposta</span></div>
                 </div>

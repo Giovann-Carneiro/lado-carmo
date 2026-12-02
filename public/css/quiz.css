@@ -69,6 +69,15 @@
     border-radius: 999px;
     background: rgba(239, 239, 201, 0.1);
     font-size: 19px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icone-tipo {
+    flex: none;
+    width: 20px;
+    height: 20px;
 }
 
 .abertura .recorde {
