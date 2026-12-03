@@ -163,13 +163,12 @@
                     indiceRapida = i;
                 }
             }
-            // qual foi a partida mais rápida: o nº dela (o mesmo do gráfico), o título e a data
+          
             kpi_rapida_qual.innerHTML = `Partida <em>nº ${indiceRapida + 1}</em>`;
             kpi_recorde.innerHTML = recorde;
             kpi_taxa.innerHTML = `${Math.round(totalAcertos / totalPerguntas(partidas) * 100)}%`;
             p_total.innerHTML = `${partidas.length} partidas jogadas`;
 
-            // última partida: "3 de 5" e uma bolinha acesa para cada acerto
             let ultima = partidas[partidas.length - 1];
             kpi_ultima.innerHTML = ultima.acertos;
             kpi_ultima_de.innerHTML = `de ${ultima.respostas.length}`;
@@ -186,7 +185,6 @@
             }
         }
 
-        // Cores e fontes dos gráficos, iguais às do resto da página
         function configurarGraficos() {
             Chart.defaults.color = "rgba(243, 236, 220, 0.78)";
             Chart.defaults.font.family = "'DM Sans', sans-serif";
@@ -195,7 +193,7 @@
             Chart.defaults.plugins.legend.display = false;
         }
 
-        // Escreve o valor em cima de cada barra/ponto (só nos índices que a opção "mostrar" liberar)
+     
         const plugin_valores = {
             id: "valores",
             afterDatasetsDraw(grafico, args, opcoes) {
@@ -218,7 +216,6 @@
         };
 
         function mostrarEvolucao(todas) {
-            // só as 10 partidas mais recentes, para o gráfico não ficar apertado
             let inicio = Math.max(0, todas.length - 10);
             let partidas = todas.slice(inicio);
 
@@ -235,7 +232,7 @@
                 }
             }
 
-            // Com poucas partidas uma linha não diz nada: barras. De 5 em diante: linha.
+           
             let tipo = "bar";
             if (partidas.length >= 5) {
                 tipo = "line";
@@ -244,7 +241,6 @@
                 p_evolucao.innerHTML = `Jogue até a 5ª partida para ver a linha da sua evolução.`;
             }
 
-            // cada ponto/barra: dourado se for o recorde, marfim nos outros
             let cores = [];
             for (let i = 0; i < partidas.length; i++) {
                 cores.push(i == indiceRecorde ? "#C9A468" : "#F3ECDC");
@@ -257,7 +253,6 @@
                 }
             }
 
-            // GRÁFICO 1: BARRAS (poucas partidas) ou LINHA (muitas)
             new Chart(document.getElementById("grafico_pontos"), {
                 type: tipo,
                 data: {
@@ -379,7 +374,6 @@
                 </li>`;
         }
 
-        // soma o tempo de cada resposta da partida
         function segundosDaPartida(partida) {
             let total = 0;
             for (let j = 0; j < partida.respostas.length; j++) {

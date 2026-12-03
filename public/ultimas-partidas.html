@@ -66,7 +66,6 @@
                 });
         }
 
-        // soma o tempo de cada resposta da partida
         function segundosDaPartida(partida) {
             let total = 0;
             for (let j = 0; j < partida.respostas.length; j++) {
@@ -75,7 +74,6 @@
             return total;
         }
 
-        // deixa em "52 s" ou "1 min 12 s"
         function tempoDaPartida(partida) {
             let total = Math.round(segundosDaPartida(partida));
             if (total < 60) {
@@ -93,7 +91,6 @@
             return null;
         }
 
-        // uma bolinha com a foto do artista de cada pergunta: verde se acertou, vermelha se errou
         function htmlRespostas(partida, classe) {
             let html = `<ul class="respostas ${classe}">`;
             for (let j = 0; j < partida.respostas.length; j++) {
@@ -117,7 +114,6 @@
             }
             p_total.innerHTML = `${partidas.length} partidas jogadas`;
 
-            // máximo possível: cada acerto vale no máximo 250 (100 + 150 de bônus de tempo), em 5 perguntas
             const MAXIMO = 1250;
             let recorde = 0;
             for (let i = 0; i < partidas.length; i++) {
@@ -126,7 +122,6 @@
                 }
             }
 
-            // destaque: a partida mais recente
             let ultima = partidas[partidas.length - 1];
             article_destaque.innerHTML = `
                 <div class="destaque-disco" aria-hidden="true"></div>
@@ -142,7 +137,6 @@
                     <span><b>${tempoDaPartida(ultima)}</b></span>
                 </p>`;
 
-            // as anteriores, da mais nova para a mais antiga
             let html = "";
             for (let i = partidas.length - 2; i >= 0; i--) {
                 let p = partidas[i];
